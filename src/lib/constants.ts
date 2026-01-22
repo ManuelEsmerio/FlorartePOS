@@ -1,4 +1,4 @@
-export const TAX_RATE = 0.08; // 8%
+export const TAX_RATE = 0.16; // 16%
 export const TERMINAL_ID = "Caja #01";
 
 export const CATEGORIES = ["Ramos", "Arreglos", "Plantas", "Peluches", "Extras"];

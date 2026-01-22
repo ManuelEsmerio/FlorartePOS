@@ -1,18 +1,16 @@
 'use client';
 
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCart } from '@/lib/cart-provider';
 import { formatCurrency } from '@/lib/utils';
 import { CartItem } from './cart-item';
-import { ShoppingCart, FileText, Save } from 'lucide-react';
+import { ShoppingCart, Trash2, Save, Printer, CreditCard } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export function PosSidebar() {
-  const { items, subtotal, tax, total, itemCount } = useCart();
+  const { items, subtotal, tax, total, itemCount, clearCart } = useCart();
   const router = useRouter();
 
   const handlePay = () => {
@@ -21,24 +19,27 @@ export function PosSidebar() {
     }
   }
 
-  return (
-    <aside className="flex h-full w-96 flex-col border-l bg-card">
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <ShoppingCart className="h-6 w-6" />
-            <span>Ticket</span>
-          </div>
-          <span className="text-base font-medium text-muted-foreground">{itemCount} items</span>
-        </CardTitle>
-      </CardHeader>
+  const today = new Date();
 
-      <ScrollArea className="flex-grow">
-        <CardContent>
+  return (
+    <aside className="flex h-full w-[420px] flex-col border-l bg-card">
+        <div className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-headline text-2xl font-bold">Ticket</h2>
+                <p className="text-sm text-muted-foreground">REF: #2409 &bull; {today.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</p>
+              </div>
+              <Button variant="ghost" size="icon" onClick={clearCart} disabled={items.length === 0}>
+                <Trash2 className="h-5 w-5 text-muted-foreground"/>
+              </Button>
+            </div>
+        </div>
+
+      <ScrollArea className="flex-grow px-6">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center text-muted-foreground py-16">
+            <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full">
                 <ShoppingCart className="h-16 w-16 mb-4" />
-                <p className="font-semibold">Tu carrito está vacío</p>
+                <p className="font-semibold">Tu ticket está vacío</p>
                 <p className="text-sm">Agrega productos del catálogo.</p>
             </div>
           ) : (
@@ -48,42 +49,40 @@ export function PosSidebar() {
               ))}
             </div>
           )}
-        </CardContent>
       </ScrollArea>
       
       {items.length > 0 && (
-        <CardFooter className="flex-col !p-6 !pt-0">
-            <Separator className="my-4" />
-            <div className="w-full space-y-2 text-sm">
+        <div className="p-6 border-t bg-card mt-auto">
+            <div className="w-full space-y-2 text-md">
                 <div className="flex justify-between">
                     <span className="text-muted-foreground">Subtotal</span>
                     <span>{formatCurrency(subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                    <span className="text-muted-foreground">Impuestos (8%)</span>
+                    <span className="text-muted-foreground">IVA (16%)</span>
                     <span>{formatCurrency(tax)}</span>
                 </div>
-                <Separator/>
-                <div className="flex justify-between text-lg font-bold">
-                    <span>Total</span>
-                    <span>{formatCurrency(total)}</span>
+                <Separator className="my-2"/>
+                <div className="flex justify-between text-2xl font-bold items-center">
+                    <span className="font-headline">TOTAL</span>
+                    <span className="text-3xl text-primary">{formatCurrency(total)}</span>
                 </div>
             </div>
-            <Separator className="my-4" />
-            <div className="grid w-full grid-cols-2 gap-4">
-                <Button variant="outline" size="lg">
+            <div className="mt-4 grid w-full grid-cols-2 gap-4">
+                <Button variant="secondary" size="lg">
                     <Save className="mr-2 h-4 w-4" />
                     Guardar
                 </Button>
-                <Button variant="outline" size="lg">
-                    <FileText className="mr-2 h-4 w-4" />
+                <Button variant="secondary" size="lg">
+                    <Printer className="mr-2 h-4 w-4" />
                     Cotizar
                 </Button>
             </div>
-            <Button size="xl" className="mt-4 w-full" onClick={handlePay}>
+            <Button size="xl" className="mt-4 w-full uppercase" onClick={handlePay}>
+              <CreditCard className="mr-3 h-5 w-5"/>
               Pagar ahora
             </Button>
-        </CardFooter>
+        </div>
       )}
     </aside>
   );
