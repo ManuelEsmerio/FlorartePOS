@@ -47,9 +47,6 @@ export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps
       transition={{ type: "spring", stiffness: 400, damping: 40 }}
       className="relative"
     >
-      <div className="absolute inset-y-0 right-0 bg-destructive rounded-2xl flex items-center justify-center text-destructive-foreground w-24">
-        <Trash2 size={20} />
-      </div>
       <motion.div
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
