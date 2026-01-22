@@ -8,7 +8,7 @@ import { mockStems, mockExtras } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 
 import { Button } from '@/components/ui/button';
@@ -17,8 +17,7 @@ import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Label } from '@/components/ui/label';
-import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -62,11 +61,11 @@ const AssistantExtraCard = ({ item, quantity, onQuantityChange }: { item: ExtraI
             </div>
             <div className="grid grid-cols-3 gap-4">
                 <Button className="h-20 rounded-[1.5rem]" variant="outline" onClick={() => onQuantityChange(item.id, Math.max(0, quantity - 1))}>
-                    <Minus className="text-2xl" />
+                    <Minus/>
                 </Button>
                 <div className="h-20 rounded-[1.5rem] bg-muted flex items-center justify-center text-3xl font-black">{quantity}</div>
                 <Button className="h-20 rounded-[1.5rem]" variant="outline" onClick={() => onQuantityChange(item.id, quantity + 1)}>
-                    <Plus className="text-2xl" />
+                    <Plus/>
                 </Button>
             </div>
         </Card>
@@ -186,6 +185,48 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
+             <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
+                <DialogContent className="max-w-[640px] p-0 rounded-4xl">
+                    <Calendar
+                        mode="single"
+                        selected={selectedDate}
+                        onSelect={(date) => {
+                            if (date) setSelectedDate(date);
+                            setIsCalendarOpen(false);
+                        }}
+                        classNames={{
+                            root: "p-10",
+                            caption: "flex items-center justify-between mb-8 relative",
+                            caption_label: "text-3xl font-black tracking-tight",
+                            nav_button_previous: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
+                            nav_button_next: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
+                            head_row: "grid grid-cols-7 mb-6",
+                            head_cell: "text-center text-[11px] font-black text-slate-400 uppercase",
+                            table: "w-full",
+                            body: "w-full",
+                            row: "grid grid-cols-7 gap-3",
+                            cell: "aspect-square",
+                            day: "h-full w-full rounded-2xl text-xl font-black border-2 border-slate-100 hover:bg-muted",
+                            day_selected: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full shadow-lg shadow-primary/30 ring-4 ring-primary/10",
+                            day_today: "border-primary",
+                            day_outside: "text-muted-foreground/30 pointer-events-none",
+                            day_disabled: "text-muted-foreground/30 pointer-events-none bg-muted/50",
+                        }}
+                        components={{
+                            IconLeft: () => <ChevronLeft className="h-8 w-8" />,
+                            IconRight: () => <ChevronRight className="h-8 w-8" />,
+                        }}
+                    />
+                    <div className="p-10 pt-0 flex gap-6">
+                        <Button variant="outline" className="flex-1 py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
+                            Cancelar
+                        </Button>
+                        <Button className="flex-[1.5] py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
+                            Confirmar Fecha
+                        </Button>
+                    </div>
+                </DialogContent>
+            </Dialog>
             <div className="h-screen w-full flex flex-col bg-muted/30">
                 <header className="h-24 bg-card border-b flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
                     <div className="flex items-center gap-4">
@@ -325,25 +366,10 @@ export default function AssistantPage() {
                                                     <span className="text-[11px] font-black uppercase mt-1 opacity-90">{date.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.','')}</span>
                                                 </Button>
                                             ))}
-                                            <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                                                <PopoverTrigger asChild>
-                                                    <Button variant="outline" className="flex-1 h-36 flex-col items-center justify-center rounded-3xl border-dashed border-2">
-                                                        <CalendarIcon className="text-5xl mb-1" />
-                                                        <span className="text-[11px] font-black uppercase tracking-widest">Más...</span>
-                                                    </Button>
-                                                </PopoverTrigger>
-                                                <PopoverContent className="w-auto p-0">
-                                                    <Calendar
-                                                        mode="single"
-                                                        selected={selectedDate}
-                                                        onSelect={(date) => {
-                                                            if (date) setSelectedDate(date);
-                                                            setIsCalendarOpen(false);
-                                                        }}
-                                                        initialFocus
-                                                    />
-                                                </PopoverContent>
-                                            </Popover>
+                                            <Button onClick={() => setIsCalendarOpen(true)} variant="outline" className="flex-1 h-36 flex-col items-center justify-center rounded-3xl border-dashed border-2">
+                                                <CalendarIcon className="text-5xl mb-1" />
+                                                <span className="text-[11px] font-black uppercase tracking-widest">Más...</span>
+                                            </Button>
                                         </div>
                                     </section>
                                     <section className="space-y-6">
@@ -430,6 +456,9 @@ export default function AssistantPage() {
                                                 <AnimatePresence>
                                                     {combinedRecipe.length === 0 ? (
                                                         <div className="text-center text-muted-foreground py-20">
+                                                            <div className="w-16 h-16 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                                              <ShoppingCart className="w-8 h-8"/>
+                                                            </div>
                                                             <p className="text-sm font-semibold">La receta está vacía.</p>
                                                         </div>
                                                     ) : (
@@ -445,8 +474,8 @@ export default function AssistantPage() {
                                             <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Total</span>
                                             <span className="text-4xl font-black text-foreground tracking-tight">{formatCurrency(totalCost)}</span>
                                         </div>
-                                        <Button size="xl" className="w-full h-auto py-6 rounded-2xl text-xl font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg shadow-primary/20" onClick={handleAddToCart} disabled={combinedRecipe.length === 0}>
-                                            Añadir <ShoppingCart className="text-3xl" />
+                                        <Button size="xl" className="w-full h-auto py-6 rounded-2xl text-xl font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg shadow-primary/20" onClick={() => setStep(4)} disabled={combinedRecipe.length === 0}>
+                                            Siguiente <ArrowRight className="text-3xl" />
                                         </Button>
                                     </div>
                                 </div>
@@ -514,7 +543,7 @@ export default function AssistantPage() {
                                 </>}
                             </main>
                             <aside className="w-32 bg-card border-l flex flex-col items-center py-8 gap-6 z-10 shadow-inner">
-                                <Button className="w-24 h-40 rounded-[2.5rem] flex-col text-xs font-black uppercase tracking-widest" onClick={() => setStep(s => Math.min(s + 1, 4))} disabled={step === 4}>
+                                <Button className="w-24 h-40 rounded-[2.5rem] flex-col text-xs font-black uppercase tracking-widest" onClick={() => setStep(s => Math.min(s + 1, 4))} disabled={step === 4 || (step===2 && combinedRecipe.length === 0)}>
                                     <ArrowRight className="text-5xl font-black mb-2" />
                                     Siguiente
                                 </Button>
