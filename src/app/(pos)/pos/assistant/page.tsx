@@ -8,6 +8,8 @@ import { mockStems, mockExtras } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,7 +18,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -86,9 +88,11 @@ export default function AssistantPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [activeCategory, setActiveCategory] = useState('Todos');
 
-    const [deliveryOption, setDeliveryOption] = useState<'home' | 'pickup'>('home');
+    const [deliveryOption, setDeliveryOption] = useState<'home' | 'pickup' | 'immediate'>('home');
     const [selectedDate, setSelectedDate] = useState(new Date());
     const [selectedTimeSlot, setSelectedTimeSlot] = useState('09:00 - 13:00');
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
 
     const handleAddToStemRecipe = useCallback((stem: FlowerStem, quantity: number) => {
         setStemRecipe(prev => {
@@ -270,38 +274,126 @@ export default function AssistantPage() {
                                 </Card>
                             </aside>
                             <main className="flex-1 flex flex-col gap-6">
-                                <Card className="p-8 space-y-6 flex-1 rounded-3xl">
-                                    <h3 className="text-xl font-black text-foreground flex items-center gap-3"><Truck className="text-primary"/> Entrega y Horarios</h3>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <Button onClick={() => setDeliveryOption('home')} variant={deliveryOption === 'home' ? 'default' : 'outline'} className="flex flex-col items-center justify-center gap-2 p-6 h-auto rounded-3xl text-base"> <Home/> A Domicilio</Button>
-                                        <Button onClick={() => setDeliveryOption('pickup')} variant={deliveryOption === 'pickup' ? 'default' : 'outline'} className="flex flex-col items-center justify-center gap-2 p-6 h-auto rounded-3xl text-base"> <Store/> Recoge Tienda</Button>
-                                    </div>
-                                     <div className="space-y-4">
-                                        <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest">Seleccionar Fecha</Label>
-                                        <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
-                                            {futureDates.map(date => (
-                                                <Button key={date.toISOString()} onClick={() => setSelectedDate(date)} variant={selectedDate.toDateString() === date.toDateString() ? 'default' : 'outline'} className="min-w-[80px] h-20 flex flex-col items-center justify-center rounded-2xl">
-                                                    <span className="text-[10px] font-bold uppercase">{date.toLocaleDateString('es-ES', { weekday: 'short' })}</span>
-                                                    <span className="text-2xl font-black">{date.getDate()}</span>
+                                <Card className="p-10 space-y-12 flex-1 rounded-3xl overflow-y-auto no-scrollbar">
+                                    <section className="space-y-6">
+                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
+                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">1</span>
+                                            Método de Logística
+                                        </h3>
+                                        <div className="grid grid-cols-3 gap-6">
+                                            <Button
+                                                onClick={() => setDeliveryOption('home')}
+                                                variant={deliveryOption === 'home' ? 'secondary' : 'outline'}
+                                                className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
+                                            >
+                                                <Truck className="text-5xl" />
+                                                <span className="font-black uppercase tracking-[0.15em] text-center">A Domicilio</span>
+                                            </Button>
+                                            <Button
+                                                onClick={() => setDeliveryOption('pickup')}
+                                                variant={deliveryOption === 'pickup' ? 'secondary' : 'outline'}
+                                                className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
+                                            >
+                                                <Store className="text-5xl" />
+                                                <span className="font-black uppercase tracking-[0.15em] text-center">Recoge Tienda</span>
+                                            </Button>
+                                            <Button
+                                                onClick={() => setDeliveryOption('immediate')}
+                                                variant={deliveryOption === 'immediate' ? 'default' : 'outline'}
+                                                className={cn("flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all", deliveryOption === 'immediate' && "border-4 border-primary bg-primary/10 shadow-xl shadow-primary/20")}
+                                            >
+                                                <Zap className="text-5xl" />
+                                                <span className="font-black uppercase tracking-[0.15em] text-center">Entrega Inmediata</span>
+                                            </Button>
+                                        </div>
+                                    </section>
+                                    <section className="space-y-6">
+                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
+                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">2</span>
+                                            Seleccionar Fecha
+                                        </h3>
+                                        <div className="flex gap-5">
+                                            {futureDates.slice(0, 4).map((date, index) => (
+                                                <Button
+                                                    key={date.toISOString()}
+                                                    onClick={() => setSelectedDate(date)}
+                                                    variant={selectedDate.toDateString() === date.toDateString() ? 'default' : 'outline'}
+                                                    className="flex-1 h-36 flex-col items-center justify-center rounded-3xl"
+                                                >
+                                                    <span className="text-[11px] font-black uppercase tracking-widest mb-1 opacity-90">{index === 0 ? 'Hoy' : index === 1 ? 'Mañana' : date.toLocaleDateString('es-ES', { weekday: 'long' })}</span>
+                                                    <span className="text-5xl font-black">{date.getDate()}</span>
+                                                    <span className="text-[11px] font-black uppercase mt-1 opacity-90">{date.toLocaleDateString('es-ES', { weekday: 'short' })}</span>
                                                 </Button>
                                             ))}
+                                            <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
+                                                <PopoverTrigger asChild>
+                                                    <Button variant="outline" className="flex-1 h-36 flex-col items-center justify-center rounded-3xl border-dashed border-2">
+                                                        <CalendarIcon className="text-5xl mb-1" />
+                                                        <span className="text-[11px] font-black uppercase tracking-widest">Más...</span>
+                                                    </Button>
+                                                </PopoverTrigger>
+                                                <PopoverContent className="w-auto p-0">
+                                                    <Calendar
+                                                        mode="single"
+                                                        selected={selectedDate}
+                                                        onSelect={(date) => {
+                                                            if (date) setSelectedDate(date);
+                                                            setIsCalendarOpen(false);
+                                                        }}
+                                                        initialFocus
+                                                    />
+                                                </PopoverContent>
+                                            </Popover>
                                         </div>
-                                    </div>
-                                    <div className="space-y-4">
-                                        <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest">Franja Horaria</Label>
-                                        <div className="grid grid-cols-3 gap-3">
-                                            <Button onClick={() => setSelectedTimeSlot('09:00 - 13:00')} variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Sunrise/> <span className="text-xs">Mañana</span> <span className="text-xs opacity-60">09-13h</span></Button>
-                                            <Button onClick={() => setSelectedTimeSlot('14:00 - 18:00')} variant={selectedTimeSlot === '14:00 - 18:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Sun/> <span className="text-xs">Tarde</span> <span className="text-xs opacity-60">14-18h</span></Button>
-                                            <Button onClick={() => setSelectedTimeSlot('19:00 - 21:00')} variant={selectedTimeSlot === '19:00 - 21:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Moon/> <span className="text-xs">Noche</span> <span className="text-xs opacity-60">19-21h</span></Button>
+                                    </section>
+                                    <section className="space-y-6">
+                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
+                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">3</span>
+                                            Franja Horaria
+                                        </h3>
+                                        <div className="grid grid-cols-3 gap-6">
+                                            <Button
+                                                onClick={() => setSelectedTimeSlot('09:00 - 13:00')}
+                                                variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'}
+                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <Sunrise className="text-4xl" />
+                                                    <span className="text-lg uppercase tracking-widest">Mañana</span>
+                                                </div>
+                                                <span className="text-2xl font-bold opacity-80">09:00 - 13:00</span>
+                                            </Button>
+                                            <Button
+                                                onClick={() => setSelectedTimeSlot('14:00 - 18:00')}
+                                                variant={selectedTimeSlot === '14:00 - 18:00' ? 'secondary' : 'outline'}
+                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <Sun className="text-4xl" />
+                                                    <span className="text-lg uppercase tracking-widest">Tarde</span>
+                                                </div>
+                                                <span className="text-2xl font-bold opacity-60">14:00 - 18:00</span>
+                                            </Button>
+                                            <Button
+                                                onClick={() => setSelectedTimeSlot('19:00 - 21:00')}
+                                                variant={selectedTimeSlot === '19:00 - 21:00' ? 'secondary' : 'outline'}
+                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <Moon className="text-4xl" />
+                                                    <span className="text-lg uppercase tracking-widest">Noche</span>
+                                                </div>
+                                                <span className="text-2xl font-bold opacity-60">19:00 - 21:00</span>
+                                            </Button>
                                         </div>
-                                    </div>
+                                    </section>
                                 </Card>
-                                <Button size="xl" className="w-full h-auto py-8 rounded-[32px] flex flex-col" onClick={handleAddToCart}>
-                                    <span className="text-xs font-black uppercase tracking-[0.3em] opacity-80">Confirmar Pedido</span>
-                                    <div className="flex items-center gap-4">
-                                        <span className="text-xl font-black">FINALIZAR Y AGREGAR</span>
-                                        <ShoppingBag/>
+                                <Button size="xl" className="w-full h-auto py-10 rounded-3xl" onClick={handleAddToCart}>
+                                    <div className="text-left">
+                                        <span className="block text-xs font-black uppercase tracking-[0.4em] opacity-80 mb-1">Confirmar Operación</span>
+                                        <span className="text-4xl font-black uppercase tracking-tighter">Finalizar y Agregar</span>
                                     </div>
+                                    <CheckCircle className="text-5xl ml-8" />
                                 </Button>
                             </main>
                         </div>
