@@ -5,102 +5,36 @@ import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/cart-provider';
 import { mockStems } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem } from '@/lib/types';
-import { formatCurrency, generateFolio } from '@/lib/utils';
-import { TAX_RATE } from '@/lib/constants';
-import { cn } from '@/lib/utils';
+import { formatCurrency, generateFolio, cn } from '@/lib/utils';
+import { AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import Image from 'next/image';
-import { Badge } from '@/components/ui/badge';
-import { Flower2, Package, Search, X, ShoppingCart, List, Wallet, Check, PlusCircle } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const stemCategories = ['Todos', 'Base', 'Rosa', 'Peonia', 'Lirio', 'Hortensia', 'Follaje'];
+import { BudgetModal } from '@/components/pos/budget-modal';
+import { AssistantRecipeItem } from '@/components/pos/assistant-recipe-item';
+import { AssistantProductCard } from '@/components/pos/assistant-product-card';
 
+const stemCategories = ['Todos', 'Rosa', 'Follaje', 'Peonia', 'Lirio', 'Hortensia', 'Base'];
 
-function AssistantProductCard({ item, onAdd }: { item: FlowerStem; onAdd: (item: FlowerStem, quantity: number) => void; }) {
-    const getStockVariant = () => {
-        if (item.stock < 10) return "destructive";
-        return "default"
-    }
-    const getStockText = () => {
-        if (item.stock < 10) return `Stock Bajo: ${item.stock}`;
-        return `Stock: ${item.stock}`;
-    }
-    const isFoliage = item.category === 'Follaje' || item.category === 'Base';
-
-    return (
-        <Card className={cn(
-            "overflow-hidden group hover:shadow-xl transition-all flex flex-col border-2",
-            isFoliage ? "border-secondary/20 hover:shadow-secondary/20" : "border-primary/20 hover:shadow-primary/20"
-        )}>
-            <div className="relative aspect-square">
-                <Image src={item.imageUrl} alt={item.name} fill className="object-cover" data-ai-hint={item.imageHint} />
-                <Badge variant={getStockVariant()} className="absolute top-2 right-2">{getStockText()}</Badge>
-            </div>
-            <div className="p-4 flex flex-col gap-3 flex-1">
-                <div className="flex justify-between items-start">
-                    <h4 className="font-bold text-sm leading-tight">{item.name}</h4>
-                    <span className={cn(
-                        "text-xs font-mono font-bold",
-                        isFoliage ? "text-secondary" : "text-primary"
-                    )}>{formatCurrency(item.price)}</span>
-                </div>
-                <div className="mt-auto grid grid-cols-3 gap-1.5">
-                    {[1, 5, 10].map(quantity => (
-                         <Button
-                            key={quantity}
-                            size="sm"
-                            variant="outline"
-                            className={cn("text-xs font-black transition-all",
-                                isFoliage 
-                                ? "bg-secondary/10 border-secondary/20 text-secondary hover:bg-secondary hover:text-secondary-foreground" 
-                                : "bg-primary/10 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
-                            )}
-                            onClick={() => onAdd(item, quantity)}>+{quantity}</Button>
-                    ))}
-                </div>
-            </div>
-        </Card>
-    )
-}
-
-function RecipeListItem({ item, onRemove }: { item: RecipeItem, onRemove: (id: string) => void }) {
-    const isBase = item.name.toLowerCase().includes('florero');
-    return (
-        <div className="flex items-center justify-between p-3 rounded-lg border bg-card/50">
-            <div className="flex flex-col">
-                <span className="text-foreground text-sm font-semibold">{item.name}</span>
-                <span className={cn(
-                    "text-xs font-bold",
-                    isBase ? "text-muted-foreground" : "text-secondary"
-                )}>{isBase ? 'Base Seleccionada' : `${item.quantity} Tallos x ${formatCurrency(item.price)}`}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-foreground font-mono text-sm font-bold">{formatCurrency(item.quantity * item.price)}</span>
-              <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-destructive" onClick={() => onRemove(item.id)}><X size={14}/></Button>
-            </div>
-        </div>
-    )
-}
-
-function Step({ number, label, status }: { number?: number, label: string, status: 'complete' | 'active' | 'pending' }) {
+function Step({ number, label, status, isComplete }: { number?: number, label: string, status: 'active' | 'pending', isComplete?: boolean }) {
     const statusClasses = {
-        complete: 'bg-secondary/20 border-secondary text-secondary',
+        complete: 'bg-secondary text-secondary-foreground border-secondary',
         active: 'bg-primary/20 border-primary text-primary',
         pending: 'bg-background border-border text-muted-foreground'
     };
+    const currentStatus = isComplete ? 'complete' : status;
     return (
         <div className="flex flex-col items-center gap-1">
-            <div className={cn("w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-2", statusClasses[status])}>
-                {status === 'complete' ? <Check/> : number}
+            <div className={cn("w-10 h-10 rounded-full flex items-center justify-center text-lg font-black border-2", statusClasses[currentStatus])}>
+                {isComplete ? <Check/> : number}
             </div>
-            <span className={cn("text-[10px] font-bold uppercase tracking-wider", status === 'pending' ? 'text-muted-foreground' : status === 'active' ? 'text-primary' : 'text-secondary')}>{label}</span>
+            <span className={cn("text-[10px] font-bold uppercase tracking-tighter", currentStatus === 'pending' ? 'text-muted-foreground' : currentStatus === 'active' ? 'text-primary' : 'text-secondary-foreground')}>{label}</span>
         </div>
     );
 }
@@ -109,7 +43,8 @@ export default function AssistantPage() {
     const router = useRouter();
     const { addToCart: addArrangementToCart } = useCart();
 
-    const [budget, setBudget] = useState(120);
+    const [budget, setBudget] = useState(0);
+    const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
     const [recipe, setRecipe] = useState<RecipeItem[]>([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [activeCategory, setActiveCategory] = useState('Todos');
@@ -120,7 +55,7 @@ export default function AssistantPage() {
             if (existing) {
                 return prev.map(i => i.id === stem.id ? { ...i, quantity: i.quantity + quantity } : i);
             }
-            return [...prev, { id: stem.id, name: stem.name, price: stem.price, quantity, imageUrl: stem.imageUrl, imageHint: stem.imageHint }];
+            return [...prev, { ...stem, quantity }];
         });
     }, []);
 
@@ -130,14 +65,13 @@ export default function AssistantPage() {
     
     const handleClearRecipe = () => setRecipe([]);
 
-    const { totalCost, totalStems, estimatedTax } = useMemo(() => {
+    const { totalCost, totalStems } = useMemo(() => {
         const cost = recipe.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const stems = recipe.filter(i => !i.name.toLowerCase().includes('florero')).reduce((sum, item) => sum + item.quantity, 0);
-        const tax = cost * TAX_RATE;
-        return { totalCost: cost, totalStems: stems, estimatedTax: tax };
+        const stems = recipe.filter(i => i.category !== 'Base').reduce((sum, item) => sum + item.quantity, 0);
+        return { totalCost: cost, totalStems: stems };
     }, [recipe]);
 
-    const budgetUsage = useMemo(() => totalCost > 0 ? (totalCost / budget) * 100 : 0, [totalCost, budget]);
+    const budgetUsage = useMemo(() => budget > 0 ? Math.min(100, (totalCost / budget) * 100) : 0, [totalCost, budget]);
     
     const filteredStems = useMemo(() => {
         return mockStems.filter(stem => 
@@ -167,134 +101,148 @@ export default function AssistantPage() {
     }
 
     return (
-        <div className="h-screen w-full flex flex-col bg-muted/20">
-            <header className="flex items-center justify-between border-b px-8 py-4 bg-card shrink-0">
-                <div className="flex items-center gap-10">
-                    <div className="flex items-center gap-3">
-                        <Flower2 className="text-primary text-3xl"/>
-                        <h2 className="text-foreground text-xl font-bold tracking-tight">Asistente de Arreglo</h2>
+        <>
+            <BudgetModal 
+                isOpen={isBudgetModalOpen}
+                onOpenChange={setIsBudgetModalOpen}
+                currentBudget={budget}
+                onSave={setBudget}
+            />
+            <div className="h-screen w-full flex flex-col bg-muted/30">
+                <header className="h-20 bg-card border-b flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
+                    <div className="flex items-center gap-4">
+                        <Flower2 className="text-primary text-4xl"/>
+                        <h1 className="text-xl font-extrabold tracking-tight">Asistente de Arreglo</h1>
                     </div>
-                    <nav className="hidden lg:flex items-center gap-4">
-                        <Step label="Tipo de Arreglo" status="complete"/>
-                        <div className="w-8 h-0.5 bg-border mb-4"></div>
-                        <Step number={2} label="Flores y Follaje" status="active"/>
-                        <div className="w-8 h-0.5 bg-border mb-4"></div>
+                    <nav className="hidden lg:flex items-center gap-6">
+                        <Step label="Tipo" isComplete={true}/>
+                        <div className="w-12 h-1 bg-border rounded-full"></div>
+                        <Step number={2} label="Flores" status="active"/>
+                        <div className="w-12 h-1 bg-border rounded-full"></div>
                         <Step number={3} label="Extras" status="pending"/>
-                        <div className="w-8 h-0.5 bg-border mb-4"></div>
-                        <Step number={4} label="Precio y Logística" status="pending"/>
+                        <div className="w-12 h-1 bg-border rounded-full"></div>
+                        <Step number={4} label="Total" status="pending"/>
                     </nav>
-                </div>
-                <div className="flex items-center gap-4">
-                     <div className="hidden sm:flex items-center gap-2 bg-muted px-3 py-1.5 rounded-lg border">
-                        <span className="text-muted-foreground text-xs font-medium uppercase tracking-widest">ID:</span>
-                        <span className="text-foreground text-xs font-mono font-bold">#{generateFolio().split('-')[2]}</span>
-                    </div>
-                    <Button variant="ghost" size="icon" onClick={() => router.push('/pos')}><X/></Button>
-                </div>
-            </header>
-
-            <div className="flex flex-1 overflow-hidden flex-col lg:flex-row">
-                <aside className="w-full lg:w-96 bg-card border-r flex-shrink-0 p-6 space-y-6 overflow-y-auto">
-                    <div>
-                        <Label className="text-xs font-semibold text-muted-foreground uppercase">Presupuesto del Cliente</Label>
-                        <div className="relative mt-2">
-                            <Wallet className="absolute left-3 top-1/2 -translate-y-1/2 text-primary" size={18}/>
-                            <Input 
-                                type="number" 
-                                value={budget} 
-                                onChange={e => setBudget(Number(e.target.value))}
-                                className="pl-10 h-12 text-lg font-bold"
-                            />
+                    <div className="flex items-center gap-6">
+                        <div className="text-right hidden sm:block">
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Orden No.</p>
+                            <p className="text-sm font-mono font-bold text-foreground">#{generateFolio().split('-')[2]}</p>
                         </div>
+                        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl bg-background" onClick={() => router.push('/pos')}><X size={24}/></Button>
                     </div>
-
-                    <div className="bg-muted/50 p-4 rounded-xl border">
-                       <div className="flex justify-between items-end mb-2">
-                            <p className="text-muted-foreground text-xs font-semibold">Uso del Presupuesto</p>
-                            <p className="text-primary text-sm font-bold">{Math.round(budgetUsage)}%</p>
-                        </div>
-                        <Progress value={budgetUsage} className="h-2"/>
-                        <p className="text-muted-foreground text-[10px] mt-2 italic">{formatCurrency(totalCost)} de {formatCurrency(budget)} utilizados</p>
-                    </div>
-
-                    <div className="flex-1 flex flex-col gap-4 overflow-hidden min-h-[200px]">
-                        <h3 className="text-muted-foreground text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
-                            <List className="text-primary" size={16}/>
-                            Tu Receta
-                        </h3>
-                        <ScrollArea className="flex-1 -mx-2 px-2">
-                             {recipe.length === 0 ? (
-                                <div className="text-center text-muted-foreground py-10">
-                                    <Package size={32} className="mx-auto mb-2"/>
-                                    <p className="text-sm">Tu receta está vacía.</p>
-                                    <p className="text-xs">Añade flores del catálogo.</p>
+                </header>
+                
+                <div className="flex flex-1 overflow-hidden">
+                    <aside className="w-[380px] bg-card border-r flex flex-col z-10 shrink-0">
+                         <div className="p-6 flex flex-col flex-1 overflow-hidden">
+                            <div className="mb-8">
+                                <label className="block text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em] mb-3">Presupuesto</label>
+                                <div 
+                                    className="bg-muted border-2 border-border rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-primary/50 transition-colors"
+                                    onClick={() => setIsBudgetModalOpen(true)}
+                                >
+                                    <span className="text-3xl font-black text-foreground">{formatCurrency(budget)}</span>
+                                    <Pencil className="text-primary text-2xl" />
                                 </div>
-                            ) : (
-                               <div className="space-y-2">
-                                  {recipe.sort((a,b) => a.name.includes('Florero') ? -1 : 1).map(item => <RecipeListItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)}
-                               </div>
-                            )}
+                                {budget > 0 && (
+                                    <div className="mt-4">
+                                        <div className="flex justify-between items-center mb-2">
+                                            <span className="text-xs font-bold text-muted-foreground">Uso: {formatCurrency(totalCost)}</span>
+                                            <span className="text-xs font-black text-primary">{budgetUsage.toFixed(0)}%</span>
+                                        </div>
+                                        <Progress value={budgetUsage} className="h-3" />
+                                    </div>
+                                )}
+                            </div>
+                            <div className="flex-1 flex flex-col min-h-0">
+                                <div className="flex items-center justify-between mb-4">
+                                    <h3 className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.15em]">Receta del Día</h3>
+                                    <span className="bg-accent text-accent-foreground px-2 py-0.5 rounded text-[10px] font-bold uppercase">{totalStems} Tallos</span>
+                                </div>
+                                <ScrollArea className="flex-1 -mr-2">
+                                    <div className="space-y-3 pr-2">
+                                        <AnimatePresence>
+                                            {recipe.length === 0 ? (
+                                                <div className="text-center text-muted-foreground py-20">
+                                                    <p className="text-sm font-semibold">La receta está vacía.</p>
+                                                </div>
+                                            ) : (
+                                               recipe.sort((a,b) => a.category === 'Base' ? -1 : 1)
+                                                     .map(item => <AssistantRecipeItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                </ScrollArea>
+                            </div>
+                             <div className="mt-6 pt-6 border-t">
+                                <div className="flex justify-between items-center mb-6">
+                                    <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Total</span>
+                                    <span className="text-4xl font-black text-foreground tracking-tight">{formatCurrency(totalCost)}</span>
+                                </div>
+                                <Button size="xl" className="w-full h-auto py-6 rounded-2xl text-xl font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg shadow-primary/20" onClick={handleAddToCart} disabled={recipe.length === 0}>
+                                    Añadir <ShoppingCart className="text-3xl" />
+                                </Button>
+                            </div>
+                        </div>
+                    </aside>
+                    <main className="flex-1 flex flex-col overflow-hidden">
+                        <div className="bg-card border-b p-4 space-y-4">
+                            <div className="relative w-full">
+                                <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-muted-foreground text-3xl" />
+                                <Input 
+                                    className="w-full h-16 bg-muted border-2 border-border rounded-2xl pl-16 pr-6 text-xl font-medium focus:ring-4 focus:ring-primary/20 focus:border-primary/50 transition-all placeholder:text-muted-foreground/50" 
+                                    placeholder="Buscar flores o follajes..." 
+                                    type="text"
+                                    value={searchTerm}
+                                    onChange={e => setSearchTerm(e.target.value)}
+                                />
+                            </div>
+                            <ScrollArea className="w-full whitespace-nowrap">
+                                <div className="flex gap-3 pb-2">
+                                    {stemCategories.map(cat => (
+                                        <Button 
+                                            key={cat} 
+                                            onClick={() => setActiveCategory(cat)}
+                                            className={cn(
+                                                "px-10 py-4 rounded-full text-sm font-black uppercase tracking-widest whitespace-nowrap shadow-sm",
+                                                activeCategory === cat ? 'bg-primary text-primary-foreground' : 'bg-card border-2'
+                                            )}
+                                        >
+                                            {cat}
+                                        </Button>
+                                    ))}
+                                </div>
+                            </ScrollArea>
+                        </div>
+                        <ScrollArea className="flex-1 p-6 bg-muted/50">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+                               {filteredStems.map(stem => (
+                                   <AssistantProductCard key={stem.id} item={stem} onAdd={handleAddToRecipe} />
+                               ))}
+                                <Card className="bg-card/80 border-4 border-dashed rounded-3xl flex flex-col items-center justify-center p-6 text-muted-foreground group hover:border-primary/40 hover:text-primary transition-all cursor-pointer">
+                                    <PlusCircle className="text-6xl mb-2" />
+                                    <span className="text-sm font-black uppercase tracking-widest">Personalizado</span>
+                                </Card>
+                            </div>
                         </ScrollArea>
-                    </div>
-
-                    <div className="pt-6 border-t">
-                        <div className="flex justify-between items-center mb-4">
-                            <span className="text-muted-foreground font-semibold uppercase text-xs tracking-widest">Costo Total</span>
-                            <span className="text-primary text-3xl font-black">{formatCurrency(totalCost)}</span>
-                        </div>
-                        <Button size="lg" className="w-full h-14 text-lg" onClick={handleAddToCart} disabled={recipe.length === 0}>
-                            <ShoppingCart className="mr-2"/>
-                            Añadir al Carrito
+                    </main>
+                    <aside className="w-24 bg-card border-l flex flex-col items-center py-6 gap-6 z-10 shadow-inner">
+                        <Button variant="outline" className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+                            <Save className="text-3xl" />
                         </Button>
-                    </div>
-                </aside>
-
-                <main className="flex-1 flex flex-col overflow-hidden">
-                    <div className="p-6 border-b bg-card/50 flex flex-col md:flex-row gap-4 items-center">
-                         <div className="relative flex-1 w-full md:max-w-md">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"/>
-                            <Input placeholder="Buscar flores (ej. 'Rosa', 'Lirio')" className="pl-11 h-11 w-full" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
-                        </div>
-                        <div className="flex gap-2 flex-wrap justify-center">
-                           {stemCategories.map(cat => (
-                             <Button key={cat} variant={activeCategory === cat ? 'default' : 'outline'} onClick={() => setActiveCategory(cat)} className="text-xs font-bold uppercase tracking-widest">{cat}</Button>
-                           ))}
-                        </div>
-                    </div>
-
-                    <ScrollArea className="flex-1">
-                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
-                            {filteredStems.map(stem => (
-                                <AssistantProductCard key={stem.id} item={stem} onAdd={handleAddToRecipe} />
-                            ))}
-                            <Card className="bg-card/50 border-2 border-dashed rounded-xl flex items-center justify-center group hover:border-primary/40 cursor-pointer transition-all aspect-square">
-                                <div className="flex flex-col items-center gap-2 text-muted-foreground group-hover:text-primary transition-colors">
-                                    <PlusCircle className="text-5xl"/>
-                                    <span className="text-xs font-bold uppercase tracking-widest">Ítem Personalizado</span>
-                                </div>
-                            </Card>
-                        </div>
-                    </ScrollArea>
-                    
-                    <footer className="p-6 bg-card border-t flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div className="flex items-center gap-6 sm:gap-10">
-                            <div className="flex flex-col items-center sm:items-start">
-                                <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">Total Items</span>
-                                <span className="text-foreground font-mono text-xl font-bold">{totalStems} Tallos</span>
-                            </div>
-                            <div className="h-10 w-px bg-border hidden sm:block"></div>
-                            <div className="flex flex-col items-center sm:items-start">
-                                <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">IVA Estimado</span>
-                                <span className="text-foreground font-mono text-xl font-bold">{formatCurrency(estimatedTax)}</span>
-                            </div>
-                        </div>
-                        <div className="flex gap-2 sm:gap-4">
-                            <Button variant="outline" onClick={() => {}}>Guardar Plantilla</Button>
-                            <Button variant="ghost" onClick={handleClearRecipe}>Limpiar Receta</Button>
-                        </div>
-                    </footer>
-                </main>
+                         <Button variant="ghost" className="w-16 h-16 rounded-2xl text-muted-foreground flex flex-col items-center justify-center active:scale-90 transition-transform" onClick={handleClearRecipe}>
+                            <Trash2 className="text-3xl" />
+                        </Button>
+                        <div className="flex-1"></div>
+                        <Button variant="outline" className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+                            <History className="text-3xl" />
+                        </Button>
+                        <Button variant="outline" className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center active:scale-90 transition-transform">
+                            <Info className="text-3xl" />
+                        </Button>
+                    </aside>
+                </div>
             </div>
-        </div>
+        </>
     );
 }

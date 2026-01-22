@@ -27,6 +27,7 @@ export interface RecipeItem {
   quantity: number;
   imageUrl: string;
   imageHint: string;
+  category: FlowerStem['category'];
 }
 
 export interface CustomOrderItem {
