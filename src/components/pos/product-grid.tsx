@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { CATEGORIES, OCCASIONS } from '@/lib/constants';
 import CustomArrangementModal from './custom-arrangement-modal';
+import { Card } from '@/components/ui/card';
 
 export function ProductGrid() {
   const { products } = useData();
