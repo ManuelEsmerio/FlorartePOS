@@ -283,7 +283,7 @@ export default function AssistantPage() {
                                         <div className="grid grid-cols-3 gap-6">
                                             <Button
                                                 onClick={() => setDeliveryOption('home')}
-                                                variant={deliveryOption === 'home' ? 'secondary' : 'outline'}
+                                                variant={deliveryOption === 'home' ? 'default' : 'outline'}
                                                 className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
                                             >
                                                 <Truck className="text-5xl" />
@@ -291,7 +291,7 @@ export default function AssistantPage() {
                                             </Button>
                                             <Button
                                                 onClick={() => setDeliveryOption('pickup')}
-                                                variant={deliveryOption === 'pickup' ? 'secondary' : 'outline'}
+                                                variant={deliveryOption === 'pickup' ? 'default' : 'outline'}
                                                 className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
                                             >
                                                 <Store className="text-5xl" />
@@ -320,9 +320,9 @@ export default function AssistantPage() {
                                                     variant={selectedDate.toDateString() === date.toDateString() ? 'default' : 'outline'}
                                                     className="flex-1 h-36 flex-col items-center justify-center rounded-3xl"
                                                 >
-                                                    <span className="text-[11px] font-black uppercase tracking-widest mb-1 opacity-90">{index === 0 ? 'Hoy' : index === 1 ? 'Mañana' : date.toLocaleDateString('es-ES', { weekday: 'long' })}</span>
+                                                    <span className="text-[11px] font-black uppercase tracking-widest mb-1 opacity-90">{index === 0 ? 'Hoy' : date.toLocaleDateString('es-ES', { weekday: 'long' }).split(',')[0]}</span>
                                                     <span className="text-5xl font-black">{date.getDate()}</span>
-                                                    <span className="text-[11px] font-black uppercase mt-1 opacity-90">{date.toLocaleDateString('es-ES', { weekday: 'short' })}</span>
+                                                    <span className="text-[11px] font-black uppercase mt-1 opacity-90">{date.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.','')}</span>
                                                 </Button>
                                             ))}
                                             <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
@@ -388,10 +388,10 @@ export default function AssistantPage() {
                                         </div>
                                     </section>
                                 </Card>
-                                <Button size="xl" className="w-full h-auto py-10 rounded-3xl" onClick={handleAddToCart}>
+                                <Button size="xl" className="w-full h-auto py-8 rounded-3xl" onClick={handleAddToCart}>
                                     <div className="text-left">
-                                        <span className="block text-xs font-black uppercase tracking-[0.4em] opacity-80 mb-1">Confirmar Operación</span>
-                                        <span className="text-4xl font-black uppercase tracking-tighter">Finalizar y Agregar</span>
+                                        <span className="block text-xs font-black uppercase tracking-[0.4em] opacity-80 mb-1">Confirmar Logística</span>
+                                        <span className="text-3xl font-black uppercase tracking-tighter">Finalizar y Agregar</span>
                                     </div>
                                     <CheckCircle className="text-5xl ml-8" />
                                 </Button>
