@@ -49,6 +49,15 @@ export interface Admin {
 
 export type User = (Omit<Staff, 'pin'> & { type: 'staff' }) | (Admin & { type: 'admin' });
 
+export interface PettyCashItem {
+  id: string;
+  category: string;
+  concept: string;
+  authorizedBy: string;
+  amount: number;
+  date: string;
+}
+
 export interface Sale {
   id: string;
   folio: string;
@@ -75,6 +84,8 @@ export interface CashoutRecord {
   totalCash: number;
   totalCard: number;
   totalTransfer: number;
+  pettyCashExpenses: number;
+  pettyCashItems: PettyCashItem[];
   physicalCount: number;
   difference: number;
   notes?: string;

@@ -36,6 +36,7 @@ export default function AdminReportsPage() {
               <TableHead>Usuario</TableHead>
               <TableHead>Terminal</TableHead>
               <TableHead>Venta Total</TableHead>
+              <TableHead>Gastos Caja</TableHead>
               <TableHead>Efectivo Contado</TableHead>
               <TableHead>Diferencia</TableHead>
             </TableRow>
@@ -43,7 +44,7 @@ export default function AdminReportsPage() {
           <TableBody>
             {cashouts.length === 0 && (
                 <TableRow>
-                    <TableCell colSpan={6} className="h-24 text-center">
+                    <TableCell colSpan={7} className="h-24 text-center">
                         No hay registros de cortes de caja.
                     </TableCell>
                 </TableRow>
@@ -59,6 +60,7 @@ export default function AdminReportsPage() {
                 <TableCell className="font-medium">{co.staffName}</TableCell>
                 <TableCell>{co.terminalId}</TableCell>
                 <TableCell>{formatCurrency(co.totalSales)}</TableCell>
+                <TableCell>{formatCurrency(co.pettyCashExpenses)}</TableCell>
                 <TableCell>{formatCurrency(co.physicalCount)}</TableCell>
                 <TableCell>
                   <Badge variant={co.difference === 0 ? 'default' : 'destructive'}

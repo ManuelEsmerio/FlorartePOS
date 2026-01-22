@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, ReactNode, useState } from 'react';
-import type { Sale, CashoutRecord, Product, Staff } from './types';
+import type { Sale, CashoutRecord, Product, Staff, PettyCashItem } from './types';
 import useLocalStorage from '@/hooks/use-local-storage';
 import { mockProducts, mockStaff } from './mock-data';
 import { generateFolio } from './utils';
