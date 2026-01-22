@@ -15,9 +15,9 @@ export default function PosPage() {
       <PosHeader activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
       <div className="flex flex-1 overflow-hidden">
         <main className="flex-1 flex flex-col overflow-hidden">
-           <div className="p-6 pb-2">
-            <ProductGrid activeCategory={activeCategory} />
-           </div>
+           <ScrollArea className="flex-1">
+             <ProductGrid activeCategory={activeCategory} />
+           </ScrollArea>
         </main>
         <PosSidebar />
       </div>
