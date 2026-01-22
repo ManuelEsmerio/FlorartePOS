@@ -47,7 +47,7 @@ export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps
       transition={{ type: "spring", stiffness: 400, damping: 40 }}
       className="relative"
     >
-      <div className="absolute inset-y-0 right-0 bg-destructive rounded-2xl flex items-center justify-end px-6 text-destructive-foreground w-2/5">
+      <div className="absolute inset-y-0 right-0 bg-destructive rounded-2xl flex items-center justify-center text-destructive-foreground w-24">
         <Trash2 size={20} />
       </div>
       <motion.div
@@ -56,7 +56,7 @@ export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps
         dragElastic={{ left: 0.2, right: 0 }}
         onDragEnd={handleDragEnd}
         className={cn(
-            "relative p-4 rounded-2xl flex items-center justify-between cursor-grab active:cursor-grabbing border",
+            "relative p-4 rounded-2xl flex items-center justify-between cursor-grab active:cursor-grabbing border bg-card",
             itemBgColor,
             itemBorderColor
         )}

@@ -203,10 +203,8 @@ export default function AssistantPage() {
                                         <Button 
                                             key={cat} 
                                             onClick={() => setActiveCategory(cat)}
-                                            className={cn(
-                                                "px-10 py-4 rounded-full text-sm font-black uppercase tracking-widest whitespace-nowrap shadow-sm",
-                                                activeCategory === cat ? 'bg-primary text-primary-foreground' : 'bg-card border-2'
-                                            )}
+                                            variant={activeCategory === cat ? 'default' : 'outline'}
+                                            className="px-10 py-4 rounded-full text-sm font-black uppercase tracking-widest whitespace-nowrap shadow-sm"
                                         >
                                             {cat}
                                         </Button>
