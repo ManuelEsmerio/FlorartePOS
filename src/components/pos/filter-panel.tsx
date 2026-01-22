@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetFooter,
-} from '@/components/ui/sheet';
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -73,18 +73,18 @@ export function FilterPanel({ isOpen, onOpenChange, onApply, initialState }: Fil
   };
 
   return (
-    <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent className="w-full max-w-lg p-0 flex flex-col" side="right">
-        <SheetHeader className="p-6 border-b flex flex-row items-center justify-between">
-          <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                <SlidersHorizontal />
-            </div>
-            <SheetTitle className="text-2xl">Filtros</SheetTitle>
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-lg p-0">
+        <DialogHeader className="p-6 pb-0">
+           <div className="flex items-center justify-between">
+            <DialogTitle className="text-2xl flex items-center gap-3">
+              <SlidersHorizontal />
+              Filtros
+            </DialogTitle>
+            <Button variant="link" onClick={handleClear} className="text-muted-foreground">Limpiar</Button>
           </div>
-          <Button variant="link" onClick={handleClear} className="text-muted-foreground">Limpiar</Button>
-        </SheetHeader>
-        <ScrollArea className="flex-1">
+        </DialogHeader>
+        <ScrollArea className="max-h-[70vh]">
           <div className="p-6 space-y-10">
             <section className="space-y-6">
               <h3 className="text-lg font-bold flex items-center gap-2"><DollarSign className="text-primary"/>Rango de Precio</h3>
@@ -133,13 +133,13 @@ export function FilterPanel({ isOpen, onOpenChange, onApply, initialState }: Fil
             </section>
           </div>
         </ScrollArea>
-        <SheetFooter className="p-6 border-t bg-card/50">
+        <DialogFooter className="p-6 pt-0">
           <Button size="xl" className="w-full" onClick={handleApply}>
             <CheckCircle className="mr-2"/>
             Aplicar Filtros
           </Button>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
