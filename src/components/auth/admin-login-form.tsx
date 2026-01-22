@@ -104,5 +104,6 @@ export function AdminLoginForm() {
             </CardContent>
         </Card>
     </div>
+    </div>
   );
 }
