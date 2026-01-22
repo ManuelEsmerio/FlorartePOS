@@ -8,7 +8,7 @@ export default function AuthPage() {
       <Tabs defaultValue="staff" className="w-full">
         <TabsList className="grid w-full grid-cols-2 h-14">
           <TabsTrigger value="staff" className="text-lg">Personal</TabsTrigger>
-          <TabsTrigger value="admin" className="text-lg">Admin</radix-tabs-trigger>
+          <TabsTrigger value="admin" className="text-lg">Admin</TabsTrigger>
         </TabsList>
         <TabsContent value="staff" className="mt-8">
           <StaffLoginForm />
