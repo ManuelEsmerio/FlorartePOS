@@ -1,0 +1,95 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { ProductForm } from './product-form';
+import type { Product } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+
+interface ProductActionsProps {
+  product?: Product;
+  onDelete: (id: string) => void;
+  onSave: (product: Product) => void;
+}
+
+export function ProductActions({ product, onDelete, onSave }: ProductActionsProps) {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const { toast } = useToast();
+
+  const handleDelete = () => {
+    if (product) {
+      onDelete(product.id);
+      setIsAlertOpen(false);
+      toast({ title: 'Producto eliminado', description: `"${product.name}" fue eliminado.` });
+    }
+  };
+
+  if (!product) { // For "Add new product" button
+    return (
+      <>
+        <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} onSave={onSave} />
+        <Button onClick={() => setIsFormOpen(true)}>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Agregar Producto
+        </Button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} product={product} onSave={onSave} />
+      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Esta acción no se puede deshacer. Esto eliminará permanentemente el producto "{product.name}".
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>Eliminar</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="h-8 w-8 p-0">
+            <span className="sr-only">Abrir menú</span>
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => setIsFormOpen(true)}>Editar</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="text-red-600" onClick={() => setIsAlertOpen(true)}>
+            Eliminar
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
+  );
+}

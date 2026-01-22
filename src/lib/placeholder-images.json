@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prod_001",
+      "description": "A beautiful bouquet of red roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1616844868137-7ffaf43c2d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZWQlMjByb3Nlc3xlbnwwfHx8fDE3NjkwNjc3NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red roses"
+    },
+    {
+      "id": "prod_002",
+      "description": "A vibrant bouquet of assorted tulips.",
+      "imageUrl": "https://images.unsplash.com/photo-1708281105357-d09d24bc4e6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb2xvcmZ1bCUyMHR1bGlwc3xlbnwwfHx8fDE3NjkxMDUzMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "colorful tulips"
+    },
+    {
+      "id": "prod_003",
+      "description": "A cheerful arrangement of sunflowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1630787863782-194cfee87c79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VuZmxvd2VyJTIwYm91cXVldHxlbnwwfHx8fDE3NjkxMDUzMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunflower bouquet"
+    },
+    {
+      "id": "prod_004",
+      "description": "A delicate orchid plant in a ceramic pot.",
+      "imageUrl": "https://images.unsplash.com/photo-1748115234721-31937e4a29b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b3JjaGlkJTIwcGxhbnR8ZW58MHx8fHwxNzY5MTA1MzA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orchid plant"
+    },
+    {
+      "id": "prod_005",
+      "description": "A cute and cuddly teddy bear.",
+      "imageUrl": "https://images.unsplash.com/photo-1648311203209-da34f7d0d800?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZWRkeSUyMGJlYXJ8ZW58MHx8fHwxNzY5MDIyNzY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "teddy bear"
+    },
+    {
+      "id": "prod_006",
+      "description": "A romantic mix of lilies and roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1558879860-45f24b366ea1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmbG93ZXIlMjBhcnJhbmdlbWVudHxlbnwwfHx8fDE3NjkwNjc3NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "flower arrangement"
+    },
+    {
+      "id": "prod_007",
+      "description": "A box of fine chocolates.",
+      "imageUrl": "https://images.unsplash.com/photo-1635843945732-08f2cc685f9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3glMjBjaG9jb2xhdGVzfGVufDB8fHx8MTc2OTEwNTMwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "box chocolates"
+    },
+    {
+      "id": "prod_008",
+      "description": "A helium balloon for celebrations.",
+      "imageUrl": "https://images.unsplash.com/photo-1553704582-79417a629e83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2VsZWJyYXRpb24lMjBiYWxsb29ufGVufDB8fHx8MTc2OTEwNTMwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "celebration balloon"
+    },
+    {
+      "id": "custom_arrangement",
+      "description": "A custom floral arrangement.",
+      "imageUrl": "https://images.unsplash.com/photo-1584645777623-371a8b23543f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjdXN0b20lMjBhcnJhbmdlbWVudHxlbnwwfHx8fDE3NjkxMDUzMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "custom arrangement"
+    },
+    {
+      "id": "avatar_01",
+      "description": "Avatar for Ana Gómez",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjkwOTIyNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar_02",
+      "description": "Avatar for Carlos Ruiz",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjkxMDMyNzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar_03",
+      "description": "Avatar for Sofía Castro",
+      "imageUrl": "https://images.unsplash.com/photo-1662850886700-4ec19bd30d11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwc21pbGluZ3xlbnwwfHx8fDE3NjkwOTg5MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "avatar_admin",
+      "description": "Avatar for Admin",
+      "imageUrl": "https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjkwNzg1MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional portrait"
+    }
+  ]
 }
