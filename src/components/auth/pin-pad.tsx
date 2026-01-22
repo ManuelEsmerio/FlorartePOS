@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Backspace } from 'lucide-react';
+import { Delete } from 'lucide-react';
 
 interface PinPadProps {
   onInput: (digit: string) => void;
@@ -37,7 +37,7 @@ export function PinPad({ onInput, onDelete, onEnter, showEnter = true }: PinPadP
         onClick={onDelete}
         aria-label="Borrar"
       >
-        <Backspace className="h-8 w-8" />
+        <Delete className="h-8 w-8" />
       </Button>
       <Button
         variant="secondary"
