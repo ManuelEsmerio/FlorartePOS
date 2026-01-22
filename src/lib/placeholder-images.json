@@ -49,6 +49,198 @@
       "imageHint": "celebration balloon"
     },
     {
+      "id": "prod_009",
+      "description": "A classic funeral wreath with white flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1572913498363-6c17235086e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdW5lcmFsJTIwd3JlYXRofGVufDB8fHx8MTc2OTU4MjYwMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "funeral wreath"
+    },
+    {
+      "id": "prod_010",
+      "description": "A basket with fruits and flowers for get well wishes.",
+      "imageUrl": "https://images.unsplash.com/photo-1600299687982-7f9389547533?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbG93ZXIlMjBmcnVpdCUyMGJhc2tldHxlbnwwfHx8fDE3Njk1ODI2MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fruit basket"
+    },
+    {
+      "id": "prod_011",
+      "description": "An elegant bouquet of white lilies.",
+      "imageUrl": "https://images.unsplash.com/photo-1565983713350-a2373a4b6c30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMGxpbGllcyUyMGJvdXF1ZXR8ZW58MHx8fHwxNzY5NTgyNjAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white lilies"
+    },
+    {
+      "id": "prod_012",
+      "description": "A grand arrangement of 100 red roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1555543118-028452419782?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHwxMDAlMjByb3Nlc3xlbnwwfHx8fDE3Njk1ODI2MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "100 roses"
+    },
+    {
+      "id": "prod_013",
+      "description": "A vibrant bouquet of multicolor gerbera daisies.",
+      "imageUrl": "https://images.unsplash.com/photo-1563241443-69f33b149d4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnZXJiZXJhJTIwZGFpc2llc3xlbnwwfHx8fDE3Njk1ODI2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gerbera daisies"
+    },
+    {
+      "id": "prod_014",
+      "description": "A beautiful succulent terrarium.",
+      "imageUrl": "https://images.unsplash.com/photo-1509423350717-c73932a3e6b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWNjdWxlbnQlMjB0ZXJyYXJpdW18ZW58MHx8fHwxNzY5NTgyNjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "succulent terrarium"
+    },
+    {
+      "id": "prod_015",
+      "description": "A festive floral arrangement for birthdays.",
+      "imageUrl": "https://images.unsplash.com/photo-1560931990-117534d40237?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaXJ0aGRheSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "birthday flowers"
+    },
+    {
+      "id": "prod_016",
+      "description": "A lovely bouquet of pink peonies.",
+      "imageUrl": "https://images.unsplash.com/photo-15255432008ed5-04b13d35133d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaW5rJTIwcGVvbGllcyUyMGJvdXF1ZXR8ZW58MHx8fHwxNzY5NTgyNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pink peonies"
+    },
+    {
+      "id": "prod_017",
+      "description": "A sweet flower arrangement for a new baby boy.",
+      "imageUrl": "https://images.unsplash.com/photo-1526425303914-190f8efc07ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZXdib3JuJTIwYmx1ZSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "newborn flowers"
+    },
+    {
+      "id": "prod_018",
+      "description": "A sweet flower arrangement for a new baby girl.",
+      "imageUrl": "https://images.unsplash.com/photo-1614798679014-4384a249363a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZXdib3JuJTIwcGluayUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "newborn flowers"
+    },
+    {
+      "id": "prod_019",
+      "description": "An elegant floral wreath for an anniversary.",
+      "imageUrl": "https://images.unsplash.com/photo-1627393444066-5e5884a44131?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbm5pdmVyc2FyeSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anniversary flowers"
+    },
+    {
+      "id": "prod_020",
+      "description": "A celebratory bouquet for a graduation.",
+      "imageUrl": "https://images.unsplash.com/photo-1531306914389-a3b01c3db473?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmFkdWF0aW9uJTIwYm91cXVldHxlbnwwfHx8fDE3Njk1ODI2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graduation bouquet"
+    },
+    {
+      "id": "prod_021",
+      "description": "A romantic heart-shaped arrangement of roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1550017180-2c8c7acd2e67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFydCUyMHJvc2VzfGVufDB8fHx8MTc2OTU4MjYwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "heart roses"
+    },
+    {
+      "id": "prod_022",
+      "description": "A potted lavender plant.",
+      "imageUrl": "https://images.unsplash.com/photo-1594903335593-185a66a19f79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXZlbmRlciUyMHBsYW50fGVufDB8fHx8MTc2OTU4MjYwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lavender plant"
+    },
+    {
+      "id": "prod_023",
+      "description": "A cheerful bouquet of yellow tulips.",
+      "imageUrl": "https://images.unsplash.com/photo-1518701045095-24a9e51591de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWQlMjB5ZWxsb3clMjB0dWxpcHN8ZW58MHx8fHwxNzY5NTgyNjEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yellow tulips"
+    },
+    {
+      "id": "prod_024",
+      "description": "An exotic arrangement of orchids and lilies.",
+      "imageUrl": "https://images.unsplash.com/photo-1533616688484-95c711556a80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvcmNoaWQlMjBsaWx5JTIwYXJhbmdlbWVudHxlbnwwfHx8fDE3Njk1ODI2MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orchid arrangement"
+    },
+    {
+      "id": "prod_025",
+      "description": "A luxury box of preserved eternal roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1620042324483-36f731c895f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcmVzZXJ2ZWQlMjByb3Nlc3xlbnwwfHx8fDE3Njk1ODI2MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eternal roses"
+    },
+    {
+      "id": "prod_026",
+      "description": "A magical unicorn plush toy.",
+      "imageUrl": "https://images.unsplash.com/photo-1599949163013-43a99a8ea3a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1bmljb3JuJTIwcGx1c2h8ZW58MHx8fHwxNzY5NTgyNjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "unicorn toy"
+    },
+    {
+      "id": "prod_027",
+      "description": "A gift set with a bottle of wine and flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1588623228913-9a72175b22f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aW5lJTIwYW5kJTIwZmxvd2Vyc3xlbnwwfHx8fDE3Njk1ODI2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wine flowers"
+    },
+    {
+      "id": "prod_028",
+      "description": "A cross-shaped floral arrangement for funerals.",
+      "imageUrl": "https://images.unsplash.com/photo-1622332155034-11f8101a51c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdW5lcmFsJTIwY3Jvc3N8ZW58MHx8fHwxNzY5NTgyNjEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "funeral cross"
+    },
+    {
+      "id": "prod_029",
+      "description": "A miniature bonsai tree in a ceramic pot.",
+      "imageUrl": "https://images.unsplash.com/photo-1579269131235-3c1a3a99260d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib25zYWklMjB0cmVlfGVufDB8fHx8MTc2OTU4MjYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bonsai tree"
+    },
+    {
+      "id": "prod_030",
+      "description": "A simple and beautiful bouquet of daisies.",
+      "imageUrl": "https://images.unsplash.com/photo-1558601269-e396b2781446?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYWlzeSUyMGJvdXF1ZXR8ZW58MHx8fHwxNzY5NTgyNjE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "daisy bouquet"
+    },
+    {
+      "id": "prod_031",
+      "description": "A vibrant arrangement with tropical flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1530022223039-b5936855146b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cm9waWNhbCUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tropical flowers"
+    },
+    {
+      "id": "prod_032",
+      "description": "A 'Get Well Soon' balloon with flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1586790033163-71a7a431a473?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnZXQlMjB3ZWxsJTIwYmFsbG9vbnxlbnwwfHx8fDE3Njk1ODI2MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "get well"
+    },
+    {
+      "id": "prod_033",
+      "description": "A colorful bouquet of carnations.",
+      "imageUrl": "https://images.unsplash.com/photo-1604398939005-6a56e7e9b31a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJuYXRpb24lMjBib3VxdWV0fGVufDB8fHx8MTc2OTU4MjYxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carnation bouquet"
+    },
+    {
+      "id": "prod_034",
+      "description": "A large and luxurious flower arrangement.",
+      "imageUrl": "https://images.unsplash.com/photo-1579622538428-e676131c4f52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBmbG93ZXJzfGVufDB8fHx8MTc2OTU4MjYxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury flowers"
+    },
+    {
+      "id": "prod_035",
+      "description": "A potted snake plant (Sansevieria).",
+      "imageUrl": "https://images.unsplash.com/photo-1592150621744-aca64f48394a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbmFrZSUyMHBsYW50fGVufDB8fHx8MTc2OTU4MjYxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snake plant"
+    },
+    {
+      "id": "prod_036",
+      "description": "A small and cuddly teddy bear.",
+      "imageUrl": "https://images.unsplash.com/photo-1544390326-4d0f523c94a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbWFsbCUyMHRlZGR5fGVufDB8fHx8MTc2OTU4MjYxOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "small teddy"
+    },
+    {
+      "id": "prod_037",
+      "description": "A beautiful arrangement of 50 pink and red roses.",
+      "imageUrl": "https://images.unsplash.com/photo-1580691572986-e3d085942488?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmaWZ0eSUyMHJvc2VzfGVufDB8fHx8MTc2OTU4MjYxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fifty roses"
+    },
+    {
+      "id": "prod_038",
+      "description": "A tasteful basket arrangement for condolences.",
+      "imageUrl": "https://images.unsplash.com/photo-1562991096-b74f6e1b8022?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb25kb2xlbmNlJTIwYmFza2V0fGVufDB8fHx8MTc2OTU4MjYxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "condolence basket"
+    },
+    {
+      "id": "prod_039",
+      "description": "A colorful bouquet of alstroemeria (Peruvian lilies).",
+      "imageUrl": "https://images.unsplash.com/photo-1627910113533-31f084606756?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbHN0cm9lbWVyaWElMjBib3VxdWV0fGVufDB8fHx8MTc2OTU4MjYyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "alstroemeria bouquet"
+    },
+    {
+      "id": "prod_040",
+      "description": "A low, long flower arrangement for a table centerpiece.",
+      "imageUrl": "https://images.unsplash.com/photo-1622383742337-6759c9047206?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbG93ZXIlMjBjZW50ZXJwaWVjZXxlbnwwfHx8fDE3Njk1ODI2MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "flower centerpiece"
+    },
+    {
       "id": "custom_arrangement",
       "description": "A custom floral arrangement.",
       "imageUrl": "https://images.unsplash.com/photo-1584645777623-371a8b23543f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjdXN0b20lMjBhcnJhbmdlbWVudHxlbnwwfHx8fDE3NjkxMDUzMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
