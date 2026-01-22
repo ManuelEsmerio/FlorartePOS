@@ -474,7 +474,7 @@ export default function AssistantPage() {
                                             <span className="text-sm font-bold text-muted-foreground uppercase tracking-widest">Total</span>
                                             <span className="text-4xl font-black text-foreground tracking-tight">{formatCurrency(totalCost)}</span>
                                         </div>
-                                        <Button size="xl" className="w-full h-auto py-6 rounded-2xl text-xl font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg shadow-primary/20" onClick={() => setStep(4)} disabled={combinedRecipe.length === 0}>
+                                        <Button size="xl" className="w-full h-auto py-6 rounded-2xl text-xl font-black uppercase tracking-widest flex items-center justify-center gap-3 shadow-lg shadow-primary/20" onClick={() => setStep(3)} disabled={combinedRecipe.length === 0}>
                                             Siguiente <ArrowRight className="text-3xl" />
                                         </Button>
                                     </div>

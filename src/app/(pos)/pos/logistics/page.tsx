@@ -24,6 +24,8 @@ import {
   Sunrise,
   Sun,
   Moon,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -67,16 +69,45 @@ export default function LogisticsPage() {
         currentFee={deliveryFee}
       />
        <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-        <DialogContent className="w-auto p-0">
-          <Calendar
-            mode="single"
-            selected={selectedDate}
-            onSelect={(date) => {
-                setSelectedDate(date);
-                setIsCalendarOpen(false);
-            }}
-            initialFocus
-          />
+        <DialogContent className="max-w-[640px] p-0 rounded-4xl">
+            <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={(date) => {
+                    if (date) setSelectedDate(date);
+                    setIsCalendarOpen(false);
+                }}
+                classNames={{
+                    root: "p-10",
+                    caption: "flex items-center justify-between mb-8 relative",
+                    caption_label: "text-3xl font-black tracking-tight",
+                    nav_button_previous: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
+                    nav_button_next: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
+                    head_row: "grid grid-cols-7 mb-6",
+                    head_cell: "text-center text-[11px] font-black text-slate-400 uppercase",
+                    table: "w-full",
+                    body: "w-full",
+                    row: "grid grid-cols-7 gap-3",
+                    cell: "aspect-square",
+                    day: "h-full w-full rounded-2xl text-xl font-black border-2 border-slate-100 hover:bg-muted",
+                    day_selected: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full shadow-lg shadow-primary/30 ring-4 ring-primary/10",
+                    day_today: "border-primary",
+                    day_outside: "text-muted-foreground/30 pointer-events-none",
+                    day_disabled: "text-muted-foreground/30 pointer-events-none bg-muted/50",
+                }}
+                components={{
+                    IconLeft: () => <ChevronLeft className="h-8 w-8" />,
+                    IconRight: () => <ChevronRight className="h-8 w-8" />,
+                }}
+            />
+            <div className="p-10 pt-0 flex gap-6">
+                <Button variant="outline" className="flex-1 py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
+                    Cancelar
+                </Button>
+                <Button className="flex-[1.5] py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
+                    Confirmar Fecha
+                </Button>
+            </div>
         </DialogContent>
       </Dialog>
       <div className="flex h-screen flex-col bg-muted/30">
