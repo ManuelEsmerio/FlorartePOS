@@ -56,7 +56,7 @@ export interface Sale {
   total: number;
   subtotal: number;
   tax: number;
-  paymentMethod: 'Efectivo' | 'Tarjeta' | 'Transferencia' | 'Mixto';
+  paymentMethod: 'Efectivo' | 'Tarjeta' | 'Transferencia';
   cashReceived?: number;
   change?: number;
   date: string;

@@ -3,7 +3,7 @@
 import { useAuth } from '@/lib/auth-provider';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { LogOut, Settings, LifeBuoy, Bell, Flower, User, PanelLeft } from 'lucide-react';
+import { LogOut, Settings, LifeBuoy, Bell, Flower2, UserCircle, PanelLeft, Receipt } from 'lucide-react';
 import { TERMINAL_ID, CATEGORIES } from '@/lib/constants';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -22,8 +22,8 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
     <header className="flex items-center justify-between border-b px-6 py-3 bg-card shrink-0 shadow-sm z-10">
       <div className="flex items-center gap-8">
         <Link href="/pos" className="flex items-center gap-3">
-          <div className="text-primary bg-muted p-2 rounded-2xl">
-            <Flower className="text-3xl" />
+          <div className="text-primary bg-primary/10 p-2 rounded-2xl">
+            <Flower2 className="text-3xl" />
           </div>
           <h2 className="text-xl font-black tracking-tight">FloraPOS</h2>
         </Link>
@@ -75,6 +75,11 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
                             </p>
                         </div>
                     </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => router.push('/pos/cashout')}>
+                        <Receipt className="mr-2 h-4 w-4" />
+                        <span>Corte de Caja</span>
+                    </DropdownMenuItem>
                     <DropdownMenuSeparator />
                      <DropdownMenuItem>
                         <Settings className="mr-2 h-4 w-4" />
