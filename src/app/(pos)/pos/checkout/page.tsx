@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useCart } from '@/lib/cart-provider';
 import { useData } from '@/lib/data-provider';
 import { useAuth } from '@/lib/auth-provider';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { TERMINAL_ID } from '@/lib/constants';
 import type { Sale } from '@/lib/types';
@@ -170,17 +170,50 @@ export default function CheckoutPage() {
         <section className="lg:col-span-7 bg-card rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8">
           <h2 className="text-2xl font-display mb-8">Método de Pago</h2>
           <div className="grid grid-cols-3 gap-4 mb-10">
-            <Button onClick={() => setPaymentMethod('Efectivo')} variant={paymentMethod === 'Efectivo' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base shadow-lg shadow-primary/20 transition-all">
-                <Banknote />
-                <span className="font-bold uppercase tracking-wide text-sm">Efectivo</span>
+          <Button
+              onClick={() => setPaymentMethod('Efectivo')}
+              variant={paymentMethod === 'Efectivo' ? 'default' : 'outline'}
+              className={cn(
+                'flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base transition-all',
+                paymentMethod === 'Efectivo'
+                  ? 'shadow-lg shadow-primary/20'
+                  : 'text-muted-foreground'
+              )}
+            >
+              <Banknote />
+              <span className="font-bold uppercase tracking-wide text-sm">
+                Efectivo
+              </span>
             </Button>
-            <Button onClick={() => setPaymentMethod('Tarjeta')} variant={paymentMethod === 'Tarjeta' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base text-muted-foreground hover:bg-accent transition-all">
-                <CreditCard />
-                <span className="font-bold uppercase tracking-wide text-sm">Tarjeta</span>
+            <Button
+              onClick={() => setPaymentMethod('Tarjeta')}
+              variant={paymentMethod === 'Tarjeta' ? 'default' : 'outline'}
+              className={cn(
+                'flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base transition-all',
+                paymentMethod === 'Tarjeta'
+                  ? 'shadow-lg shadow-primary/20'
+                  : 'text-muted-foreground'
+              )}
+            >
+              <CreditCard />
+              <span className="font-bold uppercase tracking-wide text-sm">
+                Tarjeta
+              </span>
             </Button>
-            <Button onClick={() => setPaymentMethod('Transferencia')} variant={paymentMethod === 'Transferencia' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base text-muted-foreground hover:bg-accent transition-all">
-                <Landmark />
-                <span className="font-bold uppercase tracking-wide text-sm">Transf.</span>
+            <Button
+              onClick={() => setPaymentMethod('Transferencia')}
+              variant={paymentMethod === 'Transferencia' ? 'default' : 'outline'}
+              className={cn(
+                'flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base transition-all',
+                paymentMethod === 'Transferencia'
+                  ? 'shadow-lg shadow-primary/20'
+                  : 'text-muted-foreground'
+              )}
+            >
+              <Landmark />
+              <span className="font-bold uppercase tracking-wide text-sm">
+                Transf.
+              </span>
             </Button>
           </div>
           
