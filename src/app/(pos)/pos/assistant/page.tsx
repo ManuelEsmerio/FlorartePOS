@@ -8,7 +8,7 @@ import { mockStems, mockExtras } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,7 @@ import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Label } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -187,6 +187,12 @@ export default function AssistantPage() {
             />
              <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                 <DialogContent className="max-w-[640px] p-0 rounded-4xl">
+                    <DialogHeader className="sr-only">
+                        <DialogTitle>Seleccionar fecha</DialogTitle>
+                        <DialogDescription>
+                            Elija una fecha del calendario para la entrega o recogida.
+                        </DialogDescription>
+                    </DialogHeader>
                     <Calendar
                         mode="single"
                         selected={selectedDate}

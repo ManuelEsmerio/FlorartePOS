@@ -8,7 +8,7 @@ import { formatCurrency, cn } from '@/lib/utils';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DeliveryFeeModal } from '@/components/pos/delivery-fee-modal';
@@ -70,6 +70,12 @@ export default function LogisticsPage() {
       />
        <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
         <DialogContent className="max-w-[640px] p-0 rounded-4xl">
+            <DialogHeader className="sr-only">
+                <DialogTitle>Seleccionar fecha de entrega</DialogTitle>
+                <DialogDescription>
+                    Elija una fecha del calendario para programar la entrega.
+                </DialogDescription>
+            </DialogHeader>
             <Calendar
                 mode="single"
                 selected={selectedDate}
