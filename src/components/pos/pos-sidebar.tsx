@@ -7,6 +7,7 @@ import { formatCurrency } from '@/lib/utils';
 import { CartItem } from './cart-item';
 import { ShoppingCart, Trash2, Save, FileText, ShoppingCartIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { AnimatePresence } from 'framer-motion';
 
 export function PosSidebar() {
   const { items, subtotal, tax, total, clearCart } = useCart();
@@ -50,9 +51,11 @@ export function PosSidebar() {
           </div>
         ) : (
           <div className="p-6 space-y-4">
-            {items.map((item) => (
-              <CartItem key={item.id} item={item} />
-            ))}
+            <AnimatePresence>
+              {items.map((item) => (
+                <CartItem key={item.id} item={item} />
+              ))}
+            </AnimatePresence>
           </div>
         )}
       </ScrollArea>
