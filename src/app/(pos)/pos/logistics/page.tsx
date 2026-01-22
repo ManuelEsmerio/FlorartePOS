@@ -8,7 +8,7 @@ import { formatCurrency, cn } from '@/lib/utils';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DeliveryFeeModal } from '@/components/pos/delivery-fee-modal';
@@ -66,6 +66,19 @@ export default function LogisticsPage() {
         onSave={setDeliveryFee}
         currentFee={deliveryFee}
       />
+       <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
+        <DialogContent className="w-auto p-0">
+          <Calendar
+            mode="single"
+            selected={selectedDate}
+            onSelect={(date) => {
+                setSelectedDate(date);
+                setIsCalendarOpen(false);
+            }}
+            initialFocus
+          />
+        </DialogContent>
+      </Dialog>
       <div className="flex h-screen flex-col bg-muted/30">
         <header className="h-24 bg-card border-b flex items-center justify-between px-8 shrink-0 z-20">
           <div className="flex items-center gap-4">
@@ -191,25 +204,10 @@ export default function LogisticsPage() {
                                     </Button>
                                 ))}
                             </div>
-                            <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                                <PopoverTrigger asChild>
-                                <Button variant="outline" size="icon" className="h-28 w-28 rounded-3xl flex-col gap-2">
-                                    <CalendarIcon/>
-                                    <span className="text-xs font-bold">Más fechas</span>
-                                </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                <Calendar
-                                    mode="single"
-                                    selected={selectedDate}
-                                    onSelect={(date) => {
-                                        setSelectedDate(date);
-                                        setIsCalendarOpen(false);
-                                    }}
-                                    initialFocus
-                                />
-                                </PopoverContent>
-                            </Popover>
+                            <Button variant="outline" size="icon" className="h-28 w-28 rounded-3xl flex-col gap-2" onClick={() => setIsCalendarOpen(true)}>
+                                <CalendarIcon/>
+                                <span className="text-xs font-bold">Más fechas</span>
+                            </Button>
                         </div>
                     </section>
                     <section className="space-y-6">
