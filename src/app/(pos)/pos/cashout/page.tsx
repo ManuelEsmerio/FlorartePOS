@@ -16,7 +16,18 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PettyCashForm } from './petty-cash-form';
-import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle, ArrowLeft, Trash2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
 const bills = denominations.filter(d => d >= 20);
@@ -92,6 +103,8 @@ export default function CashoutPage() {
   );
   const [pettyCashItems, setPettyCashItems] = useState<PettyCashItem[]>([]);
   const [isPettyCashFormOpen, setIsPettyCashFormOpen] = useState(false);
+  const [isConfirmCloseOpen, setIsConfirmCloseOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<PettyCashItem | null>(null);
 
   const salesToday = sales.filter(sale => new Date(sale.date).toDateString() === new Date().toDateString());
 
@@ -131,6 +144,14 @@ export default function CashoutPage() {
     setPettyCashItems(prev => [...prev, item]);
     toast({ title: 'Salida de Efectivo Guardada', description: `${formatCurrency(item.amount)} por "${item.concept}"` });
   };
+  
+  const handleDeletePettyCash = () => {
+    if (!itemToDelete) return;
+    setPettyCashItems(prev => prev.filter(item => item.id !== itemToDelete.id));
+    toast({ title: 'Salida eliminada', description: `El gasto por "${itemToDelete.concept}" ha sido eliminado.`});
+    setItemToDelete(null);
+  };
+
 
   const handleFinalize = () => {
     if (!user || user.type !== 'staff') {
@@ -176,6 +197,35 @@ export default function CashoutPage() {
         onOpenChange={setIsPettyCashFormOpen}
         onSave={handleSavePettyCash}
       />
+      <AlertDialog open={isConfirmCloseOpen} onOpenChange={setIsConfirmCloseOpen}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>¿Confirmar Cierre de Turno?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Esta acción es irreversible. Se generará un reporte de corte de caja y no podrás realizar más ventas en este turno.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleFinalize}>Confirmar Cierre</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={!!itemToDelete} onOpenChange={() => setItemToDelete(null)}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>¿Eliminar Salida de Efectivo?</AlertDialogTitle>
+                <AlertDialogDescription>
+                    Esta acción no se puede deshacer. Se eliminará el registro de gasto por "{itemToDelete?.concept}" por un monto de {formatCurrency(itemToDelete?.amount || 0)}.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleDeletePettyCash}>Eliminar</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <ScrollArea className="h-screen">
         <div className="max-w-[1440px] mx-auto px-6 py-8 printable">
           <header className="flex justify-between items-center mb-10 no-print">
@@ -293,12 +343,13 @@ export default function CashoutPage() {
                     <TableHead>Concepto</TableHead>
                     <TableHead>Autorizado por</TableHead>
                     <TableHead className="text-right">Monto</TableHead>
+                    <TableHead className="text-right w-[100px]">Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {pettyCashItems.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">No hay salidas de efectivo registradas.</TableCell>
+                      <TableCell colSpan={5} className="text-center h-24 text-muted-foreground">No hay salidas de efectivo registradas.</TableCell>
                     </TableRow>
                   ) : (
                     pettyCashItems.map(item => (
@@ -307,6 +358,11 @@ export default function CashoutPage() {
                         <TableCell>{item.concept}</TableCell>
                         <TableCell>{item.authorizedBy}</TableCell>
                         <TableCell className="text-right font-medium">{formatCurrency(item.amount)}</TableCell>
+                        <TableCell className="text-right">
+                            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive" onClick={() => setItemToDelete(item)}>
+                                <Trash2 className="size-4" />
+                            </Button>
+                        </TableCell>
                       </TableRow>
                     ))
                   )}
@@ -315,7 +371,7 @@ export default function CashoutPage() {
           </div>
 
           <div className="flex flex-col items-center gap-6 max-w-2xl mx-auto no-print">
-            <Button className="w-full h-24 rounded-card text-3xl font-black shadow-xl shadow-primary/30" onClick={handleFinalize}>
+            <Button className="w-full h-24 rounded-card text-3xl font-black shadow-xl shadow-primary/30" onClick={() => setIsConfirmCloseOpen(true)}>
                 <Lock className="mr-5 size-8"/> Finalizar Cierre de Turno
             </Button>
             <p className="text-[10px] text-muted-foreground text-center px-12 leading-loose font-bold uppercase tracking-widest">
