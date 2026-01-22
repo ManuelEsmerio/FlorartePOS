@@ -1,20 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/lib/auth-provider';
 import type { PettyCashItem } from '@/lib/types';
+import { formatCurrency, cn } from '@/lib/utils';
+import { Flower2, SprayCan, Coffee, Utensils, Truck, MoreHorizontal, Delete, UserCircle } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface PettyCashFormProps {
   isOpen: boolean;
@@ -22,17 +22,62 @@ interface PettyCashFormProps {
   onSave: (item: PettyCashItem) => void;
 }
 
-const expenseCategories = ['Proveedor', 'Transporte', 'Suministros', 'Mantenimiento', 'Otro'];
+const expenseCategories = [
+  { name: 'Insumos', icon: Flower2 },
+  { name: 'Limpieza', icon: SprayCan },
+  { name: 'Cafetería', icon: Coffee },
+  { name: 'Comida', icon: Utensils },
+  { name: 'Transporte', icon: Truck },
+  { name: 'Otro', icon: MoreHorizontal },
+];
+
+const frequentConcepts = [
+  'Flores extra',
+  'Pasaje Metro',
+  'Bolsas celofán',
+  'Jabón manos',
+  'Cinta adhesiva',
+  'Pago a proveedor'
+];
 
 export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormProps) {
   const { user } = useAuth();
-  const [category, setCategory] = useState('');
+  const [category, setCategory] = useState('Insumos');
   const [concept, setConcept] = useState('');
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState('0');
+
+  useEffect(() => {
+    if (!isOpen) {
+      // Reset form on close
+      setCategory('Insumos');
+      setConcept('');
+      setAmount('0');
+    }
+  }, [isOpen]);
+
+  const handleNumpad = (value: string) => {
+    if (amount === '0') {
+      setAmount(value);
+    } else {
+      setAmount(amount + value);
+    }
+  };
+
+  const handleDecimal = () => {
+    if (!amount.includes('.')) {
+      setAmount(amount + '.');
+    }
+  };
+
+  const handleBackspace = () => {
+    setAmount(prev => prev.slice(0, -1) || '0');
+  };
 
   const handleSave = () => {
-    if (!category || !concept || !amount || parseFloat(amount) <= 0 || !user) {
-      // Maybe show a toast?
+    const numericAmount = parseFloat(amount);
+    if (!category || !concept || !numericAmount || numericAmount <= 0 || !user) {
+      // Maybe show a toast? For now, just console log.
+      console.error("Invalid petty cash item");
       return;
     }
 
@@ -41,51 +86,100 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
       category,
       concept,
       authorizedBy: user.name,
-      amount: parseFloat(amount),
+      amount: numericAmount,
       date: new Date().toISOString(),
     });
-
-    // Reset form and close
-    setCategory('');
-    setConcept('');
-    setAmount('');
+    
     onOpenChange(false);
   };
+  
+  const amountAsNumber = parseFloat(amount) || 0;
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Nueva Salida de Efectivo</DialogTitle>
-          <DialogDescription>
-            Registra un gasto o salida de dinero de la caja.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="category" className="text-right">Categoría</Label>
-            <Select value={category} onValueChange={setCategory}>
-                <SelectTrigger className="col-span-3"><SelectValue placeholder="Seleccionar..." /></SelectTrigger>
-                <SelectContent>{expenseCategories.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
-            </Select>
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="concept" className="text-right">Concepto</Label>
-            <Input id="concept" value={concept} onChange={e => setConcept(e.target.value)} className="col-span-3" />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="amount" className="text-right">Monto</Label>
-            <Input id="amount" type="number" value={amount} onChange={e => setAmount(e.target.value)} className="col-span-3" />
-          </div>
-           <div className="grid grid-cols-4 items-center gap-4">
-            <Label className="text-right">Autorizado</Label>
-            <p className="col-span-3 text-sm font-medium text-muted-foreground">{user?.name}</p>
-          </div>
+      <DialogContent className="max-w-4xl p-0" onPointerDownOutside={(e) => e.preventDefault()}>
+        <div className="flex flex-col md:flex-row">
+            {/* Left Side */}
+            <div className="flex-1 p-8 overflow-y-auto">
+                <DialogHeader className="mb-8 text-left">
+                    <DialogTitle className="text-3xl font-bold">Nueva Salida de Caja</DialogTitle>
+                    <DialogDescription>Registra un gasto de forma rápida y táctil</DialogDescription>
+                </DialogHeader>
+
+                <section className="mb-8">
+                    <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Categoría</label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {expenseCategories.map(({ name, icon: Icon }) => (
+                            <Button 
+                                key={name}
+                                variant={category === name ? 'secondary' : 'outline'}
+                                className={cn(
+                                    "h-auto p-4 flex flex-col items-center gap-2 border-2",
+                                    category === name && "border-primary"
+                                )}
+                                onClick={() => setCategory(name)}
+                            >
+                                <Icon className={cn("h-7 w-7", category === name ? 'text-primary' : 'text-muted-foreground')} />
+                                <span className="font-medium">{name}</span>
+                            </Button>
+                        ))}
+                    </div>
+                </section>
+                
+                <section className="mb-8">
+                    <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Concepto</label>
+                    <div className="mb-4">
+                        <Input 
+                            placeholder="Describe el gasto..." 
+                            value={concept} 
+                            onChange={(e) => setConcept(e.target.value)}
+                        />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        {frequentConcepts.map(c => (
+                            <Button key={c} variant={concept === c ? 'default' : 'outline'} size="sm" onClick={() => setConcept(c)}>{c}</Button>
+                        ))}
+                    </div>
+                </section>
+
+                <section>
+                    <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Autorizado por</label>
+                    <Button variant="secondary" className="h-auto p-2 pr-5 border-2 border-primary">
+                        <Avatar className="h-10 w-10 mr-3">
+                           <AvatarImage src={user?.avatarUrl} alt={user?.name} data-ai-hint={user?.imageHint} />
+                           <AvatarFallback><UserCircle /></AvatarFallback>
+                        </Avatar>
+                        <span className="font-semibold">{user?.name}</span>
+                    </Button>
+                </section>
+            </div>
+
+            {/* Right Side */}
+            <div className="w-full md:w-[380px] bg-muted/50 p-8 border-l flex flex-col">
+                <div className="mb-6">
+                    <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">Monto Total</label>
+                    <div className="bg-background p-6 rounded-2xl border text-right">
+                        <span className="text-4xl font-bold">{formatCurrency(amountAsNumber)}</span>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 flex-1">
+                    {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(digit => (
+                        <Button key={digit} onClick={() => handleNumpad(digit)} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">{digit}</Button>
+                    ))}
+                    <Button onClick={handleDecimal} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">.</Button>
+                    <Button onClick={() => handleNumpad('0')} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">0</Button>
+                    <Button onClick={handleBackspace} variant="outline" className="h-16 sm:h-20 bg-card flex items-center justify-center">
+                        <Delete />
+                    </Button>
+                </div>
+                
+                <div className="mt-8 flex flex-col gap-3">
+                    <Button onClick={handleSave} size="lg" className="h-14 text-lg">Confirmar Salida</Button>
+                    <Button onClick={() => onOpenChange(false)} variant="ghost">Cancelar</Button>
+                </div>
+            </div>
         </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={handleSave}>Guardar Salida</Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
