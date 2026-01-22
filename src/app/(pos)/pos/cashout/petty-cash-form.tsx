@@ -8,12 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth-provider';
 import type { PettyCashItem } from '@/lib/types';
 import { formatCurrency, cn } from '@/lib/utils';
-import { Flower2, SprayCan, Coffee, Utensils, Truck, MoreHorizontal, Delete, UserCircle } from 'lucide-react';
+import { Flower2, SprayCan, Coffee, Utensils, Truck, MoreHorizontal, Delete, UserCircle, X } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface PettyCashFormProps {
@@ -44,23 +45,18 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
   const { user } = useAuth();
   const [category, setCategory] = useState('Insumos');
   const [concept, setConcept] = useState('');
-  const [amount, setAmount] = useState('0');
+  const [amount, setAmount] = useState('');
 
   useEffect(() => {
     if (!isOpen) {
-      // Reset form on close
       setCategory('Insumos');
       setConcept('');
-      setAmount('0');
+      setAmount('');
     }
   }, [isOpen]);
 
   const handleNumpad = (value: string) => {
-    if (amount === '0') {
-      setAmount(value);
-    } else {
-      setAmount(amount + value);
-    }
+    setAmount(prev => prev + value);
   };
 
   const handleDecimal = () => {
@@ -70,13 +66,12 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
   };
 
   const handleBackspace = () => {
-    setAmount(prev => prev.slice(0, -1) || '0');
+    setAmount(prev => prev.slice(0, -1));
   };
 
   const handleSave = () => {
     const numericAmount = parseFloat(amount);
     if (!category || !concept || !numericAmount || numericAmount <= 0 || !user) {
-      // Maybe show a toast? For now, just console log.
       console.error("Invalid petty cash item");
       return;
     }
@@ -99,11 +94,19 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl p-0" onPointerDownOutside={(e) => e.preventDefault()}>
         <div className="flex flex-col md:flex-row">
-            {/* Left Side */}
             <div className="flex-1 p-8 overflow-y-auto">
-                <DialogHeader className="mb-8 text-left">
-                    <DialogTitle className="text-3xl font-bold">Nueva Salida de Caja</DialogTitle>
-                    <DialogDescription>Registra un gasto de forma rápida y táctil</DialogDescription>
+                <DialogHeader className="mb-8">
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <DialogTitle className="text-3xl font-bold">Nueva Salida de Caja</DialogTitle>
+                            <DialogDescription className="mt-1">Registra un gasto de forma rápida y táctil</DialogDescription>
+                        </div>
+                        <DialogClose asChild>
+                            <Button variant="ghost" size="icon" className="text-muted-foreground">
+                                <X className="h-6 w-6"/>
+                            </Button>
+                        </DialogClose>
+                    </div>
                 </DialogHeader>
 
                 <section className="mb-8">
@@ -115,11 +118,11 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
                                 variant={category === name ? 'secondary' : 'outline'}
                                 className={cn(
                                     "h-auto p-4 flex flex-col items-center gap-2 border-2",
-                                    category === name && "border-primary"
+                                    category === name && "border-secondary-foreground/20"
                                 )}
                                 onClick={() => setCategory(name)}
                             >
-                                <Icon className={cn("h-7 w-7", category === name ? 'text-primary' : 'text-muted-foreground')} />
+                                <Icon className={cn("h-7 w-7", category === name ? 'text-secondary-foreground' : 'text-muted-foreground')} />
                                 <span className="font-medium">{name}</span>
                             </Button>
                         ))}
@@ -144,17 +147,16 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
 
                 <section>
                     <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Autorizado por</label>
-                    <Button variant="secondary" className="h-auto p-2 pr-5 border-2 border-primary">
+                     <Button variant="secondary" className="h-auto p-2 pr-5 border-2 border-secondary-foreground/20">
                         <Avatar className="h-10 w-10 mr-3">
                            <AvatarImage src={user?.avatarUrl} alt={user?.name} data-ai-hint={user?.imageHint} />
                            <AvatarFallback><UserCircle /></AvatarFallback>
                         </Avatar>
-                        <span className="font-semibold">{user?.name}</span>
+                        <span className="font-semibold text-secondary-foreground">{user?.name}</span>
                     </Button>
                 </section>
             </div>
 
-            {/* Right Side */}
             <div className="w-full md:w-[380px] bg-muted/50 p-8 border-l flex flex-col">
                 <div className="mb-6">
                     <label className="block text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-2">Monto Total</label>
@@ -164,12 +166,13 @@ export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormPro
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 flex-1">
-                    {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(digit => (
+                    {['7', '8', '9', '4', '5', '6', '1', '2', '3'].map(digit => (
                         <Button key={digit} onClick={() => handleNumpad(digit)} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">{digit}</Button>
                     ))}
                     <Button onClick={handleDecimal} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">.</Button>
                     <Button onClick={() => handleNumpad('0')} variant="outline" className="h-16 sm:h-20 bg-card text-2xl font-bold">0</Button>
-                    <Button onClick={handleBackspace} variant="outline" className="h-16 sm:h-20 bg-card flex items-center justify-center">
+                    <Button onClick={() => handleNumpad('00')} variant="outline" className="h-16 sm:h-20 bg-card text-xl font-bold">00</Button>
+                    <Button onClick={handleBackspace} variant="outline" className="h-16 sm:h-20 bg-card flex items-center justify-center col-span-3">
                         <Delete />
                     </Button>
                 </div>

@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PettyCashForm } from './petty-cash-form';
-import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle } from 'lucide-react';
+import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle, ArrowLeft } from 'lucide-react';
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
 const bills = denominations.filter(d => d >= 20);
@@ -27,13 +27,12 @@ interface KpiCardProps {
   title: string;
   value: string;
   icon: LucideIcon;
-  colorClass: string;
 }
 
-function KpiCard({ title, value, icon: Icon, colorClass }: KpiCardProps) {
+function KpiCard({ title, value, icon: Icon }: KpiCardProps) {
   return (
     <div className="bg-card p-7 rounded-card shadow-sm border flex items-center gap-5">
-      <div className={cn("size-14 rounded-full flex items-center justify-center text-3xl", colorClass)}>
+      <div className={cn("size-14 rounded-full flex items-center justify-center text-3xl bg-accent text-accent-foreground")}>
         <Icon />
       </div>
       <div>
@@ -190,6 +189,10 @@ export default function CashoutPage() {
               </div>
             </div>
             <div className="flex gap-4">
+              <Button variant="outline" className="h-auto px-8 py-4 rounded-card text-sm font-bold shadow-sm" onClick={() => router.push('/pos')}>
+                <ArrowLeft className="mr-2" />
+                Volver a TPV
+              </Button>
               <Button variant="outline" className="h-auto px-8 py-4 rounded-card text-sm font-bold shadow-sm" onClick={() => window.print()}>
                 <Printer className="mr-2" />
                 Vista Previa
@@ -198,10 +201,10 @@ export default function CashoutPage() {
           </header>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-            <KpiCard title="Total Ventas" value={formatCurrency(summary.totalSales)} icon={Wallet} colorClass="bg-blue-500/10 text-blue-600" />
-            <KpiCard title="Tarjetas" value={formatCurrency(summary.totalCard)} icon={CreditCard} colorClass="bg-yellow-400/10 text-yellow-600" />
-            <KpiCard title="Gastos Caja" value={formatCurrency(pettyCashExpenses)} icon={Receipt} colorClass="bg-red-500/10 text-red-600" />
-            <KpiCard title="Efectivo Esperado" value={formatCurrency(expectedCash)} icon={Banknote} colorClass="bg-green-500/10 text-green-600" />
+            <KpiCard title="Total Ventas" value={formatCurrency(summary.totalSales)} icon={Wallet} />
+            <KpiCard title="Tarjetas" value={formatCurrency(summary.totalCard)} icon={CreditCard} />
+            <KpiCard title="Gastos Caja" value={formatCurrency(pettyCashExpenses)} icon={Receipt} />
+            <KpiCard title="Efectivo Esperado" value={formatCurrency(expectedCash)} icon={Banknote} />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
