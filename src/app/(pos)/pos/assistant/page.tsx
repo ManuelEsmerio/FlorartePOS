@@ -56,11 +56,14 @@ const AssistantExtraCard = ({ item, quantity, onQuantityChange }: { item: ExtraI
                 <h4 className="text-xl font-black">{item.name}</h4>
                 <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mt-1">{item.description}</p>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
                 <Button className="h-20 rounded-[1.5rem]" variant="outline" onClick={() => onQuantityChange(item.id, quantity - 1)}>
                     <Minus className="text-2xl" />
                 </Button>
                 <div className="h-20 rounded-[1.5rem] bg-muted flex items-center justify-center text-3xl font-black">{quantity}</div>
+                <Button className="h-20 rounded-[1.5rem]" variant="outline" onClick={() => onQuantityChange(item.id, quantity + 1)}>
+                    <Plus className="text-2xl" />
+                </Button>
             </div>
         </Card>
     );
@@ -259,7 +262,7 @@ export default function AssistantPage() {
                                             <Button 
                                                 key={cat} 
                                                 onClick={() => setActiveCategory(cat)}
-                                                variant={activeCategory === cat ? 'default' : 'outline'}
+                                                variant={activeCategory === cat ? 'secondary' : 'outline'}
                                                 className="px-10 py-4 rounded-full text-sm font-black uppercase tracking-widest whitespace-nowrap shadow-sm"
                                             >
                                                 {cat}
