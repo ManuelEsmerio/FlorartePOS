@@ -13,10 +13,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { Flower2, Package, Search, X, ShoppingCart, Info, Minus, Plus, List, Wallet, Check, PlusCircle } from 'lucide-react';
+import { Flower2, Package, Search, X, ShoppingCart, List, Wallet, Check, PlusCircle } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const stemCategories = ['Todos', 'Base', 'Rosa', 'Peonia', 'Lirio', 'Hortensia', 'Follaje'];
@@ -31,11 +31,12 @@ function AssistantProductCard({ item, onAdd }: { item: FlowerStem; onAdd: (item:
         if (item.stock < 10) return `Stock Bajo: ${item.stock}`;
         return `Stock: ${item.stock}`;
     }
+    const isFoliage = item.category === 'Follaje' || item.category === 'Base';
 
     return (
         <Card className={cn(
             "overflow-hidden group hover:shadow-xl transition-all flex flex-col border-2",
-            item.category === "Follaje" ? "border-secondary/20 hover:shadow-secondary/20" : "border-primary/20 hover:shadow-primary/20"
+            isFoliage ? "border-secondary/20 hover:shadow-secondary/20" : "border-primary/20 hover:shadow-primary/20"
         )}>
             <div className="relative aspect-square">
                 <Image src={item.imageUrl} alt={item.name} fill className="object-cover" data-ai-hint={item.imageHint} />
@@ -46,31 +47,22 @@ function AssistantProductCard({ item, onAdd }: { item: FlowerStem; onAdd: (item:
                     <h4 className="font-bold text-sm leading-tight">{item.name}</h4>
                     <span className={cn(
                         "text-xs font-mono font-bold",
-                        item.category === "Follaje" ? "text-secondary" : "text-primary"
+                        isFoliage ? "text-secondary" : "text-primary"
                     )}>{formatCurrency(item.price)}</span>
                 </div>
                 <div className="mt-auto grid grid-cols-3 gap-1.5">
-                    <Button
-                        size="sm"
-                        variant="outline"
-                        className={cn("text-xs font-black transition-all",
-                         item.category === "Follaje" ? "bg-secondary/10 border-secondary/20 text-secondary hover:bg-secondary hover:text-secondary-foreground" : "bg-primary/10 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
-                         )}
-                        onClick={() => onAdd(item, 1)}>+1</Button>
-                    <Button
-                         size="sm"
-                         variant="outline"
-                         className={cn("text-xs font-black transition-all",
-                          item.category === "Follaje" ? "bg-secondary/10 border-secondary/20 text-secondary hover:bg-secondary hover:text-secondary-foreground" : "bg-primary/10 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
-                          )}
-                        onClick={() => onAdd(item, 5)}>+5</Button>
-                    <Button
-                         size="sm"
-                         variant="outline"
-                         className={cn("text-xs font-black transition-all",
-                          item.category === "Follaje" ? "bg-secondary/10 border-secondary/20 text-secondary hover:bg-secondary hover:text-secondary-foreground" : "bg-primary/10 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
-                          )}
-                        onClick={() => onAdd(item, 10)}>+10</Button>
+                    {[1, 5, 10].map(quantity => (
+                         <Button
+                            key={quantity}
+                            size="sm"
+                            variant="outline"
+                            className={cn("text-xs font-black transition-all",
+                                isFoliage 
+                                ? "bg-secondary/10 border-secondary/20 text-secondary hover:bg-secondary hover:text-secondary-foreground" 
+                                : "bg-primary/10 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
+                            )}
+                            onClick={() => onAdd(item, quantity)}>+{quantity}</Button>
+                    ))}
                 </div>
             </div>
         </Card>
@@ -80,10 +72,7 @@ function AssistantProductCard({ item, onAdd }: { item: FlowerStem; onAdd: (item:
 function RecipeListItem({ item, onRemove }: { item: RecipeItem, onRemove: (id: string) => void }) {
     const isBase = item.name.toLowerCase().includes('florero');
     return (
-        <div className={cn(
-            "flex items-center justify-between p-3 rounded-xl border",
-            isBase ? "bg-card/50 border-card" : "bg-secondary/10 border-secondary/20"
-        )}>
+        <div className="flex items-center justify-between p-3 rounded-lg border bg-card/50">
             <div className="flex flex-col">
                 <span className="text-foreground text-sm font-semibold">{item.name}</span>
                 <span className={cn(
@@ -142,7 +131,7 @@ export default function AssistantPage() {
 
     const { totalCost, totalStems, estimatedTax } = useMemo(() => {
         const cost = recipe.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const stems = recipe.reduce((sum, item) => sum + item.quantity, 0);
+        const stems = recipe.filter(i => !i.name.toLowerCase().includes('florero')).reduce((sum, item) => sum + item.quantity, 0);
         const tax = cost * TAX_RATE;
         return { totalCost: cost, totalStems: stems, estimatedTax: tax };
     }, [recipe]);
@@ -177,139 +166,133 @@ export default function AssistantPage() {
     }
 
     return (
-        <div className="h-screen w-full bg-background flex items-center justify-center p-4">
-            <div className="fixed inset-0 bg-slate-400/30 backdrop-blur-sm z-0"></div>
-            <div className="relative z-10 w-full max-w-7xl h-[85vh] bg-card rounded-xl shadow-2xl flex flex-col overflow-hidden">
-                <header className="flex items-center justify-between border-b px-8 py-6 bg-card shrink-0">
-                    <div className="flex items-center gap-10">
-                        <div className="flex items-center gap-3">
-                            <Flower2 className="text-primary text-3xl"/>
-                            <h2 className="text-foreground text-xl font-bold tracking-tight">Asistente de Arreglo</h2>
-                        </div>
-                        <nav className="flex items-center gap-4">
-                            <Step label="Tipo de Arreglo" status="complete"/>
-                            <div className="w-8 h-0.5 bg-border mb-4"></div>
-                            <Step number={2} label="Flores y Follaje" status="active"/>
-                            <div className="w-8 h-0.5 bg-border mb-4"></div>
-                            <Step number={3} label="Extras" status="pending"/>
-                            <div className="w-8 h-0.5 bg-border mb-4"></div>
-                            <Step number={4} label="Precio y Logística" status="pending"/>
-                        </nav>
+        <div className="h-screen w-full flex flex-col bg-muted/20">
+            <header className="flex items-center justify-between border-b px-8 py-4 bg-card shrink-0">
+                <div className="flex items-center gap-10">
+                    <div className="flex items-center gap-3">
+                        <Flower2 className="text-primary text-3xl"/>
+                        <h2 className="text-foreground text-xl font-bold tracking-tight">Asistente de Arreglo</h2>
                     </div>
-                    <div className="flex items-center gap-4">
-                         <div className="flex items-center gap-2 bg-muted px-3 py-1.5 rounded-lg border">
-                            <span className="text-muted-foreground text-xs font-medium uppercase tracking-widest">ID:</span>
-                            <span className="text-foreground text-xs font-mono font-bold">#{generateFolio().split('-')[2]}</span>
-                        </div>
-                        <Button variant="ghost" size="icon" onClick={() => router.push('/pos')}><X/></Button>
-                    </div>
-                </header>
-
-                <div className="flex flex-1 overflow-hidden">
-                    <aside className="w-80 bg-accent/30 border-r flex flex-col">
-                        <div className="p-6 flex flex-col gap-6 h-full">
-                            <div className="flex flex-col gap-2">
-                                <label className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest">Presupuesto del Cliente</label>
-                                <div className="relative flex items-center">
-                                    <Wallet className="absolute left-4 text-primary" size={18}/>
-                                    <Input 
-                                        type="number" 
-                                        value={budget} 
-                                        onChange={e => setBudget(Number(e.target.value))}
-                                        className="pl-11 h-12 text-lg font-bold bg-card/60"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="bg-card/40 p-4 rounded-xl border">
-                               <div className="flex justify-between items-end mb-2">
-                                    <p className="text-muted-foreground text-xs font-semibold">Uso del Presupuesto</p>
-                                    <p className="text-primary text-sm font-bold">{Math.round(budgetUsage)}%</p>
-                                </div>
-                                <Progress value={budgetUsage} className="h-2.5"/>
-                                <p className="text-muted-foreground text-[10px] mt-2 italic">{formatCurrency(totalCost)} de {formatCurrency(budget)} utilizados</p>
-                            </div>
-
-                            <div className="flex-1 flex flex-col gap-4 overflow-hidden min-h-0">
-                                <h3 className="text-muted-foreground text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
-                                    <List className="text-primary" size={16}/>
-                                    Tu Receta
-                                </h3>
-                                <ScrollArea className="flex-1 -mx-2 px-2">
-                                     {recipe.length === 0 ? (
-                                        <div className="text-center text-muted-foreground py-10">
-                                            <Package size={32} className="mx-auto mb-2"/>
-                                            <p className="text-sm">Tu receta está vacía.</p>
-                                            <p className="text-xs">Añade flores del catálogo.</p>
-                                        </div>
-                                    ) : (
-                                       <div className="space-y-2">
-                                          {recipe.sort((a,b) => a.name.includes('Florero') ? -1 : 1).map(item => <RecipeListItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)}
-                                       </div>
-                                    )}
-                                </ScrollArea>
-                            </div>
-
-                            <div className="pt-4 border-t">
-                                <div className="flex justify-between items-center mb-4">
-                                    <span className="text-muted-foreground font-semibold uppercase text-xs tracking-widest">Costo Total</span>
-                                    <span className="text-primary text-3xl font-black">{formatCurrency(totalCost)}</span>
-                                </div>
-                                <Button size="lg" className="w-full" onClick={handleAddToCart} disabled={recipe.length === 0}>
-                                    <ShoppingCart className="mr-2"/>
-                                    Añadir al Carrito
-                                </Button>
-                            </div>
-
-                        </div>
-                    </aside>
-
-                    <main className="flex-1 flex flex-col bg-muted/30">
-                        <div className="p-6 flex items-center justify-between gap-4 border-b bg-card/50">
-                             <div className="relative flex-1 max-w-md">
-                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"/>
-                                <Input placeholder="Buscar flores (ej. 'Rosa', 'Lirio')" className="pl-11 h-11" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
-                            </div>
-                            <div className="flex gap-2">
-                               {stemCategories.slice(1).map(cat => (
-                                 <Button key={cat} variant={activeCategory === cat ? 'default' : 'outline'} onClick={() => setActiveCategory(cat)} className="text-xs font-bold uppercase tracking-widest">{cat}</Button>
-                               ))}
-                            </div>
-                        </div>
-
-                        <ScrollArea className="flex-1">
-                             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
-                                {filteredStems.map(stem => (
-                                    <AssistantProductCard key={stem.id} item={stem} onAdd={handleAddToRecipe} />
-                                ))}
-                                <Card className="bg-card/50 border-2 border-dashed rounded-xl flex items-center justify-center group hover:border-primary/40 cursor-pointer transition-all">
-                                    <div className="flex flex-col items-center gap-2 text-muted-foreground group-hover:text-primary transition-colors">
-                                        <PlusCircle className="text-5xl"/>
-                                        <span className="text-xs font-bold uppercase tracking-widest">Ítem Personalizado</span>
-                                    </div>
-                                </Card>
-                            </div>
-                        </ScrollArea>
-                        
-                        <footer className="p-6 bg-card border-t flex items-center justify-between">
-                            <div className="flex items-center gap-10">
-                                <div className="flex flex-col">
-                                    <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">Total Items</span>
-                                    <span className="text-foreground font-mono text-xl font-bold">{totalStems} Tallos</span>
-                                </div>
-                                <div className="h-10 w-px bg-border"></div>
-                                <div className="flex flex-col">
-                                    <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">IVA Estimado</span>
-                                    <span className="text-foreground font-mono text-xl font-bold">{formatCurrency(estimatedTax)}</span>
-                                </div>
-                            </div>
-                            <div className="flex gap-4">
-                                <Button variant="outline" onClick={() => {}}>Guardar Plantilla</Button>
-                                <Button variant="ghost" onClick={handleClearRecipe}>Limpiar Receta</Button>
-                            </div>
-                        </footer>
-                    </main>
+                    <nav className="hidden lg:flex items-center gap-4">
+                        <Step label="Tipo de Arreglo" status="complete"/>
+                        <div className="w-8 h-0.5 bg-border mb-4"></div>
+                        <Step number={2} label="Flores y Follaje" status="active"/>
+                        <div className="w-8 h-0.5 bg-border mb-4"></div>
+                        <Step number={3} label="Extras" status="pending"/>
+                        <div className="w-8 h-0.5 bg-border mb-4"></div>
+                        <Step number={4} label="Precio y Logística" status="pending"/>
+                    </nav>
                 </div>
+                <div className="flex items-center gap-4">
+                     <div className="hidden sm:flex items-center gap-2 bg-muted px-3 py-1.5 rounded-lg border">
+                        <span className="text-muted-foreground text-xs font-medium uppercase tracking-widest">ID:</span>
+                        <span className="text-foreground text-xs font-mono font-bold">#{generateFolio().split('-')[2]}</span>
+                    </div>
+                    <Button variant="ghost" size="icon" onClick={() => router.push('/pos')}><X/></Button>
+                </div>
+            </header>
+
+            <div className="flex flex-1 overflow-hidden flex-col lg:flex-row">
+                <aside className="w-full lg:w-96 bg-card border-r flex-shrink-0 p-6 space-y-6 overflow-y-auto">
+                    <div>
+                        <Label className="text-xs font-semibold text-muted-foreground uppercase">Presupuesto del Cliente</Label>
+                        <div className="relative mt-2">
+                            <Wallet className="absolute left-3 top-1/2 -translate-y-1/2 text-primary" size={18}/>
+                            <Input 
+                                type="number" 
+                                value={budget} 
+                                onChange={e => setBudget(Number(e.target.value))}
+                                className="pl-10 h-12 text-lg font-bold"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="bg-muted/50 p-4 rounded-xl border">
+                       <div className="flex justify-between items-end mb-2">
+                            <p className="text-muted-foreground text-xs font-semibold">Uso del Presupuesto</p>
+                            <p className="text-primary text-sm font-bold">{Math.round(budgetUsage)}%</p>
+                        </div>
+                        <Progress value={budgetUsage} className="h-2"/>
+                        <p className="text-muted-foreground text-[10px] mt-2 italic">{formatCurrency(totalCost)} de {formatCurrency(budget)} utilizados</p>
+                    </div>
+
+                    <div className="flex-1 flex flex-col gap-4 overflow-hidden min-h-[200px]">
+                        <h3 className="text-muted-foreground text-xs font-bold flex items-center gap-2 uppercase tracking-widest">
+                            <List className="text-primary" size={16}/>
+                            Tu Receta
+                        </h3>
+                        <ScrollArea className="flex-1 -mx-2 px-2">
+                             {recipe.length === 0 ? (
+                                <div className="text-center text-muted-foreground py-10">
+                                    <Package size={32} className="mx-auto mb-2"/>
+                                    <p className="text-sm">Tu receta está vacía.</p>
+                                    <p className="text-xs">Añade flores del catálogo.</p>
+                                </div>
+                            ) : (
+                               <div className="space-y-2">
+                                  {recipe.sort((a,b) => a.name.includes('Florero') ? -1 : 1).map(item => <RecipeListItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)}
+                               </div>
+                            )}
+                        </ScrollArea>
+                    </div>
+
+                    <div className="pt-6 border-t">
+                        <div className="flex justify-between items-center mb-4">
+                            <span className="text-muted-foreground font-semibold uppercase text-xs tracking-widest">Costo Total</span>
+                            <span className="text-primary text-3xl font-black">{formatCurrency(totalCost)}</span>
+                        </div>
+                        <Button size="lg" className="w-full h-14 text-lg" onClick={handleAddToCart} disabled={recipe.length === 0}>
+                            <ShoppingCart className="mr-2"/>
+                            Añadir al Carrito
+                        </Button>
+                    </div>
+                </aside>
+
+                <main className="flex-1 flex flex-col overflow-hidden">
+                    <div className="p-6 border-b bg-card/50 flex flex-col md:flex-row gap-4 items-center">
+                         <div className="relative flex-1 w-full md:max-w-md">
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"/>
+                            <Input placeholder="Buscar flores (ej. 'Rosa', 'Lirio')" className="pl-11 h-11 w-full" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}/>
+                        </div>
+                        <div className="flex gap-2 flex-wrap justify-center">
+                           {stemCategories.map(cat => (
+                             <Button key={cat} variant={activeCategory === cat ? 'default' : 'outline'} onClick={() => setActiveCategory(cat)} className="text-xs font-bold uppercase tracking-widest">{cat}</Button>
+                           ))}
+                        </div>
+                    </div>
+
+                    <ScrollArea className="flex-1">
+                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6">
+                            {filteredStems.map(stem => (
+                                <AssistantProductCard key={stem.id} item={stem} onAdd={handleAddToRecipe} />
+                            ))}
+                            <Card className="bg-card/50 border-2 border-dashed rounded-xl flex items-center justify-center group hover:border-primary/40 cursor-pointer transition-all aspect-square">
+                                <div className="flex flex-col items-center gap-2 text-muted-foreground group-hover:text-primary transition-colors">
+                                    <PlusCircle className="text-5xl"/>
+                                    <span className="text-xs font-bold uppercase tracking-widest">Ítem Personalizado</span>
+                                </div>
+                            </Card>
+                        </div>
+                    </ScrollArea>
+                    
+                    <footer className="p-6 bg-card border-t flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="flex items-center gap-6 sm:gap-10">
+                            <div className="flex flex-col items-center sm:items-start">
+                                <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">Total Items</span>
+                                <span className="text-foreground font-mono text-xl font-bold">{totalStems} Tallos</span>
+                            </div>
+                            <div className="h-10 w-px bg-border hidden sm:block"></div>
+                            <div className="flex flex-col items-center sm:items-start">
+                                <span className="text-muted-foreground text-[10px] font-black uppercase tracking-widest">IVA Estimado</span>
+                                <span className="text-foreground font-mono text-xl font-bold">{formatCurrency(estimatedTax)}</span>
+                            </div>
+                        </div>
+                        <div className="flex gap-2 sm:gap-4">
+                            <Button variant="outline" onClick={() => {}}>Guardar Plantilla</Button>
+                            <Button variant="ghost" onClick={handleClearRecipe}>Limpiar Receta</Button>
+                        </div>
+                    </footer>
+                </main>
             </div>
         </div>
     );
