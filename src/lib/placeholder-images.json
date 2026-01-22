@@ -77,6 +77,42 @@
       "description": "Avatar for Admin",
       "imageUrl": "https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjkwNzg1MjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "professional portrait"
+    },
+    {
+      "id": "asst_rose_explorer",
+      "description": "Close up of a red explorer rose",
+      "imageUrl": "https://images.unsplash.com/photo-1543323490-c1b4ff206e22?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwyfHxyZWQlMjByb3NlfGVufDB8fHx8MTc2OTU2MTMzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red rose"
+    },
+    {
+      "id": "asst_peony",
+      "description": "Pink Sarah Bernhardt peony flower",
+      "imageUrl": "https://images.unsplash.com/photo-1587327494632-8691515c0d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwzfHxwaW5rJTIwcGVvbnl8ZW58MHx8fHwxNzY5NTYxMzM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pink peony"
+    },
+    {
+      "id": "asst_eucalyptus",
+      "description": "Silver Dollar Eucalyptus stem",
+      "imageUrl": "https://images.unsplash.com/photo-1628502339396-8ca3c32b535e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxldWNhbHlwdHVzJTIwc3RlbXxlbnwwfHx8fDE3Njk1NjEzMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eucalyptus stem"
+    },
+    {
+      "id": "asst_calla_lily",
+      "description": "White calla lily flowers",
+      "imageUrl": "https://images.unsplash.com/photo-1599029923956-652a8a5d3f9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMGNhbGxhJTIwbGlseXxlbnwwfHx8fDE3Njk1NjEzMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calla lily"
+    },
+    {
+      "id": "asst_hydrangea",
+      "description": "Blue and green hydrangea flower",
+      "imageUrl": "https://images.unsplash.com/photo-1586943101502-8a78335e141a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwxfHxoeWRyYW5nZWF8ZW58MHx8fHwxNzY5NTYxMzM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hydrangea flower"
+    },
+    {
+      "id": "asst_vase",
+      "description": "White ceramic flower vase",
+      "imageUrl": "https://images.unsplash.com/photo-1612149499595-447547050355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGl0ZSUyMGNlcmFtaWMlMjB2YXNlfGVufDB8fHx8MTc2OTU2MTM0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic vase"
     }
   ]
 }

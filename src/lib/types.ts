@@ -10,11 +10,30 @@ export interface Product {
   status: 'active' | 'inactive';
 }
 
+export interface FlowerStem {
+  id: string;
+  name: string;
+  price: number;
+  imageUrl: string;
+  imageHint: string;
+  category: 'Rosa' | 'Follaje' | 'Lirio' | 'Peonia' | 'Hortensia' | 'Base';
+  stock: number;
+}
+
+export interface RecipeItem {
+  id: string; // Will be the FlowerStem id
+  name: string;
+  price: number;
+  quantity: number;
+  imageUrl: string;
+  imageHint: string;
+}
+
 export interface CustomOrderItem {
   id: string;
   name: string;
   price: number;
-  components: string[];
+  components: string[] | RecipeItem[];
   notes?: string;
   imageUrl: string;
   imageHint: string;
