@@ -1,13 +1,30 @@
 'use client';
 
+import { useState } from 'react';
 import { useAuth } from '@/lib/auth-provider';
 import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { LogOut, Settings, LifeBuoy, Bell, Flower2, UserCircle, PanelLeft, Receipt } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  LogOut,
+  Settings,
+  LifeBuoy,
+  Flower2,
+  PanelLeft,
+  Receipt,
+  Calculator,
+} from 'lucide-react';
 import { TERMINAL_ID, CATEGORIES } from '@/lib/constants';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ThemeToggle } from '../shared/theme-toggle';
+import { CalculatorModal } from './calculator-modal';
 
 interface PosHeaderProps {
   activeCategory: string;
@@ -17,96 +34,121 @@ interface PosHeaderProps {
 export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps) {
   const { user, logout } = useAuth();
   const router = useRouter();
+  const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
 
   return (
-    <header className="flex items-center justify-between border-b px-6 py-3 bg-card shrink-0 shadow-sm z-10">
-      <div className="flex items-center gap-8">
-        <Link href="/pos" className="flex items-center gap-3">
-          <div className="text-primary bg-primary/10 p-2 rounded-2xl">
-            <Flower2 className="text-3xl" />
-          </div>
-          <h2 className="text-xl font-black tracking-tight">FloraPOS</h2>
-        </Link>
-        <div className="hidden md:flex items-center gap-2">
-           <Button 
+    <>
+      <CalculatorModal
+        isOpen={isCalculatorOpen}
+        onOpenChange={setIsCalculatorOpen}
+      />
+      <header className="flex items-center justify-between border-b px-6 py-3 bg-card shrink-0 shadow-sm z-10">
+        <div className="flex items-center gap-8">
+          <Link href="/pos" className="flex items-center gap-3">
+            <div className="text-primary bg-primary/10 p-2 rounded-2xl">
+              <Flower2 className="text-3xl" />
+            </div>
+            <h2 className="text-xl font-black tracking-tight">FloraPOS</h2>
+          </Link>
+          <div className="hidden md:flex items-center gap-2">
+            <Button
               variant={activeCategory === 'Todos' ? 'default' : 'outline'}
               className="rounded-full text-xs font-bold"
               onClick={() => setActiveCategory('Todos')}
             >
               Todos
             </Button>
-          {CATEGORIES.map(category => (
-            <Button
-              key={category}
-              variant={activeCategory === category ? 'default' : 'outline'}
-              className="rounded-full text-xs font-bold"
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-            </Button>
-          ))}
+            {CATEGORIES.map((category) => (
+              <Button
+                key={category}
+                variant={activeCategory === category ? 'default' : 'outline'}
+                className="rounded-full text-xs font-bold"
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </Button>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="flex items-center gap-4">
-        <div className="flex gap-2">
+        <div className="flex items-center gap-4">
+          <div className="flex gap-2">
             <ThemeToggle />
-          <Button variant="ghost" size="icon">
-            <Bell/>
-          </Button>
-          <Button variant="ghost" size="icon">
-            <Settings />
-          </Button>
-        </div>
-        <div className="flex items-center gap-3 bg-muted px-3 py-1.5 rounded-2xl border">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsCalculatorOpen(true)}
+            >
+              <Calculator />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => router.push('/pos/cashout')}
+            >
+              <Receipt />
+            </Button>
+          </div>
+          <div className="flex items-center gap-3 bg-muted px-3 py-1.5 rounded-2xl border">
             <div className="text-right">
-                <p className="text-[10px] font-bold text-muted-foreground leading-none">{TERMINAL_ID}</p>
-                <p className="text-xs font-black">{user?.name}</p>
+              <p className="text-[10px] font-bold text-muted-foreground leading-none">
+                {TERMINAL_ID}
+              </p>
+              <p className="text-xs font-black">{user?.name}</p>
             </div>
             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <div className="h-9 w-9 rounded-xl bg-cover bg-center shadow-inner cursor-pointer" style={{backgroundImage: `url(${user?.avatarUrl})`}} data-ai-hint={user?.imageHint}></div>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56" align="end" forceMount>
-                    <DropdownMenuLabel className="font-normal">
-                        <div className="flex flex-col space-y-1">
-                            <p className="text-sm font-medium leading-none">{user?.name}</p>
-                            <p className="text-xs leading-none text-muted-foreground">
-                                {user?.type === 'admin' ? 'Administrador' : (user as any)?.role}
-                            </p>
-                        </div>
-                    </DropdownMenuLabel>
+              <DropdownMenuTrigger asChild>
+                <div
+                  className="h-9 w-9 rounded-xl bg-cover bg-center shadow-inner cursor-pointer"
+                  style={{ backgroundImage: `url(${user?.avatarUrl})` }}
+                  data-ai-hint={user?.imageHint}
+                ></div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">
+                      {user?.name}
+                    </p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      {user?.type === 'admin'
+                        ? 'Administrador'
+                        : (user as any)?.role}
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => router.push('/pos/cashout')}>
+                  <Receipt className="mr-2 h-4 w-4" />
+                  <span>Corte de Caja</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Settings className="mr-2 h-4 w-4" />
+                  <span>Configuración</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <LifeBuoy className="mr-2 h-4 w-4" />
+                  <span>Ayuda</span>
+                </DropdownMenuItem>
+                {user?.type === 'admin' && (
+                  <>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => router.push('/pos/cashout')}>
-                        <Receipt className="mr-2 h-4 w-4" />
-                        <span>Corte de Caja</span>
+                    <DropdownMenuItem onClick={() => router.push('/admin')}>
+                      <PanelLeft className="mr-2 h-4 w-4" />
+                      <span>Panel de Admin</span>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                     <DropdownMenuItem>
-                        <Settings className="mr-2 h-4 w-4" />
-                        <span>Configuración</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                        <LifeBuoy className="mr-2 h-4 w-4" />
-                        <span>Ayuda</span>
-                    </DropdownMenuItem>
-                    {user?.type === 'admin' && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={() => router.push('/admin')}>
-                          <PanelLeft className="mr-2 h-4 w-4" />
-                          <span>Panel de Admin</span>
-                        </DropdownMenuItem>
-                      </>
-                    )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={logout}>
-                        <LogOut className="mr-2 h-4 w-4" />
-                        <span>Cerrar Sesión</span>
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
+                  </>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={logout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Cerrar Sesión</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
             </DropdownMenu>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
