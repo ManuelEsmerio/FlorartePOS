@@ -57,8 +57,9 @@ export function CalculatorModal({ isOpen, onOpenChange }: CalculatorModalProps) 
     }
   };
 
-  const calcBtnStyle = "h-16 rounded-2xl text-xl font-bold transition-all duration-100 active:scale-90 active:shadow-inner";
-  const operatorBtnStyle = "bg-accent text-primary hover:bg-primary/20";
+  const calcBtnStyle = "h-16 rounded-2xl text-xl font-bold duration-100 active:scale-90 active:shadow-inner";
+  const operatorBtnStyle = "bg-accent text-primary hover:bg-accent";
+  const numberBtnStyle = "bg-card hover:bg-card";
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -76,29 +77,29 @@ export function CalculatorModal({ isOpen, onOpenChange }: CalculatorModalProps) 
             </div>
           
             <div className="grid grid-cols-4 gap-4">
-                <Button variant="destructive" className={cn(calcBtnStyle, "col-span-2")} onClick={handleClear}>AC</Button>
+                <Button variant="destructive" className={cn(calcBtnStyle, "col-span-2 hover:bg-destructive")} onClick={handleClear}>AC</Button>
                 <Button variant="outline" className={cn(calcBtnStyle, operatorBtnStyle)} onClick={() => handleButtonClick('/')}>/</Button>
                 <Button variant="outline" className={cn(calcBtnStyle, operatorBtnStyle)} onClick={() => handleButtonClick('×')}>×</Button>
 
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('7')}>7</Button>
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('8')}>8</Button>
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('9')}>9</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('7')}>7</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('8')}>8</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('9')}>9</Button>
                 <Button variant="outline" className={cn(calcBtnStyle, operatorBtnStyle)} onClick={() => handleButtonClick('-')}>-</Button>
 
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('4')}>4</Button>
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('5')}>5</Button>
-                <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('6')}>6</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('4')}>4</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('5')}>5</Button>
+                <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('6')}>6</Button>
                 <Button variant="outline" className={cn(calcBtnStyle, operatorBtnStyle)} onClick={() => handleButtonClick('+')}>+</Button>
 
                 <div className="grid grid-cols-3 col-span-3 gap-4">
-                    <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('1')}>1</Button>
-                    <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('2')}>2</Button>
-                    <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('3')}>3</Button>
-                    <Button variant="outline" className={cn(calcBtnStyle, "col-span-2")} onClick={() => handleButtonClick('0')}>0</Button>
-                    <Button variant="outline" className={calcBtnStyle} onClick={() => handleButtonClick('.')}>.</Button>
+                    <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('1')}>1</Button>
+                    <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('2')}>2</Button>
+                    <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('3')}>3</Button>
+                    <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle, "col-span-2")} onClick={() => handleButtonClick('0')}>0</Button>
+                    <Button variant="outline" className={cn(calcBtnStyle, numberBtnStyle)} onClick={() => handleButtonClick('.')}>.</Button>
                 </div>
                 
-                <Button variant="secondary" className={cn(calcBtnStyle, "row-span-2 h-full text-3xl")} onClick={handleCalculate}>=</Button>
+                <Button variant="secondary" className={cn(calcBtnStyle, "row-span-2 h-full text-3xl hover:bg-secondary")} onClick={handleCalculate}>=</Button>
             </div>
         </div>
       </DialogContent>
