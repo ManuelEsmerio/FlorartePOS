@@ -1,26 +1,25 @@
 'use client';
 
-import { Circle, Printer } from 'lucide-react';
-
 export function PosFooter() {
     return (
-        <footer className="flex h-10 items-center justify-between bg-slate-800 text-slate-300 px-6 text-xs shadow-inner">
+        <footer className="h-8 bg-soft-navy text-[10px] font-bold text-white/80 px-6 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2">
-                    <Circle className="h-3 w-3 fill-green-500 text-green-500"/>
-                    <span className="font-semibold tracking-wider">SISTEMA EN LÍNEA</span>
+                <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    SISTEMA EN LÍNEA
                 </div>
-                <div className="flex items-center gap-2">
-                    <Printer className="h-4 w-4"/>
-                    <span>IMPRESORA TÉRMICA: OK</span>
+                <div className="flex items-center gap-1.5 text-white/50">
+                    <span className="material-symbols-outlined text-xs">print</span>
+                    IMPRESORA TÉRMICA: OK
                 </div>
             </div>
-            <div className="flex items-center gap-6">
-                <span className="tracking-wider">VERSIÓN 2.4.0</span>
-                <div className="flex items-center gap-4 font-mono">
-                    <span>F1 BUSCAR</span>
-                    <span>F3 PERS.</span>
-                    <span>F12 PAGAR</span>
+            <div className="flex items-center gap-4">
+                <span>VERSIÓN 2.4.0</span>
+                <span className="text-white/20">|</span>
+                <div className="flex items-center gap-3">
+                    <span className="flex items-center gap-1"><span className="material-symbols-outlined text-xs">keyboard</span> F1 BUSCAR</span>
+                    <span className="flex items-center gap-1"><span className="material-symbols-outlined text-xs">edit_note</span> F3 PERS.</span>
+                    <span className="flex items-center gap-1"><span className="material-symbols-outlined text-xs">payments</span> F12 PAGAR</span>
                 </div>
             </div>
         </footer>

@@ -4,52 +4,64 @@ import { useAuth } from '@/lib/auth-provider';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { LogOut, UserCircle, Flower2, Bell, Settings, LifeBuoy } from 'lucide-react';
-import { TERMINAL_ID } from '@/lib/constants';
+import { LogOut, UserCircle, Bell, Settings, LifeBuoy } from 'lucide-react';
+import { TERMINAL_ID, CATEGORIES } from '@/lib/constants';
 import Link from 'next/link';
-import { Separator } from '../ui/separator';
 import { useRouter } from 'next/navigation';
 
+interface PosHeaderProps {
+  activeCategory: string;
+  setActiveCategory: (category: string) => void;
+}
 
-export function PosHeader() {
+export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps) {
   const { user, logout } = useAuth();
   const router = useRouter();
 
   return (
-    <header className="flex h-20 items-center justify-between border-b bg-card px-6">
-      <div className="flex items-center gap-3">
+    <header className="flex items-center justify-between border-b border-slate-200 px-6 py-3 bg-white shrink-0 shadow-sm z-10">
+      <div className="flex items-center gap-8">
         <Link href="/pos" className="flex items-center gap-3">
-          <div className="bg-primary/10 p-2 rounded-lg">
-              <Flower2 className="h-7 w-7 text-primary" />
+          <div className="text-rose-deep bg-neutral-bg p-2 rounded-2xl">
+            <span className="material-symbols-outlined text-3xl">local_florist</span>
           </div>
-          <h1 className="font-headline text-2xl font-bold text-gray-800">FloraPOS</h1>
+          <h2 className="text-xl font-black tracking-tight text-charcoal">FloraPOS</h2>
         </Link>
+        <div className="hidden md:flex items-center gap-2">
+           <button 
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 ${activeCategory === 'Todos' ? 'bg-rose-deep text-white shadow-md shadow-rose-deep/20' : 'bg-white border border-slate-200 text-charcoal hover:bg-sage/10 hover:border-sage/40'}`}
+              onClick={() => setActiveCategory('Todos')}
+            >
+              Todos
+            </button>
+          {CATEGORIES.map(category => (
+            <button 
+              key={category}
+              className={`px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 ${activeCategory === category ? 'bg-rose-deep text-white shadow-md shadow-rose-deep/20' : 'bg-white border border-slate-200 text-charcoal hover:bg-sage/10 hover:border-sage/40'}`}
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon">
-          <Bell className="h-5 w-5" />
-        </Button>
-        <Button variant="ghost" size="icon">
-          <Settings className="h-5 w-5" />
-        </Button>
-
-        <Separator orientation="vertical" className="h-8 mx-2" />
-
-        <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
+        <div className="flex gap-2">
+          <button className="flex items-center justify-center rounded-xl h-10 w-10 bg-neutral-bg hover:bg-slate-200 transition-all">
+            <span className="material-symbols-outlined text-slate-500">notifications</span>
+          </button>
+          <button className="flex items-center justify-center rounded-xl h-10 w-10 bg-neutral-bg hover:bg-slate-200 transition-all">
+            <span className="material-symbols-outlined text-slate-500">settings</span>
+          </button>
+        </div>
+        <div className="flex items-center gap-3 bg-neutral-bg px-3 py-1.5 rounded-2xl border border-slate-200">
             <div className="text-right">
-                <p className="text-xs font-semibold text-muted-foreground">{TERMINAL_ID}</p>
-                <p className="text-sm font-bold">{user?.name}</p>
+                <p className="text-[10px] font-bold text-slate-500 leading-none">{TERMINAL_ID}</p>
+                <p className="text-xs font-black text-charcoal">{user?.name}</p>
             </div>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="relative h-11 w-11 rounded-full p-0">
-                        <Avatar className="h-11 w-11 border-2 border-primary/50">
-                            <AvatarImage src={user?.avatarUrl} alt={user?.name} data-ai-hint={user?.imageHint} />
-                            <AvatarFallback>
-                                <UserCircle className="h-8 w-8" />
-                            </AvatarFallback>
-                        </Avatar>
-                    </Button>
+                  <div className="h-9 w-9 rounded-xl bg-cover bg-center shadow-inner cursor-pointer" style={{backgroundImage: `url(${user?.avatarUrl})`}} data-ai-hint={user?.imageHint}></div>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end" forceMount>
                     <DropdownMenuLabel className="font-normal">

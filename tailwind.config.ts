@@ -17,9 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['Playfair Display', 'serif'],
-        code: ['monospace'],
+        sans: ['Inter', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -55,11 +53,29 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        "neutral-bg": "#F4F4F7",
+        "cream": "#FCFBF7",
+        "sage": "#B2C9AB",
+        "dusty-rose": "#D8A7B1",
+        "lavender-soft": "#E3D5E8",
+        "mint-soft": "#E6F4F1",
+        "pastel-rose": "#F4BBD3",
+        "rose-deep": "#D47A94",
+        "charcoal": "#333333",
+        "soft-navy": "#34495E"
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 4px)',
-        sm: 'calc(var(--radius) - 8px)',
+        '3xl': '1.5rem',
+        '2xl': '1.25rem',
+        xl: '1rem',
+        lg: '0.75rem',
+        md: '0.5rem',
+        sm: '0.25rem',
+      },
+       boxShadow: {
+        'soft': '0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -4px rgba(0, 0, 0, 0.02)',
+        'modern': '0 10px 25px -5px rgba(0, 0, 0, 0.08)',
+        'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'
       },
       keyframes: {
         'accordion-down': {

@@ -1,11 +1,8 @@
 'use client';
 
-import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
 import { useCart } from '@/lib/cart-provider';
 import type { Product } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 
 interface ProductCardProps {
   product: Product;
@@ -15,27 +12,27 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
 
   return (
-    <Card 
-      className="overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-1 cursor-pointer group rounded-2xl"
+    <div 
+      className="product-card group relative bg-white rounded-[20px] overflow-hidden aspect-square transition-all hover:-translate-y-1 hover:shadow-card-hover shadow-modern cursor-pointer border border-slate-200"
       onClick={() => addToCart(product)}
     >
-      <CardContent className="p-0">
-        <div className="relative aspect-[4/3] w-full">
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            fill
-            sizes="(max-width: 768px) 50vw, 33vw"
-            className="object-cover"
-            data-ai-hint={product.imageHint}
-          />
-           <Badge variant="secondary" className="absolute top-2 right-2 text-sm bg-black/50 text-white border-transparent">{formatCurrency(product.price)}</Badge>
+      <div 
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-110" 
+        style={{ backgroundImage: `url(${product.imageUrl})` }}
+        data-ai-hint={product.imageHint}
+      ></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent opacity-80"></div>
+      
+      <div className="absolute top-3 right-3">
+        <div className="bg-white/80 backdrop-blur-sm border border-white/50 text-charcoal font-black px-4 py-1.5 rounded-full text-xs shadow-sm">
+          {formatCurrency(product.price)}
         </div>
-        <div className="p-4 text-center">
-          <h3 className="font-semibold truncate">{product.name}</h3>
-          <p className="text-xs text-muted-foreground uppercase">{product.occasion || product.category}</p>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+      
+      <div className="absolute bottom-4 left-4 text-left">
+        <p className="text-white font-bold text-lg leading-tight">{product.name}</p>
+        <p className="text-white/80 text-[10px] font-medium uppercase tracking-wider">{product.occasion || product.category}</p>
+      </div>
+    </div>
   );
 }
