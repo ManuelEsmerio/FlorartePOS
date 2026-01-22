@@ -25,7 +25,7 @@ export function AdminSidebar() {
     <aside className="flex h-screen w-64 flex-col border-r bg-card">
       <div className="flex h-20 items-center gap-2 px-6">
         <Flower2 className="h-8 w-8 text-primary" />
-        <h1 className="font-headline text-2xl font-bold">FloraPOS</h1>
+        <h1 className="font-display text-2xl font-bold">FloraPOS</h1>
       </div>
       <div className="flex flex-col p-4">
         <p className="px-2 text-sm font-semibold text-muted-foreground">Navegación</p>

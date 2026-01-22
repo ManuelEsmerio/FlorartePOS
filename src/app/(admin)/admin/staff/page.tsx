@@ -38,7 +38,7 @@ export default function AdminStaffPage() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="font-headline text-3xl">Gestión de Personal</h1>
+        <h1 className="font-display text-3xl">Gestión de Personal</h1>
         <StaffActions onSave={handleSave} onDelete={() => {}} />
       </div>
 

@@ -21,7 +21,7 @@ export default function AdminReportsPage() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="font-headline text-3xl">Reportes y Cortes de Caja</h1>
+        <h1 className="font-display text-3xl">Reportes y Cortes de Caja</h1>
         <div className="flex gap-2">
             <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Exportar a CSV</Button>
             <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Exportar a PDF</Button>

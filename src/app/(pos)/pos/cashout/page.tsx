@@ -82,7 +82,7 @@ export default function CashoutPage() {
         <Link href="/pos" passHref>
           <Button variant="outline" size="lg"><ArrowLeft className="mr-2" /> Volver al POS</Button>
         </Link>
-        <h1 className="ml-8 font-headline text-3xl">Corte de Caja</h1>
+        <h1 className="ml-8 font-display text-3xl">Corte de Caja</h1>
       </header>
       <main className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
         <Card>

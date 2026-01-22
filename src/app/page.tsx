@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center">
       <LoaderCircle className="mb-4 h-12 w-12 animate-spin text-primary" />
-      <h1 className="font-headline text-2xl font-bold text-primary">FloraPOS</h1>
+      <h1 className="font-display text-2xl font-bold text-primary">FloraPOS</h1>
       <p className="text-muted-foreground">Cargando...</p>
     </div>
   );

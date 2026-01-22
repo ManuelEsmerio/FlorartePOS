@@ -34,7 +34,7 @@ export function AdminLoginForm() {
       <div className="space-y-6">
         <div className="space-y-2">
           <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Portal de Gestión</p>
-          <h2 className="font-headline text-5xl">Bienvenido de nuevo a la Oficina.</h2>
+          <h2 className="font-display text-5xl">Bienvenido de nuevo a la Oficina.</h2>
         </div>
         <Card className="bg-card/60">
             <CardContent className="p-4 flex items-center gap-4">
@@ -56,7 +56,7 @@ export function AdminLoginForm() {
       <div>
         <Card className="w-full max-w-md mx-auto bg-card/80 backdrop-blur-sm">
             <CardHeader className="text-center">
-                <CardTitle className="font-headline text-3xl">Acceso de Admin</CardTitle>
+                <CardTitle className="font-display text-3xl">Acceso de Admin</CardTitle>
                 <CardDescription>Ingresa tus credenciales para gestionar FloraPOS.</CardDescription>
             </CardHeader>
             <CardContent>
@@ -103,7 +103,7 @@ export function AdminLoginForm() {
                 </form>
             </CardContent>
         </Card>
-    </div>
+      </div>
     </div>
   );
 }

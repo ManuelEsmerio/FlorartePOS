@@ -3,74 +3,74 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 @layer base {
   :root {
-    --background: 220 13% 97%; /* neutral-bg: #F4F4F7 */
-    --foreground: 240 10% 3.9%; /* charcoal: #333333 */
-    
+    --background: 210 20% 98%; /* #f8faf9 */
+    --foreground: 222 47% 11%;
+
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 344 70% 83%; /* pastel-rose: #F4BBD3 */
-    --primary-foreground: 240 10% 3.9%;
+    --primary: 350 81% 70%; /* #f0768b */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 100 25% 76%; /* sage: #B2C9AB */
-    --secondary-foreground: 240 10% 3.9%;
+    --secondary: 165 25% 62%; /* #85b6a7 */
+    --secondary-foreground: 222 47% 11%;
 
     --muted: 220 14% 93%;
     --muted-foreground: 220 9% 45%;
 
-    --accent: 348 51% 81%; /* dusty-rose: #D8A7B1 */
-    --accent-foreground: 240 10% 3.9%;
+    --accent: 350 81% 95%; /* Lighter pink for accents */
+    --accent-foreground: 222 47% 11%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 220 13% 91%; /* slate-200 equivalent */
+    --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 344 70% 83%; /* same as primary */
+    --ring: 350 81% 70%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 
   .dark {
-    --background: 220 9% 28%; /* soft-navy: #34495E */
-    --foreground: 0 0% 98%;
+    --background: 222 47% 11%; /* #0f172a */
+    --foreground: 210 40% 98%;
 
-    --card: 220 10% 20%;
-    --card-foreground: 0 0% 98%;
+    --card: 222 47% 15%; /* slate-800 is #1e293b */
+    --card-foreground: 210 40% 98%;
 
-    --popover: 220 9% 28%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 344 70% 83%;
-    --primary-foreground: 240 10% 3.9%;
+    --primary: 350 81% 70%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 100 25% 56%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 165 25% 62%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 220 10% 25%;
+    --muted: 222 47% 15%;
     --muted-foreground: 220 9% 55%;
 
-    --accent: 348 51% 61%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 350 81% 70% / 0.1;
+    --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 10% 35%;
-    --input: 220 10% 35%;
-    --ring: 344 70% 83%;
+    --border: 222 47% 20%;
+    --input: 222 47% 20%;
+    --ring: 350 81% 70%;
   }
 }
 

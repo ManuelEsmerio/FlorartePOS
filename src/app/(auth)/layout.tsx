@@ -34,7 +34,7 @@ export default function AuthLayout({
         <div className="flex items-center gap-3">
           <Flower2 className="h-8 w-8 text-primary" />
           <div>
-            <h1 className="font-headline text-2xl font-bold text-primary">FloraPOS</h1>
+            <h1 className="font-display text-2xl font-bold text-primary">FloraPOS</h1>
             <p className="text-xs text-muted-foreground -mt-1">Punto de Venta Profesional</p>
           </div>
         </div>

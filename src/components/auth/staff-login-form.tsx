@@ -81,7 +81,7 @@ export function StaffLoginForm() {
       <div className="flex flex-col items-center">
         <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm">
             <CardHeader className="text-center">
-                <CardTitle className="font-headline text-2xl">Acceso de Personal</CardTitle>
+                <CardTitle className="font-display text-2xl">Acceso de Personal</CardTitle>
                 <div className="flex justify-center items-center gap-2 mt-2">
                     <div className={`h-3 w-3 rounded-full transition-colors ${pin.length > 0 ? 'bg-primary' : 'bg-muted'}`}></div>
                     <div className={`h-3 w-3 rounded-full transition-colors ${pin.length > 1 ? 'bg-primary' : 'bg-muted'}`}></div>
