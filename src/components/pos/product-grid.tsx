@@ -9,24 +9,49 @@ import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
+import { FilterPanel, type Filters } from './filter-panel';
 
-interface ProductGridProps {
-    activeCategory: string;
-}
+const initialFilters: Filters = {
+  priceRange: [0, 5000],
+  occasions: [],
+  flowerTypes: [],
+  colors: [],
+};
+
 
 export function ProductGrid({ activeCategory }: ProductGridProps) {
   const { products } = useData();
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
+  const [filters, setFilters] = useState<Filters>(initialFilters);
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
-    (activeCategory === 'Todos' || product.category === activeCategory)
-  );
+
+  const filteredProducts = products.filter(product => {
+    const categoryMatch = activeCategory === 'Todos' || product.category === activeCategory;
+    const searchMatch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    const maxPrice = filters.priceRange[1] >= 5000 ? Infinity : filters.priceRange[1];
+    const priceMatch = product.price >= filters.priceRange[0] && product.price <= maxPrice;
+    
+    const occasionMatch = filters.occasions.length === 0 || (product.occasion && filters.occasions.includes(product.occasion));
+
+    return categoryMatch && searchMatch && priceMatch && occasionMatch;
+  });
+
+  const handleApplyFilters = (newFilters: Filters) => {
+    setFilters(newFilters);
+  };
 
   return (
     <>
       <CustomArrangementModal isOpen={isModalOpen} onOpenChange={setIsModalOpen} />
+      <FilterPanel 
+        isOpen={isFilterPanelOpen} 
+        onOpenChange={setIsFilterPanelOpen} 
+        onApply={handleApplyFilters}
+        initialState={initialFilters}
+      />
       <div className="p-6">
         <div className="flex gap-4 mb-6">
           <div className="flex-1 relative group">
@@ -39,7 +64,10 @@ export function ProductGrid({ activeCategory }: ProductGridProps) {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Button className="bg-card px-6 h-14 rounded-2xl border shadow-modern flex items-center gap-2 font-bold text-muted-foreground hover:bg-muted transition-colors">
+          <Button 
+            className="bg-card px-6 h-14 rounded-2xl border shadow-modern flex items-center gap-2 font-bold text-muted-foreground hover:bg-muted transition-colors"
+            onClick={() => setIsFilterPanelOpen(true)}
+          >
             <SlidersHorizontal className="text-xl"/>
             Filtros
           </Button>
