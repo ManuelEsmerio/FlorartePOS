@@ -21,7 +21,7 @@ export function PosSidebar() {
   const today = new Date();
 
   return (
-    <aside className="w-[420px] border-l flex flex-col bg-card shrink-0">
+    <aside className="w-[400px] border-l flex flex-col bg-card shrink-0">
       <div className="p-6 border-b flex justify-between items-end bg-muted/30">
         <div>
           <h3 className="text-3xl font-black tracking-tight">Ticket</h3>
