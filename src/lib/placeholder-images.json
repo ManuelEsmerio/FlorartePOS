@@ -171,7 +171,7 @@
     {
       "id": "prod_029",
       "description": "A miniature bonsai tree in a ceramic pot.",
-      "imageUrl": "https://images.unsplash.com/photo-1579269131235-3c1a3a99260d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib25zYWklMjB0cmVlfGVufDB8fHx8MTc2OTU4MjYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1579269131235-3c1a99260d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib25zYWklMjB0cmVlfGVufDB8fHx8MTc2OTU4MjYxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bonsai tree"
     },
     {
@@ -305,6 +305,36 @@
       "description": "White ceramic flower vase",
       "imageUrl": "https://images.unsplash.com/photo-1612149499595-447547050355?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNDE5ODJ8MHwxfHNlYXJjaHwyfHx3aGl0ZSUyMGNlcmFtaWMlMjB2YXNlfGVufDB8fHx8MTc2OTU2MTM0MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ceramic vase"
+    },
+    {
+      "id": "asst_ribbon",
+      "description": "Satin ribbon for decoration",
+      "imageUrl": "https://images.unsplash.com/photo-1598992059340-3b1f14a93f53?q=80&w=1287",
+      "imageHint": "satin ribbon"
+    },
+    {
+      "id": "asst_balloon",
+      "description": "Metallic celebration balloon",
+      "imageUrl": "https://images.unsplash.com/photo-1553704582-79417a629e83?q=80&w=1287",
+      "imageHint": "metallic balloon"
+    },
+    {
+      "id": "asst_card",
+      "description": "A card for writing a dedication",
+      "imageUrl": "https://images.unsplash.com/photo-1593113596704-ca5d36c07742?q=80&w=1287",
+      "imageHint": "dedication card"
+    },
+    {
+      "id": "asst_chocolates",
+      "description": "A box of artisan chocolates",
+      "imageUrl": "https://images.unsplash.com/photo-1635843945732-08f2cc685f9c?q=80&w=1287",
+      "imageHint": "box chocolates"
+    },
+    {
+      "id": "asst_glass_vase",
+      "description": "A tall glass vase",
+      "imageUrl": "https://images.unsplash.com/photo-1612149499595-447547050355?q=80&w=1287",
+      "imageHint": "glass vase"
     }
   ]
 }

@@ -20,21 +20,30 @@ export interface FlowerStem {
   stock: number;
 }
 
+export interface ExtraItem {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl: string;
+  imageHint: string;
+}
+
 export interface RecipeItem {
-  id: string; // Will be the FlowerStem id
+  id: string;
   name: string;
   price: number;
   quantity: number;
   imageUrl: string;
   imageHint: string;
-  category: FlowerStem['category'];
+  category: string;
 }
 
 export interface CustomOrderItem {
   id: string;
   name: string;
   price: number;
-  components: string[] | RecipeItem[];
+  components: RecipeItem[];
   notes?: string;
   imageUrl: string;
   imageHint: string;

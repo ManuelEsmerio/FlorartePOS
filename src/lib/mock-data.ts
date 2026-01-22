@@ -1,4 +1,4 @@
-import type { Product, Staff, FlowerStem } from './types';
+import type { Product, Staff, FlowerStem, ExtraItem } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const getImageData = (id: string) => {
@@ -62,6 +62,15 @@ export const mockStems: FlowerStem[] = [
     { id: 'stem_005', name: 'Hortensia Mixta', price: 6.75, ...getImageData('asst_hydrangea'), category: 'Hortensia', stock: 36 },
     { id: 'stem_006', name: 'Florero Cerámica Blanco', price: 18.00, ...getImageData('asst_vase'), category: 'Base', stock: 20 },
 ];
+
+export const mockExtras: ExtraItem[] = [
+  { id: 'extra_01', name: 'Listón Satinado', description: 'Varios Colores', price: 3.50, ...getImageData('asst_ribbon') },
+  { id: 'extra_02', name: 'Globo Metálico', description: 'Temático 18"', price: 9.00, ...getImageData('asst_balloon') },
+  { id: 'extra_03', name: 'Tarjeta Dedicatoria', description: 'Papel Premium', price: 5.00, ...getImageData('asst_card') },
+  { id: 'extra_04', name: 'Caja Chocolate', description: 'Artesanal (8pzs)', price: 15.50, ...getImageData('asst_chocolates') },
+  { id: 'extra_05', name: 'Jarrón de Vidrio', description: 'Cristal Tallado', price: 25.00, ...getImageData('asst_glass_vase') },
+];
+
 
 export const mockStaff: Staff[] = [
   { id: 'staff_01', name: 'Ana Gómez', role: 'Vendedor', pin: '1234', ...getImageData('avatar_01'), status: 'active' },
