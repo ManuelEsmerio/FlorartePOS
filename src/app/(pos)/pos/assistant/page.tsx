@@ -16,7 +16,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
-import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -189,7 +189,7 @@ export default function AssistantPage() {
                         <h1 className="text-xl font-extrabold tracking-tight">Asistente de Arreglo</h1>
                     </div>
                     <nav className="hidden lg:flex items-center gap-4">
-                        <Step label="Tipo" isComplete={step > 1}/>
+                        <Step number={1} label="Tipo/Base" isComplete={step > 1}/>
                         <div className="w-8 h-1 bg-border rounded-full"></div>
                         <Step number={2} label="Flores" status={step === 2 ? 'active' : 'pending'} isComplete={step > 2}/>
                         <div className="w-8 h-1 bg-border rounded-full"></div>
@@ -210,7 +210,7 @@ export default function AssistantPage() {
                     {step === 4 ? (
                         <div className="flex flex-1 overflow-hidden p-6 gap-6 w-full bg-muted/50">
                             <aside className="w-[400px] flex flex-col h-full">
-                                <Card className="flex-1 flex flex-col overflow-hidden rounded-[40px]">
+                                <Card className="flex-1 flex flex-col overflow-hidden rounded-[40px] border shadow-lg">
                                     <div className="bg-accent/30 p-8 text-center border-b-2 border-dashed border-accent">
                                         <Receipt className="mx-auto text-primary/70 h-12 w-12 mb-2" />
                                         <h2 className="text-xl font-black text-accent-foreground uppercase tracking-tighter">Detalle del Pedido</h2>
@@ -270,7 +270,7 @@ export default function AssistantPage() {
                                 </Card>
                             </aside>
                             <main className="flex-1 flex flex-col gap-6">
-                                <Card className="flex-1 overflow-hidden relative flex flex-col">
+                                <Card className="flex-1 overflow-hidden relative flex flex-col rounded-3xl">
                                     <div className="absolute top-4 left-4 z-10">
                                         <Badge>Arreglo Personalizado</Badge>
                                     </div>
@@ -283,7 +283,7 @@ export default function AssistantPage() {
                                 </Card>
                             </main>
                             <aside className="w-[450px] flex flex-col gap-6 h-full">
-                                <Card className="p-8 space-y-6 flex-1">
+                                <Card className="p-8 space-y-6 flex-1 rounded-3xl">
                                     <h3 className="text-xl font-black text-foreground flex items-center gap-3"><Truck className="text-primary"/> Entrega y Horarios</h3>
                                     <div className="grid grid-cols-2 gap-4">
                                         <Button onClick={() => setDeliveryOption('home')} variant={deliveryOption === 'home' ? 'default' : 'outline'} className="flex flex-col items-center justify-center gap-2 p-6 h-auto rounded-3xl text-base"> <Home/> A Domicilio</Button>
@@ -302,9 +302,10 @@ export default function AssistantPage() {
                                     </div>
                                     <div className="space-y-4">
                                         <Label className="text-xs font-black text-muted-foreground uppercase tracking-widest">Franja Horaria</Label>
-                                        <div className="grid grid-cols-2 gap-3">
-                                            <Button onClick={() => setSelectedTimeSlot('09:00 - 13:00')} variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex items-center justify-center gap-2"><Sunrise/> 09:00 - 13:00</Button>
-                                            <Button onClick={() => setSelectedTimeSlot('14:00 - 18:00')} variant={selectedTimeSlot === '14:00 - 18:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex items-center justify-center gap-2"><Sun/> 14:00 - 18:00</Button>
+                                        <div className="grid grid-cols-3 gap-3">
+                                            <Button onClick={() => setSelectedTimeSlot('09:00 - 13:00')} variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Sunrise/> <span className="text-xs">Mañana</span> <span className="text-xs opacity-60">09-13h</span></Button>
+                                            <Button onClick={() => setSelectedTimeSlot('14:00 - 18:00')} variant={selectedTimeSlot === '14:00 - 18:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Sun/> <span className="text-xs">Tarde</span> <span className="text-xs opacity-60">14-18h</span></Button>
+                                            <Button onClick={() => setSelectedTimeSlot('19:00 - 21:00')} variant={selectedTimeSlot === '19:00 - 21:00' ? 'secondary' : 'outline'} className="py-4 px-6 rounded-2xl font-black text-sm flex flex-col items-center justify-center gap-2 h-auto"><Moon/> <span className="text-xs">Noche</span> <span className="text-xs opacity-60">19-21h</span></Button>
                                         </div>
                                     </div>
                                 </Card>
