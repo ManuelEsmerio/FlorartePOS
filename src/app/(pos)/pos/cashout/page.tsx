@@ -3,13 +3,10 @@
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useData } from '@/lib/data-provider';
 import { useAuth } from '@/lib/auth-provider';
 import { formatCurrency, cn } from '@/lib/utils';
-import { ArrowLeft, Minus, Plus, Wallet, CreditCard, Receipt, Banknote, Printer, Lock, PlusCircle } from 'lucide-react';
 import { TERMINAL_ID } from '@/lib/constants';
 import { useToast } from '@/hooks/use-toast';
 import type { LucideIcon } from 'lucide-react';
@@ -19,42 +16,68 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PettyCashForm } from './petty-cash-form';
+import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle } from 'lucide-react';
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
 const bills = denominations.filter(d => d >= 20);
 const coins = denominations.filter(d => d < 20);
+const quickNotes = ["TODO EN ORDEN", "FALTÓ CAMBIO", "ERROR EN TARJETA", "DIFERENCIA MENOR"];
 
 interface KpiCardProps {
   title: string;
   value: string;
   icon: LucideIcon;
-  color: string;
+  colorClass: string;
 }
 
-function KpiCard({ title, value, icon: Icon, color }: KpiCardProps) {
+function KpiCard({ title, value, icon: Icon, colorClass }: KpiCardProps) {
   return (
-    <Card className="flex items-center p-4">
-      <div className={cn("p-3 rounded-lg mr-4", color)}>
-        <Icon className="h-6 w-6 text-white" />
+    <div className="bg-card p-7 rounded-card shadow-sm border flex items-center gap-5">
+      <div className={cn("size-14 rounded-full flex items-center justify-center text-3xl", colorClass)}>
+        <Icon />
       </div>
       <div>
-        <p className="text-xs text-muted-foreground font-semibold uppercase">{title}</p>
-        <p className="text-xl font-bold">{value}</p>
+        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{title}</p>
+        <p className="text-2xl font-bold">{value}</p>
       </div>
-    </Card>
+    </div>
   );
 }
 
-function DenominationRow({ denom, count, onCountChange }: { denom: number, count: number, onCountChange: (denom: number, change: number) => void }) {
+interface DenominationRowProps {
+    denom: number;
+    count: number;
+    isCoin?: boolean;
+    onCountChange: (denom: number, change: number) => void;
+}
+
+function DenominationRow({ denom, count, isCoin, onCountChange }: DenominationRowProps) {
+    const handleManualChange = (value: string) => {
+        const newCount = parseFloat(value);
+        if (!isNaN(newCount) && newCount >= 0) {
+            onCountChange(denom, newCount - count);
+        } else if (value === '') {
+            onCountChange(denom, -count);
+        }
+    };
     return (
-        <div className="flex items-center justify-between py-2 border-b">
-            <Label className="w-24 text-lg font-semibold">{formatCurrency(denom)}</Label>
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon" className="h-8 w-8 no-print" onClick={() => onCountChange(denom, -1)}><Minus /></Button>
-                <Input readOnly value={count} className="h-10 w-20 text-center text-lg font-bold" />
-                <Button variant="outline" size="icon" className="h-8 w-8 no-print" onClick={() => onCountChange(denom, 1)}><Plus /></Button>
+        <div className="flex items-center justify-between group">
+            <span className="text-xl font-bold w-20">{denom >=1 ? formatCurrency(denom) : 'Centavos'}</span>
+            <div className="flex items-center bg-muted/50 rounded-2xl p-1.5 border">
+                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-destructive/10 text-destructive-foreground hover:bg-destructive/20" onClick={() => onCountChange(denom, -1)}><Minus/></Button>
+                {isCoin ? (
+                     <input 
+                        type="number"
+                        value={count}
+                        onChange={(e) => handleManualChange(e.target.value)}
+                        className="w-16 text-2xl font-bold text-center bg-transparent focus:outline-none"
+                     />
+                ) : (
+                    <span className="w-16 text-2xl font-bold text-center">{count}</span>
+                )}
+                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-secondary/20 text-secondary-foreground hover:bg-secondary/30" onClick={() => onCountChange(denom, 1)}><Plus/></Button>
             </div>
-            <span className="w-28 text-right font-semibold text-muted-foreground">{formatCurrency(denom * count)}</span>
+            <span className={cn("text-lg font-mono font-bold w-24 text-right", count > 0 ? 'text-foreground' : 'text-muted-foreground/50')}>{formatCurrency(denom * count)}</span>
         </div>
     );
 }
@@ -129,6 +152,21 @@ export default function CashoutPage() {
     toast({ title: 'Corte de Caja Exitoso', description: 'El registro ha sido guardado.' });
     router.push('/pos');
   };
+
+  const handleNoteClick = (note: string) => {
+    setNotes(prev => prev ? `${prev}, ${note}`: note);
+  }
+  
+  const reconciliationPercentage = useMemo(() => {
+    if (expectedCash <= 0) return physicalCount > 0 ? 100 : 0;
+    return Math.min(100, (physicalCount / expectedCash) * 100);
+  }, [physicalCount, expectedCash]);
+
+  const reconciliationStatus = useMemo(() => {
+    if (difference === 0) return { text: "Caja Cuadrada", color: "text-green-600", bg: "bg-secondary/20", icon: CheckCircle };
+    if (difference > 0) return { text: "Sobrante", color: "text-blue-600", bg: "bg-blue-500/10", icon: AlertTriangle };
+    return { text: "Faltante", color: "text-red-600", bg: "bg-destructive/20", icon: AlertTriangle };
+  }, [difference]);
   
   const now = new Date();
 
@@ -139,138 +177,150 @@ export default function CashoutPage() {
         onOpenChange={setIsPettyCashFormOpen}
         onSave={handleSavePettyCash}
       />
-      <div className="bg-muted/30 min-h-screen">
-        <ScrollArea className="h-screen printable">
-          <div className="p-8 max-w-7xl mx-auto">
-            <header className="mb-8">
-              <div className="flex justify-between items-center mb-2">
-                  <div className='no-print'>
-                      <Button variant="outline" onClick={() => router.push('/pos')} className="mb-4"><ArrowLeft className="mr-2"/>Volver al POS</Button>
-                  </div>
-                  <div>
-                      <h1 className="font-display text-4xl">Corte de Caja Premium</h1>
-                      <p className="text-muted-foreground">
-                          CIERRE DE TURNO • {now.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} - {now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
-                      </p>
-                  </div>
-                  <Button variant="outline" onClick={() => window.print()} className="no-print"><Printer className="mr-2"/>Vista Previa de Impresión</Button>
+      <ScrollArea className="h-screen">
+        <div className="max-w-[1440px] mx-auto px-6 py-8 printable">
+          <header className="flex justify-between items-center mb-10 no-print">
+            <div>
+              <h1 className="text-4xl font-bold tracking-tight">Corte de Caja Premium</h1>
+              <div className="flex items-center gap-2 text-muted-foreground mt-2">
+                <Clock className="size-4" />
+                <p className="text-sm font-semibold uppercase tracking-widest">
+                  CIERRE DE TURNO • {now.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} - {now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
+                </p>
               </div>
-            </header>
+            </div>
+            <div className="flex gap-4">
+              <Button variant="outline" className="h-auto px-8 py-4 rounded-card text-sm font-bold shadow-sm" onClick={() => window.print()}>
+                <Printer className="mr-2" />
+                Vista Previa
+              </Button>
+            </div>
+          </header>
 
-            <div className="grid grid-cols-4 gap-6 mb-6">
-              <KpiCard title="Total Ventas" value={formatCurrency(summary.totalSales)} icon={Wallet} color="bg-blue-500" />
-              <KpiCard title="Tarjetas" value={formatCurrency(summary.totalCard)} icon={CreditCard} color="bg-orange-500" />
-              <KpiCard title="Gastos Caja" value={formatCurrency(pettyCashExpenses)} icon={Receipt} color="bg-red-500" />
-              <KpiCard title="Efectivo Esperado" value={formatCurrency(expectedCash)} icon={Banknote} color="bg-green-500" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <KpiCard title="Total Ventas" value={formatCurrency(summary.totalSales)} icon={Wallet} colorClass="bg-blue-500/10 text-blue-600" />
+            <KpiCard title="Tarjetas" value={formatCurrency(summary.totalCard)} icon={CreditCard} colorClass="bg-yellow-400/10 text-yellow-600" />
+            <KpiCard title="Gastos Caja" value={formatCurrency(pettyCashExpenses)} icon={Receipt} colorClass="bg-red-500/10 text-red-600" />
+            <KpiCard title="Efectivo Esperado" value={formatCurrency(expectedCash)} icon={Banknote} colorClass="bg-green-500/10 text-green-600" />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+            <div className="lg:col-span-8">
+              <Card className="rounded-card shadow-sm overflow-hidden">
+                <div className="px-8 py-6 border-b flex justify-between items-center bg-muted/30">
+                  <h2 className="text-xl font-bold">Conteo Físico de Efectivo</h2>
+                  <Badge variant="secondary" className="bg-secondary/30 text-secondary-foreground">Interfaz 100% Táctil</Badge>
+                </div>
+                <div className="p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
+                    <div className="space-y-5">
+                      <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Billetes</h3>
+                      {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
+                    </div>
+                    <div className="space-y-5">
+                       <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Monedas y Otros</h3>
+                       {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} isCoin={denom < 20} />)}
+                    </div>
+                  </div>
+                </div>
+                 <div className="bg-primary/5 px-8 py-7 flex justify-between items-center border-t">
+                    <span className="text-xl font-bold">Total Efectivo Contado</span>
+                    <span className="text-4xl font-bold text-primary">{formatCurrency(physicalCount)}</span>
+                </div>
+              </Card>
             </div>
 
-            <main className="grid grid-cols-3 gap-6 items-start">
-              <div className="col-span-3 lg:col-span-2 space-y-6">
-                  <Card>
-                      <CardHeader>
-                          <CardTitle>Conteo Físico de Caja</CardTitle>
-                      </CardHeader>
-                      <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-                          <div>
-                              <h3 className="font-semibold text-muted-foreground mb-2">Billetes</h3>
-                              {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
-                          </div>
-                          <div>
-                              <h3 className="font-semibold text-muted-foreground mb-2">Monedas y Otros</h3>
-                              {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
-                          </div>
-                      </CardContent>
-                      <CardHeader>
-                          <div className="flex justify-end items-baseline gap-4">
-                            <CardTitle>Total Efectivo Contado</CardTitle>
-                            <p className="text-3xl font-bold text-primary">{formatCurrency(physicalCount)}</p>
-                          </div>
-                      </CardHeader>
-                  </Card>
-                  <Card>
-                      <CardHeader className="flex flex-row justify-between items-center">
-                          <CardTitle>Salidas de Efectivo / Caja Chica</CardTitle>
-                          <Button variant="outline" size="sm" onClick={() => setIsPettyCashFormOpen(true)} className="no-print"><PlusCircle className="mr-2 h-4 w-4"/>Nueva Salida</Button>
-                      </CardHeader>
-                      <CardContent>
-                          <Table>
-                              <TableHeader>
-                                  <TableRow>
-                                      <TableHead>Categoría</TableHead>
-                                      <TableHead>Concepto</TableHead>
-                                      <TableHead>Autorizado por</TableHead>
-                                      <TableHead className="text-right">Monto</TableHead>
-                                  </TableRow>
-                              </TableHeader>
-                              <TableBody>
-                                  {pettyCashItems.length === 0 ? (
-                                    <TableRow>
-                                        <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">
-                                            No hay salidas de efectivo registradas en este turno.
-                                        </TableCell>
-                                    </TableRow>
-                                  ) : (
-                                    pettyCashItems.map(item => (
-                                      <TableRow key={item.id}>
-                                        <TableCell><Badge variant="secondary">{item.category}</Badge></TableCell>
-                                        <TableCell>{item.concept}</TableCell>
-                                        <TableCell>{item.authorizedBy}</TableCell>
-                                        <TableCell className="text-right font-medium">{formatCurrency(item.amount)}</TableCell>
-                                      </TableRow>
-                                    ))
-                                  )}
-                              </TableBody>
-                          </Table>
-                      </CardContent>
-                  </Card>
-              </div>
-              
-              <div className="col-span-3 lg:col-span-1 space-y-6">
-                  <Card>
-                      <CardHeader><CardTitle>Reconciliación</CardTitle></CardHeader>
-                      <CardContent className="space-y-4">
-                          <div className="flex justify-between">
-                              <span className="font-medium text-muted-foreground">Esperado en Caja</span>
-                              <span className="font-bold">{formatCurrency(expectedCash)}</span>
-                          </div>
-                          <div className="flex justify-between">
-                              <span className="font-medium text-muted-foreground">Contado Real</span>
-                              <span className="font-bold">{formatCurrency(physicalCount)}</span>
-                          </div>
-                          <div className="text-center p-4 rounded-lg mt-4 bg-muted">
-                              <p className="text-sm font-semibold text-muted-foreground">Diferencia</p>
-                              <Badge variant={difference === 0 ? 'default' : 'destructive'} className={cn('text-lg', difference === 0 ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : '')}>
-                                  {difference > 0 ? '+' : ''}{formatCurrency(difference)}
-                              </Badge>
-                          </div>
-                      </CardContent>
-                  </Card>
-                  <Card>
-                      <CardHeader><CardTitle>Notas de Cierre</CardTitle></CardHeader>
-                      <CardContent>
-                          <Textarea 
-                              placeholder="Escribe observaciones del turno, problemas con pedidos o detalles de caja chica..."
-                              value={notes}
-                              onChange={(e) => setNotes(e.target.value)}
-                              rows={5}
-                          />
-                      </CardContent>
-                  </Card>
-              </div>
-            </main>
-
-            <footer className="mt-8 text-center no-print">
-              <Button size="lg" className="h-14 text-xl" onClick={handleFinalize}>
-                  <Lock className="mr-2"/>
-                  Finalizar y Cerrar Caja
-              </Button>
-              <p className="text-xs text-muted-foreground mt-2 max-w-md mx-auto">
-                  Al cerrar la caja se imprimirá el reporte final y se sincronizarán los datos con la nube. Esta acción no puede deshacerse una vez confirmada.
-              </p>
-            </footer>
+            <div className="lg:col-span-4 flex flex-col gap-8">
+              <Card className="p-8 rounded-card shadow-sm">
+                <h2 className="text-xl font-bold mb-8">Reconciliación Visual</h2>
+                <div className="relative size-48 mx-auto mb-8">
+                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                      <circle className="text-muted/50" stroke="currentColor" strokeWidth="10" fill="transparent" r="45" cx="50" cy="50" />
+                      <circle
+                          className={reconciliationStatus.color}
+                          stroke="currentColor" strokeWidth="10" strokeDasharray={2 * Math.PI * 45}
+                          strokeDashoffset={(2 * Math.PI * 45) * (1 - (reconciliationPercentage / 100))}
+                          strokeLinecap="round" fill="transparent" r="45" cx="50" cy="50"
+                      />
+                  </svg>
+                  <div className="absolute inset-0 rounded-full flex flex-col items-center justify-center">
+                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-tighter">Estado</span>
+                      <span className={cn("text-2xl font-black", reconciliationStatus.color)}>{Math.round(reconciliationPercentage)}%</span>
+                  </div>
+                </div>
+                <div className="space-y-4 mb-8">
+                  <div className="flex justify-between items-center text-sm p-3 bg-muted/50 rounded-xl">
+                    <span className="text-muted-foreground font-medium">Esperado</span>
+                    <span className="font-bold text-lg">{formatCurrency(expectedCash)}</span>
+                  </div>
+                   <div className="flex justify-between items-center text-sm p-3 bg-muted/50 rounded-xl">
+                    <span className="text-muted-foreground font-medium">Contado</span>
+                    <span className={cn("font-bold text-lg", reconciliationStatus.color)}>{formatCurrency(physicalCount)}</span>
+                  </div>
+                </div>
+                <div className={cn("flex items-center justify-center gap-3 px-6 py-4 rounded-2xl", reconciliationStatus.bg)}>
+                  <reconciliationStatus.icon className={cn("text-2xl font-bold", reconciliationStatus.color)} />
+                  <span className={cn("text-lg font-bold", reconciliationStatus.color)}>{reconciliationStatus.text} {difference !== 0 && `(${formatCurrency(difference)})`}</span>
+                </div>
+              </Card>
+              <Card className="p-8 rounded-card shadow-sm flex-1">
+                <h2 className="text-xl font-bold mb-6">Notas de Cierre</h2>
+                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Comentarios Rápidos</p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  {quickNotes.map(note => (
+                    <Button key={note} variant="outline" className="h-16 text-xs font-bold text-center leading-tight whitespace-normal" onClick={() => handleNoteClick(note)}>{note}</Button>
+                  ))}
+                </div>
+                <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Agrega notas o selecciona comentarios arriba..." rows={3}/>
+              </Card>
+            </div>
           </div>
-        </ScrollArea>
-      </div>
+
+          <div className="bg-card rounded-card shadow-sm border overflow-hidden mb-12">
+            <div className="px-8 py-6 border-b flex justify-between items-center bg-muted/30">
+              <h2 className="text-xl font-bold">Salidas de Efectivo / Caja Chica</h2>
+              <Button variant="default" className="rounded-2xl text-sm font-bold flex items-center gap-2" onClick={() => setIsPettyCashFormOpen(true)}>
+                <PlusCircle /> Nueva Salida
+              </Button>
+            </div>
+            <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Categoría</TableHead>
+                    <TableHead>Concepto</TableHead>
+                    <TableHead>Autorizado por</TableHead>
+                    <TableHead className="text-right">Monto</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {pettyCashItems.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">No hay salidas de efectivo registradas.</TableCell>
+                    </TableRow>
+                  ) : (
+                    pettyCashItems.map(item => (
+                      <TableRow key={item.id}>
+                        <TableCell><Badge variant="secondary">{item.category}</Badge></TableCell>
+                        <TableCell>{item.concept}</TableCell>
+                        <TableCell>{item.authorizedBy}</TableCell>
+                        <TableCell className="text-right font-medium">{formatCurrency(item.amount)}</TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+          </div>
+
+          <div className="flex flex-col items-center gap-6 max-w-2xl mx-auto no-print">
+            <Button className="w-full h-24 rounded-card text-3xl font-black shadow-xl shadow-primary/30" onClick={handleFinalize}>
+                <Lock className="mr-5 size-8"/> Finalizar Cierre de Turno
+            </Button>
+            <p className="text-[10px] text-muted-foreground text-center px-12 leading-loose font-bold uppercase tracking-widest">
+                Al cerrar la caja se generará un reporte digital PDF y se enviará al correo de gerencia automáticamente. Esta operación es irreversible.
+            </p>
+          </div>
+        </div>
+      </ScrollArea>
     </>
   );
 }

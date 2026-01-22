@@ -3,74 +3,76 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 @layer base {
   :root {
-    --background: 210 20% 98%; /* #f8faf9 */
-    --foreground: 222 47% 11%;
+    --background: 220 13% 96%; /* #F4F4F7 */
+    --foreground: 210 22% 24%; /* #334155 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 210 22% 24%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 210 22% 24%;
 
-    --primary: 351 81% 70%; /* #f07589 */
-    --primary-foreground: 0 0% 100%;
+    --primary: 336 84% 81%; /* #F9A8D4 */
+    --primary-foreground: 210 22% 24%;
 
-    --secondary: 165 25% 62%; /* #85b6a7 */
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 151 78% 81%; /* #A7F3D0 */
+    --secondary-foreground: 210 22% 24%;
 
-    --muted: 220 14% 93%;
-    --muted-foreground: 220 9% 45%;
+    --muted: 220 13% 91%; /* #E2E8F0 */
+    --muted-foreground: 215 14% 47%; /* #64748B */
 
-    --accent: 351 81% 95%; /* Lighter pink for accents */
-    --accent-foreground: 222 47% 11%;
+    --accent: 276 100% 93%; /* #E9D5FF */
+    --accent-foreground: 210 22% 24%;
     
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 95% 90%; /* #FECACA */
+    --destructive-foreground: 1 83% 34%;
     
-    --border: 220 13% 91%;
+    --border: 220 13% 91%; /* #E2E8F0 */
     --input: 220 13% 91%;
-    --ring: 351 81% 70%;
+    --ring: 336 84% 81%;
 
-    --radius: 1rem;
+    --radius: 1.5rem; /* 24px */
   }
 
   .dark {
-    --background: 222 47% 11%; /* #0f172a */
-    --foreground: 210 40% 98%;
+    --background: 210 22% 11%;
+    --foreground: 220 13% 96%;
 
-    --card: 222 47% 15%; /* slate-800 is #1e293b */
-    --card-foreground: 210 40% 98%;
+    --card: 210 22% 15%;
+    --card-foreground: 220 13% 96%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 22% 11%;
+    --popover-foreground: 220 13% 96%;
 
-    --primary: 351 81% 70%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 336 84% 81%;
+    --primary-foreground: 210 22% 15%;
 
-    --secondary: 165 25% 62%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 151 78% 81%;
+    --secondary-foreground: 210 22% 15%;
 
-    --muted: 222 47% 15%;
-    --muted-foreground: 220 9% 55%;
+    --muted: 210 22% 20%;
+    --muted-foreground: 215 14% 65%;
 
-    --accent: 351 81% 70% / 0.1;
-    --accent-foreground: 210 40% 98%;
+    --accent: 276 100% 93%;
+    --accent-foreground: 210 22% 15%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 220 13% 96%;
 
-    --border: 222 47% 20%;
-    --input: 222 47% 20%;
-    --ring: 351 81% 70%;
+    --border: 210 22% 25%;
+    --input: 210 22% 25%;
+    --ring: 336 84% 81%;
+    
+    --radius: 1.5rem;
   }
 }
 
@@ -92,19 +94,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media print {
-  body * {
-    visibility: hidden;
-  }
-  .printable, .printable * {
-    visibility: visible;
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .printable {
+    visibility: visible;
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
     height: auto;
     overflow: visible;
+  }
+  .printable, .printable * {
+    visibility: visible;
   }
   .printable [data-radix-scroll-area-viewport] {
     overflow: visible !important;
