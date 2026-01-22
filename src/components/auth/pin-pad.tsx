@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Delete } from 'lucide-react';
+import { Delete, ArrowRight } from 'lucide-react';
 
 interface PinPadProps {
   onInput: (digit: string) => void;
@@ -18,42 +18,38 @@ export function PinPad({ onInput, onDelete, onEnter, showEnter = true }: PinPadP
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-3 gap-4">
       {buttons.map((digit) => (
         <Button
           key={digit}
-          variant="secondary"
-          size="xl"
-          className="h-20 text-3xl font-bold"
+          variant="ghost"
+          className="h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary rounded-2xl"
           onClick={() => onInput(digit)}
         >
           {digit}
         </Button>
       ))}
       <Button
-        variant="secondary"
-        size="xl"
-        className="h-20"
+        variant="ghost"
+        className="h-20 bg-secondary/50 hover:bg-secondary rounded-2xl"
         onClick={onDelete}
         aria-label="Borrar"
       >
         <Delete className="h-8 w-8" />
       </Button>
       <Button
-        variant="secondary"
-        size="xl"
-        className="h-20 text-3xl font-bold"
+        variant="ghost"
+        className="h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary rounded-2xl"
         onClick={() => onInput('0')}
       >
         0
       </Button>
       {showEnter ? (
          <Button
-            size="xl"
-            className="h-20 text-xl font-bold"
+            className="h-20 text-xl font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground"
             onClick={onEnter}
         >
-            Entrar
+            <ArrowRight className="h-8 w-8"/>
         </Button>
       ) : <div />}
     </div>
