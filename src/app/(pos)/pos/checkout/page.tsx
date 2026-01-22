@@ -14,6 +14,7 @@ import type { Sale } from '@/lib/types';
 import { Separator } from '@/components/ui/separator';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
 
@@ -104,8 +105,8 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen transition-colors duration-300">
-      <header className="p-6 flex items-center justify-between max-w-[1600px] mx-auto w-full">
+    <div className="h-screen flex flex-col transition-colors duration-300">
+      <header className="p-6 flex items-center justify-between max-w-[1600px] mx-auto w-full shrink-0">
         <div className="flex items-center gap-4">
           <Link href="/pos" passHref>
             <Button variant="outline" className="flex items-center gap-2 px-5 py-3 bg-card rounded-2xl shadow-sm hover:shadow-md transition-all font-medium h-auto">
@@ -124,34 +125,36 @@ export default function CheckoutPage() {
         </div>
       </header>
 
-      <main className="max-w-[1600px] mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <section className="lg:col-span-5 bg-card rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8 flex flex-col h-full min-h-[700px]">
-          <h2 className="text-2xl font-display mb-8">Resumen del Pedido</h2>
-          <div className="flex-grow space-y-6 overflow-y-auto pr-2">
-            {items.map(item => (
-              <div key={item.id} className="flex items-center justify-between p-4 rounded-2xl bg-background border">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                     <span className="material-symbols-outlined text-3xl">local_florist</span>
+      <main className="max-w-[1600px] mx-auto p-6 w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch overflow-hidden">
+        <section className="lg:col-span-5 bg-card rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8 flex flex-col overflow-hidden">
+          <h2 className="text-2xl font-display mb-8 shrink-0">Resumen del Pedido</h2>
+          <ScrollArea className="flex-1 -mx-8">
+            <div className="space-y-6 px-8">
+              {items.map(item => (
+                <div key={item.id} className="flex items-center justify-between p-4 rounded-2xl bg-background border">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                       <span className="material-symbols-outlined text-3xl">local_florist</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-lg leading-tight">{item.product.name}</h3>
+                      <p className="text-muted-foreground">{item.quantity} x {formatCurrency(item.product.price)}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-lg leading-tight">{item.product.name}</h3>
-                    <p className="text-muted-foreground">{item.quantity} x {formatCurrency(item.product.price)}</p>
+                  <div className="text-right">
+                    <p className="font-bold text-xl">{formatCurrency(item.product.price * item.quantity)}</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <p className="font-bold text-xl">{formatCurrency(item.product.price * item.quantity)}</p>
-                </div>
-              </div>
-            ))}
-            <Link href="/pos" passHref>
-                <div className="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer">
-                    <Plus className="text-4xl mb-2" />
-                    <p className="font-medium">Agregar más productos</p>
-                </div>
-            </Link>
-          </div>
-          <div className="mt-8 pt-8 border-t space-y-4">
+              ))}
+              <Link href="/pos" passHref>
+                  <div className="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer">
+                      <Plus className="text-4xl mb-2" />
+                      <p className="font-medium">Agregar más productos</p>
+                  </div>
+              </Link>
+            </div>
+          </ScrollArea>
+          <div className="mt-8 pt-8 border-t space-y-4 shrink-0">
             <div className="flex justify-between text-muted-foreground text-lg">
               <span>Subtotal</span>
               <span className="font-medium text-foreground">{formatCurrency(subtotal)}</span>

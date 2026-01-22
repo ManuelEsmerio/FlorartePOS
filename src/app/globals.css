@@ -12,67 +12,69 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer base {
   :root {
-    /* Fondo neutral y limpio (Gris seda) */
-    --background: 240 10% 98%; /* #F8F9FA - Más claro y limpio */
-    --foreground: 222 47% 11%; /* #0F172A - Un azul marino casi negro para máxima legibilidad */
-    /* Tarjetas con sombra suave */
+    --background: 210 20% 98%;  /* #F8FAFC (más limpio y premium) */
+    --foreground: 222 47% 11%;  /* #0F172A (más contraste) */
+
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
-    /* Popover */
+
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    /* Rosa "Pétalo" (Acción Principal / Pagar) */
-    --primary: 341 82% 92%; /* #FCE7F3 - Rosa suave profesional */
-    --primary-foreground: 340 60% 40%; /* Un tono más oscuro del mismo rosa para el texto */
-    /* Verde "Menta/Salvia" (Inventario / Éxito) */
-    --secondary: 158 64% 92%; /* #E1F9EF - Evoca frescura */
-    --secondary-foreground: 160 60% 30%;
-    /* Azul "Cielo" (Información / Usuarios) */
-    --accent: 199 89% 92%; /* #E0F2FE */
-    --accent-foreground: 200 70% 35%;
-    /* Destructivo / Alertas (Coral suave) */
-    --destructive: 0 100% 95%; /* #FEE2E2 */
-    --destructive-foreground: 0 84% 45%;
-    /* Estados Neutros */
-    --muted: 210 40% 96%; /* #F1F5F9 */
-    --muted-foreground: 215 16% 47%; /* #64748B */
-    
-    --border: 214 32% 91%; /* #E2E8F0 */
-    --input: 214 32% 91%;
-    --ring: 341 82% 92%;
 
-    --radius: 1.5rem; /* 24px para ese toque moderno táctil */
+    /* Acciones principales (más fuerte) */
+    --primary: 330 81% 60%;     /* #EC4899 */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secundario pastel (ok para badges/superficies) */
+    --secondary: 152 68% 85%;   /* #BBF7D0 */
+    --secondary-foreground: 166 72% 20%; /* #14532D */
+
+    --muted: 220 14% 93%;       /* #E5E7EB */
+    --muted-foreground: 215 16% 47%; /* #64748B */
+
+    /* Accent menos “confetti” */
+    --accent: 270 100% 96%;     /* #F5F3FF */
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;   /* #EF4444 (más estándar) */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 330 81% 60%;
+
+    --radius: 1.5rem;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    --background: 222 47% 8%;   /* más profundo */
+    --foreground: 210 20% 98%;
 
-    --card: 222 47% 15%;
-    --card-foreground: 210 40% 98%;
+    --card: 222 47% 12%;
+    --card-foreground: 210 20% 98%;
 
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 20% 98%;
 
-    --primary: 341 82% 92%;
-    --primary-foreground: 340 60% 40%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 158 64% 92%;
-    --secondary-foreground: 160 60% 30%;
+    --secondary: 152 68% 20%;
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 215 28% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 222 47% 16%;
+    --muted-foreground: 215 14% 70%;
 
-    --accent: 199 89% 92%;
-    --accent-foreground: 200 70% 35%;
-    
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 85% 96%;
-    
-    --border: 217 33% 25%;
-    --input: 217 33% 25%;
-    --ring: 341 82% 92%;
-    
+    --accent: 270 50% 18%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 222 47% 20%;
+    --input: 222 47% 20%;
+    --ring: 330 81% 60%;
+
     --radius: 1.5rem;
   }
 }
