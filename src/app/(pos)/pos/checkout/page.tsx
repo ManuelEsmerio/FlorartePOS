@@ -13,7 +13,7 @@ import { TERMINAL_ID } from '@/lib/constants';
 import type { Sale } from '@/lib/types';
 import { Separator } from '@/components/ui/separator';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote } from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User } from 'lucide-react';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
 
