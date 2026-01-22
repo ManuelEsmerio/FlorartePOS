@@ -270,19 +270,6 @@ export default function AssistantPage() {
                                 </Card>
                             </aside>
                             <main className="flex-1 flex flex-col gap-6">
-                                <Card className="flex-1 overflow-hidden relative flex flex-col rounded-3xl">
-                                    <div className="absolute top-4 left-4 z-10">
-                                        <Badge>Arreglo Personalizado</Badge>
-                                    </div>
-                                    <div className="flex-1 flex items-center justify-center p-12">
-                                        <Image src={PlaceHolderImages.find(i => i.id === 'custom_arrangement')!.imageUrl} alt="Vista previa del arreglo" width={400} height={400} className="max-w-full max-h-full object-contain rounded-3xl" data-ai-hint="custom arrangement"/>
-                                    </div>
-                                    <div className="p-4 bg-muted/50 border-t flex items-center gap-4">
-                                        <p className="text-sm font-bold text-muted-foreground">Composición de {totalItems} elementos seleccionados</p>
-                                    </div>
-                                </Card>
-                            </main>
-                            <aside className="w-[450px] flex flex-col gap-6 h-full">
                                 <Card className="p-8 space-y-6 flex-1 rounded-3xl">
                                     <h3 className="text-xl font-black text-foreground flex items-center gap-3"><Truck className="text-primary"/> Entrega y Horarios</h3>
                                     <div className="grid grid-cols-2 gap-4">
@@ -316,7 +303,7 @@ export default function AssistantPage() {
                                         <ShoppingBag/>
                                     </div>
                                 </Button>
-                            </aside>
+                            </main>
                         </div>
                     ) : (
                         <>
