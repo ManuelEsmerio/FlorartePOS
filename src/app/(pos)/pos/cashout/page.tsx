@@ -174,7 +174,11 @@ export default function CashoutPage() {
   };
 
   const handleNoteClick = (note: string) => {
-    setNotes(prev => prev ? `${prev}, ${note}`: note);
+    if (notes === note) {
+        setNotes('');
+    } else {
+        setNotes(note);
+    }
   }
   
   const reconciliationPercentage = useMemo(() => {
@@ -321,7 +325,7 @@ export default function CashoutPage() {
                 <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Comentarios Rápidos</p>
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   {quickNotes.map(note => (
-                    <Button key={note} variant="outline" className="h-16 text-xs font-bold text-center leading-tight whitespace-normal" onClick={() => handleNoteClick(note)}>{note}</Button>
+                    <Button key={note} variant={notes === note ? 'secondary' : 'outline'} className="h-16 text-xs font-bold text-center leading-tight whitespace-normal" onClick={() => handleNoteClick(note)}>{note}</Button>
                   ))}
                 </div>
                 <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Agrega notas o selecciona comentarios arriba..." rows={3}/>
