@@ -11,6 +11,10 @@ import { Card } from '@/components/ui/card';
 import Link from 'next/link';
 import { FilterPanel, type Filters } from './filter-panel';
 
+interface ProductGridProps {
+  activeCategory: string;
+}
+
 const initialFilters: Filters = {
   priceRange: [0, 5000],
   occasions: [],
