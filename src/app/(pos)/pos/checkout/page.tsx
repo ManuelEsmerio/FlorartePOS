@@ -13,13 +13,13 @@ import { TERMINAL_ID } from '@/lib/constants';
 import type { Sale } from '@/lib/types';
 import { Separator } from '@/components/ui/separator';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User } from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User, Truck } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
 
 export default function CheckoutPage() {
-  const { items, subtotal, tax, total, clearCart } = useCart();
+  const { items, subtotal, tax, total, clearCart, deliveryFee } = useCart();
   const { addSale } = useData();
   const { user } = useAuth();
   const router = useRouter();
@@ -67,6 +67,7 @@ export default function CheckoutPage() {
       subtotal,
       tax,
       total,
+      deliveryFee: deliveryFee > 0 ? deliveryFee : undefined,
       paymentMethod,
       cashReceived: paymentMethod === 'Efectivo' ? cashReceivedNumber : undefined,
       change: paymentMethod === 'Efectivo' ? change : undefined,
@@ -108,7 +109,7 @@ export default function CheckoutPage() {
     <div className="h-screen flex flex-col transition-colors duration-300">
       <header className="p-6 flex items-center justify-between max-w-[1600px] mx-auto w-full shrink-0">
         <div className="flex items-center gap-4">
-          <Link href="/pos" passHref>
+          <Link href="/pos/logistics" passHref>
             <Button variant="outline" className="flex items-center gap-2 px-5 py-3 bg-card rounded-2xl shadow-sm hover:shadow-md transition-all font-medium h-auto">
               <ArrowLeft className="text-primary"/>
               <span>Volver</span>
@@ -159,6 +160,12 @@ export default function CheckoutPage() {
               <span>Subtotal</span>
               <span className="font-medium text-foreground">{formatCurrency(subtotal)}</span>
             </div>
+             {deliveryFee > 0 && (
+                <div className="flex justify-between text-muted-foreground text-lg">
+                    <span>Envío</span>
+                    <span className="font-medium text-foreground">{formatCurrency(deliveryFee)}</span>
+                </div>
+            )}
             <div className="flex justify-between text-muted-foreground text-lg">
               <span>Impuestos (16%)</span>
               <span className="font-medium text-foreground">{formatCurrency(tax)}</span>

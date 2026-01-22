@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, ReactNode, useMemo } from 'react';
 import type { CartItem, CartProduct } from './types';
 import { TAX_RATE } from './constants';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 interface CartContextType {
   items: CartItem[];
@@ -14,12 +15,15 @@ interface CartContextType {
   tax: number;
   total: number;
   itemCount: number;
+  deliveryFee: number;
+  setDeliveryFee: (fee: number) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useLocalStorage<CartItem[]>('cart-items', []);
+  const [deliveryFee, setDeliveryFee] = useLocalStorage<number>('cart-delivery-fee', 0);
 
   const addToCart = (product: CartProduct, quantity = 1) => {
     setItems(prevItems => {
@@ -53,15 +57,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = () => {
     setItems([]);
+    setDeliveryFee(0);
   };
 
   const { subtotal, tax, total, itemCount } = useMemo(() => {
     const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
     const tax = subtotal * TAX_RATE;
-    const total = subtotal + tax;
+    const total = subtotal + tax + deliveryFee;
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
     return { subtotal, tax, total, itemCount };
-  }, [items]);
+  }, [items, deliveryFee]);
 
   const value = {
     items,
@@ -73,6 +78,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     tax,
     total,
     itemCount,
+    deliveryFee,
+    setDeliveryFee,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

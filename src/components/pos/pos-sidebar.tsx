@@ -15,7 +15,7 @@ export function PosSidebar() {
 
   const handlePay = () => {
     if (items.length > 0) {
-      router.push('/pos/checkout');
+      router.push('/pos/logistics');
     }
   }
 
@@ -26,7 +26,7 @@ export function PosSidebar() {
       <div className="p-6 border-b flex justify-between items-end bg-muted/30">
         <div>
           <h3 className="text-3xl font-black tracking-tight">Ticket</h3>
-          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.2em] mt-1">
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.2em]">
             REF: #2409 &bull; {today.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
           </p>
         </div>

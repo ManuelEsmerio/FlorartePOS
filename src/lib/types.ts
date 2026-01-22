@@ -101,6 +101,7 @@ export interface Sale {
   staffId: string;
   staffName: string;
   terminalId: string;
+  deliveryFee?: number;
 }
 
 export interface CashoutRecord {
