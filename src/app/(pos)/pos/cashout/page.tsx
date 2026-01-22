@@ -3,35 +3,71 @@
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 import { useData } from '@/lib/data-provider';
 import { useAuth } from '@/lib/auth-provider';
-import { formatCurrency } from '@/lib/utils';
-import { ArrowLeft, Minus, Plus } from 'lucide-react';
-import Link from 'next/link';
+import { formatCurrency, cn } from '@/lib/utils';
+import { ArrowLeft, Minus, Plus, Wallet, CreditCard, Receipt, Banknote, Printer, Lock, PlusCircle } from 'lucide-react';
 import { TERMINAL_ID } from '@/lib/constants';
-import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import type { LucideIcon } from 'lucide-react';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
+const bills = denominations.filter(d => d >= 20);
+const coins = denominations.filter(d => d < 20);
+
+interface KpiCardProps {
+  title: string;
+  value: string;
+  icon: LucideIcon;
+  color: string;
+}
+
+function KpiCard({ title, value, icon: Icon, color }: KpiCardProps) {
+  return (
+    <Card className="flex items-center p-4">
+      <div className={cn("p-3 rounded-lg mr-4", color)}>
+        <Icon className="h-6 w-6 text-white" />
+      </div>
+      <div>
+        <p className="text-xs text-muted-foreground font-semibold uppercase">{title}</p>
+        <p className="text-xl font-bold">{value}</p>
+      </div>
+    </Card>
+  );
+}
+
+function DenominationRow({ denom, count, onCountChange }: { denom: number, count: number, onCountChange: (denom: number, change: number) => void }) {
+    return (
+        <div className="flex items-center justify-between py-2 border-b">
+            <Label className="w-24 text-lg font-semibold">{formatCurrency(denom)}</Label>
+            <div className="flex items-center gap-2">
+                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => onCountChange(denom, -1)}><Minus /></Button>
+                <Input readOnly value={count} className="h-10 w-20 text-center text-lg font-bold" />
+                <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => onCountChange(denom, 1)}><Plus /></Button>
+            </div>
+            <span className="w-28 text-right font-semibold text-muted-foreground">{formatCurrency(denom * count)}</span>
+        </div>
+    );
+}
 
 export default function CashoutPage() {
   const { sales, addCashout } = useData();
   const { user } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [notes, setNotes] = useState('');
   const [counts, setCounts] = useState<Record<number, number>>(
-    denominations.reduce((acc, d) => ({...acc, [d]: 0}), {})
+    denominations.reduce((acc, d) => ({ ...acc, [d]: 0 }), {})
   );
 
-  const salesToday = sales.filter(sale => {
-    const saleDate = new Date(sale.date);
-    const today = new Date();
-    return saleDate.toDateString() === today.toDateString();
-  });
+  const salesToday = sales.filter(sale => new Date(sale.date).toDateString() === new Date().toDateString());
 
   const summary = useMemo(() => {
     return salesToday.reduce(
@@ -45,12 +81,16 @@ export default function CashoutPage() {
       { totalSales: 0, totalCash: 0, totalCard: 0, totalTransfer: 0 }
     );
   }, [salesToday]);
+  
+  const pettyCashExpenses = 0; // Mock data for now
+
+  const expectedCash = summary.totalCash - pettyCashExpenses;
 
   const physicalCount = useMemo(() => {
     return Object.entries(counts).reduce((sum, [denom, count]) => sum + parseFloat(denom) * count, 0);
   }, [counts]);
 
-  const difference = useMemo(() => physicalCount - summary.totalCash, [physicalCount, summary.totalCash]);
+  const difference = useMemo(() => physicalCount - expectedCash, [physicalCount, expectedCash]);
 
   const handleCountChange = (denom: number, change: number) => {
     setCounts(prev => ({
@@ -60,9 +100,9 @@ export default function CashoutPage() {
   };
 
   const handleFinalize = () => {
-    if(!user || user.type !== 'staff') {
-        toast({variant: 'destructive', title: 'Error', description: 'Usuario no autorizado.'})
-        return;
+    if (!user || user.type !== 'staff') {
+      toast({ variant: 'destructive', title: 'Error', description: 'Usuario no autorizado.' });
+      return;
     }
     addCashout({
       staffId: user.id,
@@ -71,85 +111,133 @@ export default function CashoutPage() {
       ...summary,
       physicalCount,
       difference,
+      notes,
     });
-    toast({ title: 'Corte de Caja Exitoso', description: 'El registro ha sido guardado.'});
+    toast({ title: 'Corte de Caja Exitoso', description: 'El registro ha sido guardado.' });
     router.push('/pos');
-  }
+  };
+  
+  const now = new Date();
 
   return (
-    <div className="dark bg-background text-foreground min-h-screen">
-      <header className="flex h-20 items-center border-b px-6">
-        <Link href="/pos" passHref>
-          <Button variant="outline" size="lg"><ArrowLeft className="mr-2" /> Volver al POS</Button>
-        </Link>
-        <h1 className="ml-8 font-display text-3xl">Corte de Caja</h1>
-      </header>
-      <main className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Resumen del Día</CardTitle>
-            <CardDescription>Ventas realizadas en {TERMINAL_ID} hoy.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-lg">
-            <div className="flex justify-between font-bold text-2xl">
-              <span>Ventas Totales</span>
-              <span>{formatCurrency(summary.totalSales)}</span>
-            </div>
-            <Separator/>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Efectivo esperado</span>
-              <span>{formatCurrency(summary.totalCash)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Tarjeta</span>
-              <span>{formatCurrency(summary.totalCard)}</span>
-            </div>
-             <div className="flex justify-between">
-              <span className="text-muted-foreground">Transferencia</span>
-              <span>{formatCurrency(summary.totalTransfer)}</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Conteo Físico de Efectivo</CardTitle>
-            <CardDescription>Ingresa la cantidad de billetes y monedas en caja.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="max-h-64 overflow-y-auto pr-4 space-y-3">
-            {denominations.map(denom => (
-              <div key={denom} className="flex items-center justify-between">
-                <Label className="w-24 text-lg">{formatCurrency(denom)}</Label>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleCountChange(denom, -1)}><Minus/></Button>
-                  <Input readOnly value={counts[denom]} className="h-10 w-20 text-center text-lg"/>
-                  <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleCountChange(denom, 1)}><Plus/></Button>
+    <div className="bg-muted/30 min-h-screen">
+      <ScrollArea className="h-screen">
+        <div className="p-8 max-w-7xl mx-auto">
+          <header className="mb-8">
+            <div className="flex justify-between items-center mb-2">
+                <div>
+                    <Button variant="outline" onClick={() => router.push('/pos')} className="mb-4"><ArrowLeft className="mr-2"/>Volver al POS</Button>
+                    <h1 className="font-display text-4xl">Corte de Caja Premium</h1>
+                    <p className="text-muted-foreground">
+                        CIERRE DE TURNO • {now.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()} - {now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
+                    </p>
                 </div>
-                <span className="w-24 text-right">{formatCurrency(denom * counts[denom])}</span>
-              </div>
-            ))}
+                <Button variant="outline"><Printer className="mr-2"/>Vista Previa de Impresión</Button>
             </div>
-            <Separator className="my-4"/>
-             <div className="space-y-4 text-xl">
-                 <div className="flex justify-between font-bold">
-                    <span>Total Contado</span>
-                    <span>{formatCurrency(physicalCount)}</span>
-                 </div>
-                 <div className={cn("flex justify-between font-bold", {
-                     'text-destructive': difference !== 0,
-                     'text-green-400': difference === 0
-                 })}>
-                    <span>Diferencia</span>
-                    <span>{formatCurrency(difference)}</span>
-                 </div>
+          </header>
+
+          <div className="grid grid-cols-4 gap-6 mb-6">
+            <KpiCard title="Total Ventas" value={formatCurrency(summary.totalSales)} icon={Wallet} color="bg-blue-500" />
+            <KpiCard title="Tarjetas" value={formatCurrency(summary.totalCard)} icon={CreditCard} color="bg-orange-500" />
+            <KpiCard title="Gastos Caja" value={formatCurrency(pettyCashExpenses)} icon={Receipt} color="bg-red-500" />
+            <KpiCard title="Efectivo Esperado" value={formatCurrency(expectedCash)} icon={Banknote} color="bg-green-500" />
+          </div>
+
+          <main className="grid grid-cols-3 gap-6 items-start">
+            <div className="col-span-3 lg:col-span-2 space-y-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Conteo Físico de Caja</CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <div>
+                            <h3 className="font-semibold text-muted-foreground mb-2">Billetes</h3>
+                            {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
+                        </div>
+                        <div>
+                            <h3 className="font-semibold text-muted-foreground mb-2">Monedas y Otros</h3>
+                            {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
+                        </div>
+                    </CardContent>
+                    <CardHeader>
+                        <div className="flex justify-end items-baseline gap-4">
+                           <CardTitle>Total Efectivo Contado</CardTitle>
+                           <p className="text-3xl font-bold text-primary">{formatCurrency(physicalCount)}</p>
+                        </div>
+                    </CardHeader>
+                </Card>
+                 <Card>
+                    <CardHeader className="flex flex-row justify-between items-center">
+                        <CardTitle>Salidas de Efectivo / Caja Chica</CardTitle>
+                        <Button variant="outline" size="sm"><PlusCircle className="mr-2 h-4 w-4"/>Nueva Salida</Button>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Categoría</TableHead>
+                                    <TableHead>Concepto</TableHead>
+                                    <TableHead>Autorizado por</TableHead>
+                                    <TableHead className="text-right">Monto</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                <TableRow>
+                                    <TableCell colSpan={4} className="text-center h-24 text-muted-foreground">
+                                        No hay salidas de efectivo registradas en este turno.
+                                    </TableCell>
+                                </TableRow>
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
             </div>
-          </CardContent>
-          <CardFooter>
-            <Button size="lg" className="w-full" onClick={handleFinalize}>Finalizar y Cerrar Caja</Button>
-          </CardFooter>
-        </Card>
-      </main>
+            
+            <div className="col-span-3 lg:col-span-1 space-y-6">
+                <Card>
+                    <CardHeader><CardTitle>Reconciliación</CardTitle></CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="flex justify-between">
+                            <span className="font-medium text-muted-foreground">Esperado en Caja</span>
+                            <span className="font-bold">{formatCurrency(expectedCash)}</span>
+                        </div>
+                         <div className="flex justify-between">
+                            <span className="font-medium text-muted-foreground">Contado Real</span>
+                            <span className="font-bold">{formatCurrency(physicalCount)}</span>
+                        </div>
+                         <div className="text-center p-4 rounded-lg mt-4 bg-muted">
+                            <p className="text-sm font-semibold text-muted-foreground">Diferencia</p>
+                             <Badge variant={difference === 0 ? 'default' : 'destructive'} className={cn('text-lg', difference === 0 ? 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300' : '')}>
+                                {difference > 0 ? '+' : ''}{formatCurrency(difference)}
+                            </Badge>
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader><CardTitle>Notas de Cierre</CardTitle></CardHeader>
+                    <CardContent>
+                        <Textarea 
+                            placeholder="Escribe observaciones del turno, problemas con pedidos o detalles de caja chica..."
+                            value={notes}
+                            onChange={(e) => setNotes(e.target.value)}
+                            rows={5}
+                        />
+                    </CardContent>
+                </Card>
+            </div>
+          </main>
+
+          <footer className="mt-8 text-center">
+            <Button size="lg" className="h-14 text-xl" onClick={handleFinalize}>
+                <Lock className="mr-2"/>
+                Finalizar y Cerrar Caja
+            </Button>
+            <p className="text-xs text-muted-foreground mt-2 max-w-md mx-auto">
+                Al cerrar la caja se imprimirá el reporte final y se sincronizarán los datos con la nube. Esta acción no puede deshacerse una vez confirmada.
+            </p>
+          </footer>
+        </div>
+      </ScrollArea>
     </div>
   );
 }
