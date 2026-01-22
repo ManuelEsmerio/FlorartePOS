@@ -22,31 +22,31 @@ export function PinPad({ onInput, onDelete, onEnter, showEnter = true }: PinPadP
       {buttons.map((digit) => (
         <Button
           key={digit}
-          variant="ghost"
-          className="h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary rounded-2xl"
+          variant="outline"
+          className="h-20 text-3xl font-bold rounded-2xl"
           onClick={() => onInput(digit)}
         >
           {digit}
         </Button>
       ))}
       <Button
-        variant="ghost"
-        className="h-20 bg-secondary/50 hover:bg-secondary rounded-2xl"
+        variant="outline"
+        className="h-20 rounded-2xl"
         onClick={onDelete}
         aria-label="Borrar"
       >
         <Delete className="h-8 w-8" />
       </Button>
       <Button
-        variant="ghost"
-        className="h-20 text-3xl font-bold bg-secondary/50 hover:bg-secondary rounded-2xl"
+        variant="outline"
+        className="h-20 text-3xl font-bold rounded-2xl"
         onClick={() => onInput('0')}
       >
         0
       </Button>
       {showEnter ? (
          <Button
-            className="h-20 text-xl font-bold rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="h-20 text-xl font-bold rounded-2xl"
             onClick={onEnter}
         >
             <ArrowRight className="h-8 w-8"/>

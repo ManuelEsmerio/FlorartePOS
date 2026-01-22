@@ -4,6 +4,10 @@ import { useState } from 'react';
 import { useData } from '@/lib/data-provider';
 import { ProductCard } from './product-card';
 import CustomArrangementModal from './custom-arrangement-modal';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Search, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 
 interface ProductGridProps {
     activeCategory: string;
@@ -24,33 +28,33 @@ export function ProductGrid({ activeCategory }: ProductGridProps) {
       <CustomArrangementModal isOpen={isModalOpen} onOpenChange={setIsModalOpen} />
       <div className="flex gap-4">
         <div className="flex-1 relative group">
-          <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-rose-deep transition-colors">search</span>
-          <input 
-            className="w-full bg-white border border-slate-200 rounded-2xl h-14 pl-14 pr-6 text-base focus:ring-4 focus:ring-rose-deep/10 focus:border-rose-deep/30 placeholder:text-slate-400 transition-all shadow-modern" 
-            placeholder="Buscar productos, SKUs o arreglos [F2]" 
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" />
+          <Input 
+            className="w-full bg-card border rounded-2xl h-14 pl-14 pr-6 text-base focus:ring-4 focus:ring-primary/10 focus:border-primary/30 placeholder:text-muted-foreground transition-all shadow-modern" 
+            placeholder="Buscar productos, SKUs o arreglos [F1]" 
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <button className="bg-white px-6 h-14 rounded-2xl border border-slate-200 shadow-modern flex items-center gap-2 font-bold text-slate-600 hover:bg-slate-50 transition-colors">
-          <span className="material-symbols-outlined text-xl">tune</span>
+        <Button className="bg-card px-6 h-14 rounded-2xl border shadow-modern flex items-center gap-2 font-bold text-muted-foreground hover:bg-muted transition-colors">
+          <SlidersHorizontal className="text-xl"/>
           Filtros
-        </button>
+        </Button>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6 overflow-y-auto no-scrollbar content-start flex-1 h-[calc(100vh-180px)]">
-        <button
-          className="group relative flex flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-dusty-rose bg-white hover:border-dusty-rose/70 transition-all aspect-square gap-3 shadow-modern overflow-hidden"
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6 overflow-y-auto no-scrollbar content-start flex-1 h-[calc(100vh-230px)]">
+        <Card
+          className="group relative flex flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-primary/50 bg-card hover:border-primary transition-all aspect-square gap-3 shadow-modern overflow-hidden cursor-pointer"
           onClick={() => setIsModalOpen(true)}
         >
-          <div className="w-16 h-16 bg-dusty-rose/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-            <span className="material-symbols-outlined text-4xl text-dusty-rose font-bold">auto_awesome</span>
+          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+            <Sparkles className="text-4xl text-primary font-bold"/>
           </div>
           <div className="text-center">
-            <p className="text-lg font-black text-charcoal tracking-tight">Personalizado</p>
-            <p className="text-[10px] text-dusty-rose font-black uppercase tracking-widest">[F3] Crear Arreglo</p>
+            <p className="text-lg font-black tracking-tight">Personalizado</p>
+            <p className="text-[10px] text-primary font-black uppercase tracking-widest">[F3] Crear Arreglo</p>
           </div>
-        </button>
+        </Card>
         {filteredProducts.map(product => (
           <ProductCard key={product.id} product={product} />
         ))}

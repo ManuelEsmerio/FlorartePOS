@@ -1,12 +1,11 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCart } from '@/lib/cart-provider';
 import { formatCurrency } from '@/lib/utils';
 import { CartItem } from './cart-item';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Trash2, Save, FileText, ShoppingCartIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export function PosSidebar() {
@@ -22,29 +21,31 @@ export function PosSidebar() {
   const today = new Date();
 
   return (
-    <aside className="w-[420px] border-l border-slate-200 flex flex-col bg-white shrink-0">
-      <div className="p-6 border-b border-slate-100 flex justify-between items-end bg-neutral-bg/50">
+    <aside className="w-[420px] border-l flex flex-col bg-card shrink-0">
+      <div className="p-6 border-b flex justify-between items-end bg-muted/30">
         <div>
-          <h3 className="text-3xl font-black tracking-tight text-charcoal">Ticket</h3>
-          <p className="text-[10px] text-slate-500 uppercase font-black tracking-[0.2em] mt-1">
+          <h3 className="text-3xl font-black tracking-tight">Ticket</h3>
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.2em] mt-1">
             REF: #2409 &bull; {today.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
           </p>
         </div>
-        <button
-          className="text-slate-400 hover:text-red-500 p-2 rounded-xl hover:bg-red-50 transition-colors"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="text-muted-foreground hover:text-destructive hover:bg-destructive/10"
           onClick={clearCart}
           disabled={items.length === 0}
           aria-label="Limpiar ticket"
         >
-          <span className="material-symbols-outlined">delete_sweep</span>
-        </button>
+          <Trash2 />
+        </Button>
       </div>
 
-      <ScrollArea className="flex-1 bg-neutral-bg/30 no-scrollbar">
+      <ScrollArea className="flex-1 bg-background/50 no-scrollbar">
         {items.length === 0 ? (
           <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-full p-6">
             <ShoppingCart className="h-16 w-16 mb-4" />
-            <p className="font-semibold text-charcoal">Tu ticket está vacío</p>
+            <p className="font-semibold text-foreground">Tu ticket está vacío</p>
             <p className="text-sm">Agrega productos del catálogo.</p>
           </div>
         ) : (
@@ -56,39 +57,40 @@ export function PosSidebar() {
         )}
       </ScrollArea>
       
-      <div className="p-6 bg-white border-t border-slate-200">
+      <div className="p-6 bg-card border-t">
         <div className="space-y-3 mb-6">
-          <div className="flex justify-between text-slate-500 text-sm font-semibold">
+          <div className="flex justify-between text-muted-foreground text-sm font-semibold">
             <span>Subtotal</span>
-            <span className="font-black text-charcoal">{formatCurrency(subtotal)}</span>
+            <span className="font-black text-foreground">{formatCurrency(subtotal)}</span>
           </div>
-          <div className="flex justify-between text-slate-500 text-sm font-semibold">
+          <div className="flex justify-between text-muted-foreground text-sm font-semibold">
             <span>IVA (16%)</span>
-            <span className="font-black text-charcoal">{formatCurrency(tax)}</span>
+            <span className="font-black text-foreground">{formatCurrency(tax)}</span>
           </div>
-          <div className="flex justify-between text-charcoal pt-4 border-t border-slate-100 items-baseline">
+          <div className="flex justify-between items-baseline pt-4 border-t">
             <span className="uppercase text-lg font-black tracking-tight">Total</span>
-            <span className="text-4xl font-black text-rose-deep tracking-tighter">{formatCurrency(total)}</span>
+            <span className="text-4xl font-black text-primary tracking-tighter">{formatCurrency(total)}</span>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <button className="flex items-center justify-center gap-2 py-3 bg-white hover:bg-slate-50 rounded-xl transition-all font-black text-[10px] uppercase tracking-widest text-slate-500 border border-slate-200 shadow-sm">
-            <span className="material-symbols-outlined text-lg">save</span>
+          <Button variant="outline" className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">
+            <Save size={16} className="mr-2"/>
             Guardar
-          </button>
-          <button className="flex items-center justify-center gap-2 py-3 bg-white hover:bg-slate-50 rounded-xl transition-all font-black text-[10px] uppercase tracking-widest text-slate-500 border border-slate-200 shadow-sm">
-            <span className="material-symbols-outlined text-lg">print</span>
+          </Button>
+          <Button variant="outline" className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">
+            <FileText size={16} className="mr-2"/>
             Cotizar
-          </button>
+          </Button>
         </div>
-        <button
-          className="w-full bg-pastel-rose text-white font-black py-5 rounded-[20px] text-2xl shadow-xl shadow-pastel-rose/30 hover:shadow-pastel-rose/50 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+        <Button
+          size="xl"
+          className="w-full font-black text-2xl shadow-xl shadow-primary/30"
           onClick={handlePay}
           disabled={items.length === 0}
         >
-          <span className="material-symbols-outlined text-3xl">shopping_cart_checkout</span>
+          <ShoppingCartIcon size={28} className="mr-3"/>
           Pagar Ahora
-        </button>
+        </Button>
       </div>
     </aside>
   );

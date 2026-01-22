@@ -21,7 +21,7 @@ h1, h2, h3, h4, h5, h6 {
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 350 81% 70%; /* #f0768b */
+    --primary: 351 81% 70%; /* #f07589 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 165 25% 62%; /* #85b6a7 */
@@ -30,7 +30,7 @@ h1, h2, h3, h4, h5, h6 {
     --muted: 220 14% 93%;
     --muted-foreground: 220 9% 45%;
 
-    --accent: 350 81% 95%; /* Lighter pink for accents */
+    --accent: 351 81% 95%; /* Lighter pink for accents */
     --accent-foreground: 222 47% 11%;
     
     --destructive: 0 84.2% 60.2%;
@@ -38,7 +38,7 @@ h1, h2, h3, h4, h5, h6 {
     
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 350 81% 70%;
+    --ring: 351 81% 70%;
 
     --radius: 1rem;
   }
@@ -53,7 +53,7 @@ h1, h2, h3, h4, h5, h6 {
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 350 81% 70%;
+    --primary: 351 81% 70%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 165 25% 62%;
@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
     --muted: 222 47% 15%;
     --muted-foreground: 220 9% 55%;
 
-    --accent: 350 81% 70% / 0.1;
+    --accent: 351 81% 70% / 0.1;
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
@@ -70,7 +70,7 @@ h1, h2, h3, h4, h5, h6 {
 
     --border: 222 47% 20%;
     --input: 222 47% 20%;
-    --ring: 350 81% 70%;
+    --ring: 351 81% 70%;
   }
 }
 

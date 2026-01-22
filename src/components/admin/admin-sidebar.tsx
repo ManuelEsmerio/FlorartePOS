@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { LayoutDashboard, Package, Users, BarChart, LogOut, Flower2, ShoppingCart, UserCircle } from 'lucide-react';
+import { ThemeToggle } from '../shared/theme-toggle';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -60,10 +61,13 @@ export function AdminSidebar() {
                 <p className="text-sm text-muted-foreground">Administrador</p>
             </div>
         </div>
-        <Button variant="ghost" className="w-full justify-start" onClick={logout}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Cerrar sesión
-        </Button>
+        <div className="flex items-center justify-between">
+          <Button variant="ghost" className="w-full justify-start" onClick={logout}>
+            <LogOut className="mr-2 h-4 w-4" />
+            Cerrar sesión
+          </Button>
+          <ThemeToggle />
+        </div>
       </div>
     </aside>
   );

@@ -72,14 +72,14 @@ export function StaffLoginForm() {
             </Card>
           ))}
         </div>
-        <Alert className="bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-900/30 dark:border-blue-500/30 dark:text-blue-300">
+        <Alert>
             <AlertDescription>
                 ¡Bienvenido! Usa el teclado de la derecha para un acceso rápido a tu terminal.
             </AlertDescription>
         </Alert>
       </div>
       <div className="flex flex-col items-center">
-        <Card className="w-full max-w-sm bg-card/80 backdrop-blur-sm">
+        <Card className="w-full max-w-sm">
             <CardHeader className="text-center">
                 <CardTitle className="font-display text-2xl">Acceso de Personal</CardTitle>
                 <div className="flex justify-center items-center gap-2 mt-2">

@@ -12,6 +12,8 @@ import { useToast } from '@/hooks/use-toast';
 import { TERMINAL_ID } from '@/lib/constants';
 import type { Sale } from '@/lib/types';
 import { Separator } from '@/components/ui/separator';
+import { ThemeToggle } from '@/components/shared/theme-toggle';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote } from 'lucide-react';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
 
@@ -81,13 +83,13 @@ export default function CheckoutPage() {
       <div className="flex h-screen flex-col items-center justify-center bg-background p-8">
         <div className="w-full max-w-md text-center bg-card p-8 rounded-2xl shadow-xl">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
-                <span className="material-symbols-outlined text-4xl text-green-500">check_circle</span>
+                <CheckCircle className="text-4xl text-green-500" />
             </div>
             <h2 className="mt-4 font-display text-3xl">Venta Completada</h2>
             <p className="mt-2 text-muted-foreground">Folio de ticket: <span className="font-mono font-semibold text-foreground">{completedSale.folio}</span></p>
             <p className="text-5xl font-bold my-4">{formatCurrency(completedSale.total)}</p>
             {completedSale.paymentMethod === 'Efectivo' && (
-                <div className="text-xl bg-secondary/20 dark:bg-secondary/10 text-secondary-foreground rounded-lg p-3">
+                <div className="text-xl bg-muted rounded-lg p-3">
                     <p>Cambio: <span className="font-bold">{formatCurrency(completedSale.change || 0)}</span></p>
                 </div>
             )}
@@ -107,13 +109,14 @@ export default function CheckoutPage() {
         <div className="flex items-center gap-4">
           <Link href="/pos" passHref>
             <Button variant="outline" className="flex items-center gap-2 px-5 py-3 bg-card rounded-2xl shadow-sm hover:shadow-md transition-all font-medium h-auto">
-              <span className="material-symbols-outlined text-primary">arrow_back</span>
+              <ArrowLeft className="text-primary"/>
               <span>Volver</span>
             </Button>
           </Link>
           <h1 className="text-4xl font-display ml-4">Checkout</h1>
         </div>
         <div className="flex items-center gap-4">
+          <ThemeToggle />
           <div className="text-right">
             <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{TERMINAL_ID}</p>
             <p className="font-medium">{user?.name}</p>
@@ -129,7 +132,7 @@ export default function CheckoutPage() {
               <div key={item.id} className="flex items-center justify-between p-4 rounded-2xl bg-background border">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                    <span className="material-symbols-outlined text-3xl">local_florist</span>
+                     <span className="material-symbols-outlined text-3xl">local_florist</span>
                   </div>
                   <div>
                     <h3 className="font-bold text-lg leading-tight">{item.product.name}</h3>
@@ -143,7 +146,7 @@ export default function CheckoutPage() {
             ))}
             <Link href="/pos" passHref>
                 <div className="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer">
-                    <span className="material-symbols-outlined text-4xl mb-2">add_circle_outline</span>
+                    <Plus className="text-4xl mb-2" />
                     <p className="font-medium">Agregar más productos</p>
                 </div>
             </Link>
@@ -168,15 +171,15 @@ export default function CheckoutPage() {
           <h2 className="text-2xl font-display mb-8">Método de Pago</h2>
           <div className="grid grid-cols-3 gap-4 mb-10">
             <Button onClick={() => setPaymentMethod('Efectivo')} variant={paymentMethod === 'Efectivo' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base shadow-lg shadow-primary/20 transition-all">
-                <span className="material-symbols-outlined text-3xl">payments</span>
+                <Banknote />
                 <span className="font-bold uppercase tracking-wide text-sm">Efectivo</span>
             </Button>
             <Button onClick={() => setPaymentMethod('Tarjeta')} variant={paymentMethod === 'Tarjeta' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base text-muted-foreground hover:bg-accent transition-all">
-                <span className="material-symbols-outlined text-3xl">credit_card</span>
+                <CreditCard />
                 <span className="font-bold uppercase tracking-wide text-sm">Tarjeta</span>
             </Button>
             <Button onClick={() => setPaymentMethod('Transferencia')} variant={paymentMethod === 'Transferencia' ? 'default' : 'outline'} className="flex flex-col items-center gap-3 p-6 h-auto rounded-2xl text-base text-muted-foreground hover:bg-accent transition-all">
-                <span className="material-symbols-outlined text-3xl">account_balance</span>
+                <Landmark />
                 <span className="font-bold uppercase tracking-wide text-sm">Transf.</span>
             </Button>
           </div>
@@ -209,7 +212,7 @@ export default function CheckoutPage() {
                     </Button>
                 ))}
                 <Button onClick={handleNumpadDelete} variant="outline" className="numpad-btn h-24 rounded-2xl text-muted-foreground flex items-center justify-center transition-all">
-                    <span className="material-symbols-outlined text-3xl">backspace</span>
+                    <Minus className="text-3xl" />
                 </Button>
                 <Button onClick={() => handleNumpadInput('0')} variant="outline" className="numpad-btn h-24 rounded-2xl text-3xl font-bold flex items-center justify-center transition-all">0</Button>
                 <Button onClick={() => handleNumpadInput('.')} variant="outline" className="numpad-btn h-24 rounded-2xl text-muted-foreground text-3xl font-bold flex items-center justify-center transition-all">.</Button>
@@ -228,7 +231,7 @@ export default function CheckoutPage() {
 
           <Button onClick={handleCompleteSale} className="w-full mt-12 py-8 rounded-2xl text-2xl font-bold shadow-xl shadow-primary/30 transition-all flex items-center justify-center gap-4 h-auto">
             <span>Completar Venta</span>
-            <span className="material-symbols-outlined text-3xl">check_circle</span>
+            <CheckCircle className="text-3xl"/>
           </Button>
         </section>
       </main>
@@ -236,7 +239,7 @@ export default function CheckoutPage() {
       <footer className="fixed bottom-0 left-0 right-0 p-4 px-10 flex justify-between items-center text-muted-foreground text-xs bg-card/80 backdrop-blur-md border-t">
         <div className="flex gap-6">
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500"></span> Terminal Online</span>
-          <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">person</span> Cajero: {user?.name}</span>
+          <span className="flex items-center gap-1"><User size={14} /> Cajero: {user?.name}</span>
         </div>
         <div>
             ID Transacción: #{completedSale?.folio || 'PENDIENTE'}

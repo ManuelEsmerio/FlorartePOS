@@ -13,7 +13,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div 
-      className="product-card group relative bg-white rounded-[20px] overflow-hidden aspect-square transition-all hover:-translate-y-1 hover:shadow-card-hover shadow-modern cursor-pointer border border-slate-200"
+      className="product-card group relative rounded-[20px] overflow-hidden aspect-square transition-all hover:-translate-y-1 hover:shadow-card-hover shadow-modern cursor-pointer border"
       onClick={() => addToCart(product)}
     >
       <div 
@@ -21,10 +21,10 @@ export function ProductCard({ product }: ProductCardProps) {
         style={{ backgroundImage: `url(${product.imageUrl})` }}
         data-ai-hint={product.imageHint}
       ></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent opacity-80"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
       
       <div className="absolute top-3 right-3">
-        <div className="bg-white/80 backdrop-blur-sm border border-white/50 text-charcoal font-black px-4 py-1.5 rounded-full text-xs shadow-sm">
+        <div className="bg-background/80 backdrop-blur-sm border-white/50 text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-sm">
           {formatCurrency(product.price)}
         </div>
       </div>
