@@ -126,7 +126,7 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
                   <Settings className="mr-2 h-4 w-4" />
                   <span>Configuración</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push('/pos/help')}>
                   <LifeBuoy className="mr-2 h-4 w-4" />
                   <span>Ayuda</span>
                 </DropdownMenuItem>
