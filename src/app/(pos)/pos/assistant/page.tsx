@@ -524,7 +524,7 @@ export default function AssistantPage() {
                         )}
                         {step === 4 && (
                         <div className="flex flex-1 justify-center items-stretch p-6">
-                             <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
+                             <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
                                     <span className="text-sm font-bold text-muted-foreground">{totalItems} Ítems en total</span>
