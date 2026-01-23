@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth-provider';
+import { useData } from '@/lib/data-provider';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -12,6 +13,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   LogOut,
   Settings,
   LifeBuoy,
@@ -19,6 +29,7 @@ import {
   PanelLeft,
   Receipt,
   Calculator,
+  AlertTriangle,
 } from 'lucide-react';
 import { TERMINAL_ID, CATEGORIES } from '@/lib/constants';
 import Link from 'next/link';
@@ -33,8 +44,34 @@ interface PosHeaderProps {
 
 export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps) {
   const { user, logout } = useAuth();
+  const { cashouts } = useData();
   const router = useRouter();
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+  const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
+
+  const handleLogoutClick = () => {
+    if (!user) {
+        logout();
+        return;
+    }
+    // Admin users don't do cashouts from the POS, so they can log out directly.
+    if (user.type === 'admin') {
+        logout();
+        return;
+    }
+
+    const today = new Date().toDateString();
+    const hasMadeCashoutToday = cashouts.some(
+        co => co.staffId === user.id && new Date(co.date).toDateString() === today
+    );
+
+    if (hasMadeCashoutToday) {
+        logout();
+    } else {
+        setIsLogoutConfirmOpen(true);
+    }
+  };
+
 
   return (
     <>
@@ -42,6 +79,34 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
         isOpen={isCalculatorOpen}
         onOpenChange={setIsCalculatorOpen}
       />
+      <AlertDialog open={isLogoutConfirmOpen} onOpenChange={setIsLogoutConfirmOpen}>
+        <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+            <AlertDialogHeader className="items-center">
+                <div className="w-24 h-24 bg-destructive/10 rounded-full flex items-center justify-center mb-8">
+                    <AlertTriangle className="text-destructive text-5xl" />
+                </div>
+                <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                    ¿Cerrar Sesión sin Corte de Caja?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
+                    Es muy importante realizar tu corte de caja antes de terminar el turno. Cerrar sesión sin hacerlo podría llevar a <strong>sanciones administrativas</strong>.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="grid grid-cols-2 gap-6 w-full">
+                <AlertDialogCancel asChild>
+                    <Button variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border">
+                        Cancelar
+                    </Button>
+                </AlertDialogCancel>
+                <AlertDialogAction asChild>
+                    <Button onClick={logout} variant="destructive" className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-destructive/30">
+                        Sí, Cerrar Sesión
+                    </Button>
+                </AlertDialogAction>
+            </div>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <header className="flex items-center justify-between border-b px-6 py-3 bg-card shrink-0 shadow-sm z-10">
         <div className="flex items-center gap-8">
           <Link href="/pos" className="flex items-center gap-3">
@@ -139,7 +204,7 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
                   </>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={logout}>
+                <DropdownMenuItem onClick={handleLogoutClick}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Cerrar Sesión</span>
                 </DropdownMenuItem>
