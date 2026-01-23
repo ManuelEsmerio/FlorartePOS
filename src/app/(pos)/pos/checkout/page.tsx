@@ -49,7 +49,7 @@ export default function CheckoutPage() {
       toast({ variant: 'destructive', title: 'Error', description: 'El ticket está vacío.' });
       return;
     }
-    if (!user || user.type !== 'staff') {
+    if (!user || (user.type !== 'staff' && user.type !== 'admin')) {
       toast({ variant: 'destructive', title: 'Error', description: 'Usuario no válido para completar la venta.' });
       return;
     }

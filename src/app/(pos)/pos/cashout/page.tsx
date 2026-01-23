@@ -154,7 +154,7 @@ export default function CashoutPage() {
 
 
   const handleFinalize = () => {
-    if (!user || user.type !== 'staff') {
+    if (!user || (user.type !== 'staff' && user.type !== 'admin')) {
       toast({ variant: 'destructive', title: 'Error', description: 'Usuario no autorizado.' });
       return;
     }

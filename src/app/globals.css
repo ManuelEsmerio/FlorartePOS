@@ -26,7 +26,7 @@ h1, h2, h3, h4, h5, h6 {
     --primary-foreground: 0 0% 100%;
 
     /* Secundario pastel (ok para badges/superficies) */
-    --secondary: 152 68% 85%;   /* #BBF7D0 */
+    --secondary: 152 42% 64%;   /* #7bc9a5 */
     --secondary-foreground: 166 72% 20%; /* #14532D */
 
     --muted: 220 14% 93%;       /* #E5E7EB */
