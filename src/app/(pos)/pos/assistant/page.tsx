@@ -13,7 +13,7 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, SparklesIcon, CheckCircle } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, Sparkles, CheckCircle, MoveVertical } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -361,7 +361,7 @@ export default function AssistantPage() {
                             </div>
                         )}
                         {step === 4 && (
-                        <div className="flex flex-1 overflow-hidden p-6 gap-6 justify-center">
+                        <div className="flex flex-1 overflow-hidden p-6 justify-center">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
@@ -379,7 +379,7 @@ export default function AssistantPage() {
                                                     initial={{ y: -15, opacity: 0 }}
                                                     animate={{ y: 0, opacity: 1 }}
                                                 >
-                                                    <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-primary/20 transition-all">
+                                                    <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted border-2 border-transparent hover:border-primary/20 transition-all">
                                                         <div className="w-24 h-24 rounded-2xl bg-secondary/20 flex items-center justify-center shrink-0 shadow-sm">
                                                             <Gift className="text-secondary-foreground text-5xl" />
                                                         </div>

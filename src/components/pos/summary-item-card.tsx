@@ -4,7 +4,6 @@ import { motion, PanInfo } from 'framer-motion';
 import type { RecipeItem } from '@/lib/types';
 import { formatCurrency, cn } from '@/lib/utils';
 import Image from 'next/image';
-import { Trash2 } from 'lucide-react';
 
 interface SummaryItemCardProps {
   item: RecipeItem;
@@ -28,14 +27,14 @@ export function SummaryItemCard({ item, onRemove }: SummaryItemCardProps) {
             className="relative"
         >
             <div className="absolute inset-0 bg-destructive rounded-3xl flex items-center justify-end px-6 text-destructive-foreground">
-                <Trash2 size={24} />
+                
             </div>
             <motion.div
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={{ left: 0.2, right: 0 }}
                 onDragEnd={handleDragEnd}
-                className="relative group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-primary/20 transition-all cursor-grab active:cursor-grabbing"
+                className="relative group flex items-center gap-6 p-5 rounded-3xl bg-muted border-2 border-transparent hover:border-primary/20 transition-all cursor-grab active:cursor-grabbing"
             >
                 <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 shadow-sm bg-card">
                     <Image alt={item.name} className="w-full h-full object-cover" src={item.imageUrl} width={96} height={96} data-ai-hint={item.imageHint}/>
