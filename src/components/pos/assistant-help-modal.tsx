@@ -1,7 +1,14 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogOverlay } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogOverlay,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import {
   ShoppingBasket,
   Flower,
@@ -53,8 +60,15 @@ const HelpStep = ({
 export function AssistantHelpModal({ isOpen, onOpenChange }: AssistantHelpModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-       <DialogOverlay className="bg-slate-900/40 backdrop-blur-sm" />
+      <DialogOverlay className="bg-slate-900/40 backdrop-blur-sm" />
       <DialogContent className="max-w-5xl rounded-[40px] p-0 shadow-2xl animate-in fade-in zoom-in-95 duration-300">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Guía Rápida del Asistente</DialogTitle>
+          <DialogDescription>
+            Un manual de usuario que explica cómo usar el asistente de composición
+            floral en tres simples pasos.
+          </DialogDescription>
+        </DialogHeader>
         <div className="px-12 pt-12 pb-8 flex justify-between items-end border-b bg-gradient-to-b from-secondary/10 to-transparent">
           <div>
             <span className="inline-block px-4 py-1.5 bg-secondary text-secondary-foreground text-[10px] font-black uppercase tracking-widest rounded-full mb-4">
@@ -83,9 +97,11 @@ export function AssistantHelpModal({ isOpen, onOpenChange }: AssistantHelpModalP
             description="Usa los botones +1, +5, +10 para añadir cantidades con un solo toque."
             iconBg="bg-primary/20 border-primary/20 text-primary"
           >
-             <div className="bg-accent/20 px-4 py-2 rounded-xl flex items-center gap-2 text-accent-foreground/80">
-                <MoveVertical className="text-sm"/>
-                <span className="text-[10px] font-black uppercase tracking-wider">Desliza para ver más</span>
+            <div className="bg-accent/20 px-4 py-2 rounded-xl flex items-center gap-2 text-accent-foreground/80">
+              <MoveVertical className="text-sm" />
+              <span className="text-[10px] font-black uppercase tracking-wider">
+                Desliza para ver más
+              </span>
             </div>
           </HelpStep>
           <HelpStep

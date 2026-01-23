@@ -2,7 +2,13 @@
 
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { CheckCircle, ShoppingCart, PauseCircle } from 'lucide-react';
 
 interface SaveDraftModalProps {
@@ -26,6 +32,12 @@ export function SaveDraftModal({ isOpen, onOpenChange }: SaveDraftModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl rounded-[32px] p-12 text-center relative overflow-hidden shadow-modal">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Pedido Guardado con Éxito</DialogTitle>
+          <DialogDescription>
+            Tu progreso ha sido asegurado. Elige qué deseas hacer ahora.
+          </DialogDescription>
+        </DialogHeader>
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-accent/20 rounded-full blur-3xl"></div>
         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-secondary/30 rounded-full blur-3xl"></div>
         <div className="relative z-10">
