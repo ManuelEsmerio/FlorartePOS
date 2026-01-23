@@ -10,6 +10,7 @@ import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
+import { TAX_RATE } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +18,7 @@ import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Label } from 'lucide-react';
+import { Flower2, Search, X, ShoppingCart, Check, PlusCircle, Save, Trash2, History, Info, Pencil, ArrowRight, ArrowLeft, Minus, Plus, Truck, Receipt, Home, Store, Sun, Sunrise, ShoppingBag, Moon, Zap, CheckCircle, Calendar as CalendarIcon, ChevronLeft, ChevronRight, Label, Gift, Flower, Wallet } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -87,12 +88,6 @@ export default function AssistantPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [activeCategory, setActiveCategory] = useState('Todos');
 
-    const [deliveryOption, setDeliveryOption] = useState<'home' | 'pickup' | 'immediate'>('home');
-    const [selectedDate, setSelectedDate] = useState(new Date());
-    const [selectedTimeSlot, setSelectedTimeSlot] = useState('09:00 - 13:00');
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-
-
     const handleAddToStemRecipe = useCallback((stem: FlowerStem, quantity: number) => {
         setStemRecipe(prev => {
             const existing = prev.find(i => i.id === stem.id);
@@ -147,7 +142,7 @@ export default function AssistantPage() {
         )
     }, [searchTerm, activeCategory]);
 
-    const handleAddToCart = () => {
+    const handleContinueToPayment = () => {
         if (combinedRecipe.length === 0) return;
 
         const customImage = PlaceHolderImages.find(img => img.id === 'custom_arrangement')!;
@@ -164,18 +159,21 @@ export default function AssistantPage() {
         };
 
         addArrangementToCart(customItem);
-        router.push('/pos');
+        router.push('/pos/logistics');
     }
     
-    const futureDates = Array.from({ length: 5 }, (_, i) => {
-        const date = new Date();
-        date.setDate(date.getDate() + i);
-        return date;
-    });
+    const flowerAndFoliageItems = combinedRecipe.filter(item => item.category !== 'Extra');
+    const complementosItems = combinedRecipe.filter(item => item.category === 'Extra');
 
-    const baseItems = combinedRecipe.filter(item => item.category === 'Base');
-    const flowerItems = combinedRecipe.filter(item => item.category !== 'Base' && item.category !== 'Extra');
-    const extrasItems = combinedRecipe.filter(item => item.category === 'Extra');
+    const subtotal = totalCost;
+    const tax = subtotal * TAX_RATE;
+    const finalTotal = subtotal + tax;
+    
+    const mainListItems = combinedRecipe.filter(item => item.category !== 'Extra');
+    const mainListExtras = combinedRecipe.filter(item => item.category === 'Extra');
+    const extrasTotal = mainListExtras.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const extrasCount = mainListExtras.reduce((sum, item) => sum + item.quantity, 0);
+    const extrasDescription = mainListExtras.map(item => item.name).join(', ');
 
     return (
         <>
@@ -185,248 +183,166 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
-             <Dialog open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                <DialogContent className="max-w-[640px] p-0 rounded-4xl">
-                    <DialogHeader className="sr-only">
-                        <DialogTitle>Seleccionar fecha</DialogTitle>
-                        <DialogDescription>
-                            Elija una fecha del calendario para la entrega o recogida.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <Calendar
-                        mode="single"
-                        selected={selectedDate}
-                        onSelect={(date) => {
-                            if (date) setSelectedDate(date);
-                            setIsCalendarOpen(false);
-                        }}
-                        classNames={{
-                            root: "p-10",
-                            caption: "flex items-center justify-between mb-8 relative",
-                            caption_label: "text-3xl font-black tracking-tight",
-                            nav_button_previous: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
-                            nav_button_next: "h-16 w-16 rounded-3xl bg-muted flex items-center justify-center text-muted-foreground",
-                            head_row: "grid grid-cols-7 mb-6",
-                            head_cell: "text-center text-[11px] font-black text-slate-400 uppercase",
-                            table: "w-full",
-                            body: "w-full",
-                            row: "grid grid-cols-7 gap-3",
-                            cell: "aspect-square",
-                            day: "h-full w-full rounded-2xl text-xl font-black border-2 border-slate-100 hover:bg-muted",
-                            day_selected: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full shadow-lg shadow-primary/30 ring-4 ring-primary/10",
-                            day_today: "border-primary",
-                            day_outside: "text-muted-foreground/30 pointer-events-none",
-                            day_disabled: "text-muted-foreground/30 pointer-events-none bg-muted/50",
-                        }}
-                        components={{
-                            IconLeft: () => <ChevronLeft className="h-8 w-8" />,
-                            IconRight: () => <ChevronRight className="h-8 w-8" />,
-                        }}
-                    />
-                    <div className="p-10 pt-0 flex gap-6">
-                        <Button variant="outline" className="flex-1 py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
-                            Cancelar
-                        </Button>
-                        <Button className="flex-[1.5] py-8 rounded-3xl font-black uppercase tracking-widest text-lg" onClick={() => setIsCalendarOpen(false)}>
-                            Confirmar Fecha
-                        </Button>
-                    </div>
-                </DialogContent>
-            </Dialog>
             <div className="h-screen w-full flex flex-col bg-muted/30">
-                <header className="h-24 bg-card border-b flex items-center justify-between px-6 shrink-0 shadow-sm z-20">
-                    <div className="flex items-center gap-4">
-                        <Flower2 className="text-primary text-4xl"/>
-                        <h1 className="text-xl font-extrabold tracking-tight">Asistente de Arreglo</h1>
-                    </div>
-                    <nav className="hidden lg:flex items-center gap-4">
-                        <Step number={1} label="Tipo/Base" isComplete={step > 1}/>
-                        <div className="w-8 h-1 bg-border rounded-full"></div>
-                        <Step number={2} label="Flores" status={step === 2 ? 'active' : 'pending'} isComplete={step > 2}/>
-                        <div className="w-8 h-1 bg-border rounded-full"></div>
-                        <Step number={3} label="Extras" status={step === 3 ? 'active' : 'pending'} isComplete={step > 3}/>
-                        <div className="w-8 h-1 bg-border rounded-full"></div>
-                        <Step number={4} label="Total" status={step === 4 ? 'active' : 'pending'} isComplete={step > 4}/>
-                    </nav>
+                <header className="h-20 bg-card border-b flex items-center justify-between px-8 shrink-0 z-20">
+                    {step === 4 ? (
+                         <div className="flex items-center gap-6">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                                    <Flower2 className="text-primary-foreground text-2xl"/>
+                                </div>
+                                <span className="text-xl font-black tracking-tight uppercase">Floral POS</span>
+                            </div>
+                            <div className="h-8 w-[1px] bg-border mx-2"></div>
+                            <h1 className="text-xl font-bold text-muted-foreground">Detalle del Pedido</h1>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="flex items-center gap-4">
+                                <Flower2 className="text-primary h-8 w-8"/>
+                                <h1 className="text-xl font-extrabold tracking-tight">Asistente de Arreglo</h1>
+                            </div>
+                            <nav className="hidden lg:flex items-center gap-4">
+                                <Step number={2} label="Flores" status={step === 2 ? 'active' : 'pending'} isComplete={step > 2}/>
+                                <div className="w-8 h-1 bg-border rounded-full"></div>
+                                <Step number={3} label="Extras" status={step === 3 ? 'active' : 'pending'} isComplete={step > 3}/>
+                                <div className="w-8 h-1 bg-border rounded-full"></div>
+                                <Step number={4} label="Total" status={step === 4 ? 'active' : 'pending'}/>
+                            </nav>
+                        </>
+                    )}
                     <div className="flex items-center gap-6">
                         <div className="text-right hidden sm:block">
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Orden No.</p>
-                            <p className="text-sm font-mono font-bold text-foreground">#{generateFolio().split('-')[2]}</p>
+                            <p className="text-lg font-mono font-bold text-foreground">#{generateFolio().split('-')[2]}</p>
                         </div>
-                        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-xl bg-background" onClick={() => router.push('/pos')}><X size={24}/></Button>
+                        <Button variant="ghost" size="icon" className="w-12 h-12 bg-muted rounded-xl" onClick={() => router.push('/pos')}><X size={24}/></Button>
                     </div>
                 </header>
                 
                 <div className="flex flex-1 overflow-hidden">
                     {step === 4 ? (
-                        <div className="flex flex-1 overflow-hidden p-6 gap-6 w-full bg-muted/50">
-                            <aside className="w-[400px] flex flex-col h-full">
-                                <Card className="flex-1 flex flex-col overflow-hidden rounded-[40px] border shadow-lg">
-                                    <div className="bg-accent/30 p-8 text-center border-b-2 border-dashed border-accent">
-                                        <Receipt className="mx-auto text-primary/70 h-12 w-12 mb-2" />
-                                        <h2 className="text-xl font-black text-accent-foreground uppercase tracking-tighter">Detalle del Pedido</h2>
+                        <div className="flex flex-1 overflow-hidden p-6 gap-6">
+                            <aside className="w-[420px] flex flex-col h-full shrink-0">
+                                <Card className="h-full rounded-3xl flex flex-col overflow-hidden shadow-lg border">
+                                    <div className="p-8 text-center bg-card border-b">
+                                        <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                            <Receipt className="text-primary text-4xl" />
+                                        </div>
+                                        <h2 className="text-xl font-black text-foreground uppercase tracking-tighter">Resumen de Venta</h2>
                                     </div>
                                     <ScrollArea className="flex-1">
-                                        <div className="p-8 space-y-6">
-                                            {baseItems.length > 0 && <section>
-                                                <h3 className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Base Seleccionada</h3>
-                                                {baseItems.map(item => (
-                                                    <div key={item.id} className="flex justify-between items-center">
-                                                        <div><p className="font-bold text-foreground">{item.name}</p></div>
-                                                        <span className="font-black text-foreground">{formatCurrency(item.price * item.quantity)}</span>
+                                        <div className="p-8 space-y-10">
+                                            {flowerAndFoliageItems.length > 0 && (
+                                                <div>
+                                                    <div className="flex items-center gap-2 mb-6">
+                                                        <Flower className="text-primary/80 text-lg" />
+                                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest">Flores y Follaje</h3>
                                                     </div>
-                                                ))}
-                                            </section>}
-                                            {flowerItems.length > 0 && <div className="border-t"></div>}
-                                            {flowerItems.length > 0 && <section>
-                                                <h3 className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Flores y Follaje</h3>
-                                                <div className="space-y-4">
-                                                    {flowerItems.map(item => (
-                                                        <div key={item.id} className="flex justify-between items-center">
-                                                            <div className="flex items-center gap-3">
-                                                                <Badge variant="secondary" className="w-8 h-8 flex items-center justify-center">{item.quantity}</Badge>
-                                                                <p className="font-bold text-foreground text-sm">{item.name}</p>
+                                                    <div className="space-y-5">
+                                                        {flowerAndFoliageItems.map(item => (
+                                                            <div key={item.id} className="flex items-center gap-4">
+                                                                <span className="w-8 h-8 rounded-xl bg-primary/10 text-primary text-xs font-black flex items-center justify-center">{item.quantity}</span>
+                                                                <span className="flex-1 font-bold text-foreground">{item.name}</span>
+                                                                <span className="font-bold text-foreground">{formatCurrency(item.price * item.quantity)}</span>
                                                             </div>
-                                                            <span className="font-black text-foreground">{formatCurrency(item.price * item.quantity)}</span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </section>}
-                                            {extrasItems.length > 0 && <div className="border-t"></div>}
-                                            {extrasItems.length > 0 && <section>
-                                                <h3 className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-4">Complementos</h3>
-                                                <div className="space-y-4">
-                                                {extrasItems.map(item => (
-                                                    <div key={item.id} className="flex justify-between items-center">
-                                                        <div className="flex items-center gap-3">
-                                                            <Badge className="w-8 h-8 flex items-center justify-center">{item.quantity}</Badge>
-                                                            <p className="font-bold text-foreground text-sm">{item.name}</p>
-                                                        </div>
-                                                        <span className="font-black text-foreground">{formatCurrency(item.price * item.quantity)}</span>
+                                                        ))}
                                                     </div>
-                                                ))}
                                                 </div>
-                                            </section>}
+                                            )}
+                                            {complementosItems.length > 0 && (
+                                                <div>
+                                                    <div className="flex items-center gap-2 mb-6">
+                                                        <Gift className="text-purple-400 text-lg" />
+                                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest">Complementos</h3>
+                                                    </div>
+                                                    <div className="space-y-5">
+                                                        {complementosItems.map(item => (
+                                                            <div key={item.id} className="flex items-center gap-4">
+                                                                <span className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 text-xs font-black flex items-center justify-center">{item.quantity}</span>
+                                                                <span className="flex-1 font-bold text-foreground">{item.name}</span>
+                                                                <span className="font-bold text-foreground">{formatCurrency(item.price * item.quantity)}</span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
                                     </ScrollArea>
-                                    <div className="bg-muted p-8 border-t-2 border-dashed">
+                                    <div className="p-8 bg-muted/50 border-t mt-auto">
+                                        <div className="flex justify-between items-start mb-2">
+                                            <p className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">Subtotal</p>
+                                            <p className="font-bold text-muted-foreground">{formatCurrency(subtotal)}</p>
+                                        </div>
+                                        <div className="flex justify-between items-start mb-6">
+                                            <p className="text-[11px] font-black text-muted-foreground uppercase tracking-widest">IVA (16%)</p>
+                                            <p className="font-bold text-muted-foreground">{formatCurrency(tax)}</p>
+                                        </div>
                                         <div className="flex justify-between items-end">
                                             <div>
-                                                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Total a Pagar</p>
-                                                <p className="text-4xl font-black text-foreground tracking-tighter">{formatCurrency(totalCost)}</p>
+                                                <p className="text-[11px] font-black text-primary uppercase tracking-widest mb-1">Total a pagar</p>
+                                                <p className="text-5xl font-black text-foreground tracking-tighter leading-none">{formatCurrency(finalTotal)}</p>
                                             </div>
-                                            <Badge>IVA Incluido</Badge>
+                                            <div className="px-3 py-1 bg-primary/10 text-primary rounded-lg text-[10px] font-black uppercase">IVA Incluido</div>
                                         </div>
                                     </div>
                                 </Card>
                             </aside>
-                            <main className="flex-1 flex flex-col gap-6">
-                                <Card className="p-10 space-y-12 flex-1 rounded-3xl overflow-y-auto no-scrollbar">
-                                    <section className="space-y-6">
-                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
-                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">1</span>
-                                            Método de Logística
-                                        </h3>
-                                        <div className="grid grid-cols-3 gap-6">
-                                            <Button
-                                                onClick={() => setDeliveryOption('home')}
-                                                variant={deliveryOption === 'home' ? 'default' : 'outline'}
-                                                className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
-                                            >
-                                                <Truck className="text-5xl" />
-                                                <span className="font-black uppercase tracking-[0.15em] text-center">A Domicilio</span>
-                                            </Button>
-                                            <Button
-                                                onClick={() => setDeliveryOption('pickup')}
-                                                variant={deliveryOption === 'pickup' ? 'default' : 'outline'}
-                                                className="flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all"
-                                            >
-                                                <Store className="text-5xl" />
-                                                <span className="font-black uppercase tracking-[0.15em] text-center">Recoge Tienda</span>
-                                            </Button>
-                                            <Button
-                                                onClick={() => setDeliveryOption('immediate')}
-                                                variant={deliveryOption === 'immediate' ? 'default' : 'outline'}
-                                                className={cn("flex-col items-center justify-center gap-5 py-12 px-6 rounded-3xl h-auto text-sm transition-all", deliveryOption === 'immediate' && "border-4 border-primary bg-primary/10 shadow-xl shadow-primary/20")}
-                                            >
-                                                <Zap className="text-5xl" />
-                                                <span className="font-black uppercase tracking-[0.15em] text-center">Entrega Inmediata</span>
-                                            </Button>
-                                        </div>
-                                    </section>
-                                    <section className="space-y-6">
-                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
-                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">2</span>
-                                            Seleccionar Fecha
-                                        </h3>
-                                        <div className="flex gap-5">
-                                            {futureDates.slice(0, 4).map((date, index) => (
-                                                <Button
-                                                    key={date.toISOString()}
-                                                    onClick={() => setSelectedDate(date)}
-                                                    variant={selectedDate.toDateString() === date.toDateString() ? 'default' : 'outline'}
-                                                    className="flex-1 h-36 flex-col items-center justify-center rounded-3xl"
-                                                >
-                                                    <span className="text-[11px] font-black uppercase tracking-widest mb-1 opacity-90">{index === 0 ? 'Hoy' : date.toLocaleDateString('es-ES', { weekday: 'long' }).split(',')[0]}</span>
-                                                    <span className="text-5xl font-black">{date.getDate()}</span>
-                                                    <span className="text-[11px] font-black uppercase mt-1 opacity-90">{date.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.','')}</span>
-                                                </Button>
-                                            ))}
-                                            <Button onClick={() => setIsCalendarOpen(true)} variant="outline" className="flex-1 h-36 flex-col items-center justify-center rounded-3xl border-dashed border-2">
-                                                <CalendarIcon className="text-5xl mb-1" />
-                                                <span className="text-[11px] font-black uppercase tracking-widest">Más...</span>
-                                            </Button>
-                                        </div>
-                                    </section>
-                                    <section className="space-y-6">
-                                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.3em] flex items-center gap-2">
-                                            <span className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center text-muted-foreground font-bold">3</span>
-                                            Franja Horaria
-                                        </h3>
-                                        <div className="grid grid-cols-3 gap-6">
-                                            <Button
-                                                onClick={() => setSelectedTimeSlot('09:00 - 13:00')}
-                                                variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'}
-                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
-                                            >
-                                                <div className="flex items-center gap-3">
-                                                    <Sunrise className="text-4xl" />
-                                                    <span className="text-lg uppercase tracking-widest">Mañana</span>
-                                                </div>
-                                                <span className="text-2xl font-bold opacity-80">09:00 - 13:00</span>
-                                            </Button>
-                                            <Button
-                                                onClick={() => setSelectedTimeSlot('14:00 - 18:00')}
-                                                variant={selectedTimeSlot === '14:00 - 18:00' ? 'secondary' : 'outline'}
-                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
-                                            >
-                                                <div className="flex items-center gap-3">
-                                                    <Sun className="text-4xl" />
-                                                    <span className="text-lg uppercase tracking-widest">Tarde</span>
-                                                </div>
-                                                <span className="text-2xl font-bold opacity-60">14:00 - 18:00</span>
-                                            </Button>
-                                            <Button
-                                                onClick={() => setSelectedTimeSlot('19:00 - 21:00')}
-                                                variant={selectedTimeSlot === '19:00 - 21:00' ? 'secondary' : 'outline'}
-                                                className="py-14 px-4 rounded-3xl h-auto font-black flex-col items-center justify-center gap-4"
-                                            >
-                                                <div className="flex items-center gap-3">
-                                                    <Moon className="text-4xl" />
-                                                    <span className="text-lg uppercase tracking-widest">Noche</span>
-                                                </div>
-                                                <span className="text-2xl font-bold opacity-60">19:00 - 21:00</span>
-                                            </Button>
-                                        </div>
-                                    </section>
-                                </Card>
-                                <Button size="xl" className="w-full h-auto py-8 rounded-3xl" onClick={handleAddToCart}>
-                                    <div className="text-left">
-                                        <span className="block text-xs font-black uppercase tracking-[0.4em] opacity-80 mb-1">Confirmar Logística</span>
-                                        <span className="text-3xl font-black uppercase tracking-tighter">Finalizar y Agregar</span>
+                            <main className="flex-1 flex flex-col gap-6 overflow-hidden">
+                                <Card className="flex-1 rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
+                                    <div className="flex items-center justify-between mb-8">
+                                        <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
+                                        <span className="text-sm font-bold text-muted-foreground">{totalItems} Ítems en total</span>
                                     </div>
-                                    <CheckCircle className="text-5xl ml-8" />
-                                </Button>
+                                    <ScrollArea className="flex-1 -mr-2 pr-2">
+                                        <div className="grid grid-cols-1 gap-4">
+                                            {mainListItems.map(item => (
+                                                <div key={item.id} className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-primary/20 transition-all">
+                                                    <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 shadow-sm bg-card">
+                                                        <Image alt={item.name} className="w-full h-full object-cover" src={item.imageUrl} width={96} height={96} data-ai-hint={item.imageHint}/>
+                                                    </div>
+                                                    <div className="flex-1">
+                                                        <div className="flex justify-between items-start mb-1">
+                                                            <h4 className="text-xl font-black text-foreground tracking-tight">{item.name}</h4>
+                                                            <p className="text-xl font-black text-primary">{formatCurrency(item.price * item.quantity)}</p>
+                                                        </div>
+                                                        <p className="text-sm font-medium text-muted-foreground mb-3">{item.category}</p>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="px-3 py-1 rounded-full bg-card border text-xs font-bold text-muted-foreground">Cant: {item.quantity} unidad(es)</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                            {mainListExtras.length > 0 && (
+                                                <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-purple-200/50 transition-all">
+                                                    <div className="w-24 h-24 rounded-2xl bg-purple-500/10 flex items-center justify-center shrink-0 shadow-sm">
+                                                        <Gift className="text-purple-400 text-5xl" />
+                                                    </div>
+                                                    <div className="flex-1">
+                                                        <div className="flex justify-between items-start mb-1">
+                                                            <h4 className="text-xl font-black text-foreground tracking-tight">Complementos de Regalo</h4>
+                                                            <p className="text-xl font-black text-purple-600">{formatCurrency(extrasTotal)}</p>
+                                                        </div>
+                                                        <p className="text-sm font-medium text-muted-foreground mb-3">{extrasDescription}</p>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="px-3 py-1 rounded-full bg-card border text-xs font-bold text-muted-foreground">{extrasCount} artículos</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </ScrollArea>
+                                </Card>
+                                <div className="grid grid-cols-2 gap-6 shrink-0">
+                                    <Button variant="outline" size="xl" className="bg-accent text-accent-foreground hover:bg-accent/90 py-8 rounded-3xl flex-col items-center justify-center gap-1" onClick={() => setStep(2)}>
+                                        <Pencil className="text-3xl" />
+                                        <span className="text-xl font-black uppercase tracking-tight">Editar Pedido</span>
+                                    </Button>
+                                    <Button size="xl" className="py-8 rounded-3xl flex-col items-center justify-center gap-1" onClick={handleContinueToPayment}>
+                                        <Wallet className="text-3xl" />
+                                        <span className="text-xl font-black uppercase tracking-tight">Continuar al Pago</span>
+                                    </Button>
+                                </div>
                             </main>
                         </div>
                     ) : (
