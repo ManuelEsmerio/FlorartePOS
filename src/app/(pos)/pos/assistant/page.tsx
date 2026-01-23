@@ -15,7 +15,7 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, Filter } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, Filter, Package } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
