@@ -44,6 +44,9 @@ h1, h2, h3, h4, h5, h6 {
     --ring: 330 81% 60%;
 
     --radius: 1.5rem;
+
+    --white: 0 0% 100%;
+    --black: 222 47% 11%;
   }
 
   .dark {
@@ -59,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
     --primary: 330 81% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 152 68% 20%;
+    --secondary: 152 42% 64%;
     --secondary-foreground: 210 20% 98%;
 
     --muted: 222 47% 16%;
@@ -76,6 +79,9 @@ h1, h2, h3, h4, h5, h6 {
     --ring: 330 81% 60%;
 
     --radius: 1.5rem;
+
+    --white: 210 20% 98%;
+    --black: 222 47% 8%;
   }
 }
 
