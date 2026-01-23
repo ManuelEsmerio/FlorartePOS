@@ -7,7 +7,7 @@ import {
   Flower,
   Gift,
   CheckCircle,
-  AutoAwesome,
+  Sparkles,
   SwipeVertical,
 } from 'lucide-react';
 
@@ -65,7 +65,7 @@ export function AssistantHelpModal({ isOpen, onOpenChange }: AssistantHelpModalP
             </h2>
           </div>
           <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center">
-            <AutoAwesome className="text-primary text-5xl" />
+            <Sparkles className="text-primary text-5xl" />
           </div>
         </div>
         <div className="flex-grow p-12 grid grid-cols-3 gap-10">
