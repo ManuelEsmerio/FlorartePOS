@@ -7,7 +7,7 @@ import { useCart } from '@/lib/cart-provider';
 import { mockStems, mockBases, mockNewExtras } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { TAX_RATE } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
@@ -23,6 +23,7 @@ import { SaveDraftModal } from '@/components/pos/save-draft-modal';
 import { AssistantHelpModal } from '@/components/pos/assistant-help-modal';
 import { ClearRecipeModal } from '@/components/pos/clear-recipe-modal';
 import { PriceInputModal } from '@/components/pos/price-input-modal';
+import { SummaryItemCard } from '@/components/pos/summary-item-card';
 
 function StepIndicator({ number, label, status }: { number: number, label: string, status: 'complete' | 'active' | 'pending' }) {
     return (
@@ -367,40 +368,34 @@ export default function AssistantPage() {
                                 </div>
                                 <ScrollArea className="flex-1 -mr-2 pr-2">
                                     <div className="grid grid-cols-1 gap-4">
-                                        {mainListItems.map(item => (
-                                            <div key={item.id} className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-primary/20 transition-all">
-                                                <div className="w-24 h-24 rounded-2xl overflow-hidden shrink-0 shadow-sm bg-card">
-                                                    <Image alt={item.name} className="w-full h-full object-cover" src={item.imageUrl} width={96} height={96} data-ai-hint={item.imageHint}/>
-                                                </div>
-                                                <div className="flex-1">
-                                                    <div className="flex justify-between items-start mb-1">
-                                                        <h4 className="text-xl font-black text-foreground tracking-tight">{item.name}</h4>
-                                                        <p className="text-xl font-black text-primary">{formatCurrency(item.price * item.quantity)}</p>
+                                        <AnimatePresence>
+                                            {mainListItems.map(item => (
+                                                <SummaryItemCard key={item.id} item={item} onRemove={handleRemoveFromRecipe} />
+                                            ))}
+                                            {mainListExtras.length > 0 && (
+                                                <motion.div
+                                                    layout
+                                                    initial={{ y: -15, opacity: 0 }}
+                                                    animate={{ y: 0, opacity: 1 }}
+                                                >
+                                                    <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-purple-200/50 transition-all">
+                                                        <div className="w-24 h-24 rounded-2xl bg-secondary/20 flex items-center justify-center shrink-0 shadow-sm">
+                                                            <Gift className="text-secondary-foreground text-5xl" />
+                                                        </div>
+                                                        <div className="flex-1">
+                                                            <div className="flex justify-between items-start mb-1">
+                                                                <h4 className="text-xl font-black text-foreground tracking-tight">Complementos de Regalo</h4>
+                                                                <p className="text-xl font-black text-secondary-foreground">{formatCurrency(extrasTotal)}</p>
+                                                            </div>
+                                                            <p className="text-sm font-medium text-muted-foreground mb-3">{extrasDescription}</p>
+                                                            <div className="flex items-center gap-2">
+                                                                <span className="px-3 py-1 rounded-full bg-card border text-xs font-bold text-muted-foreground">{extrasCount} artículos</span>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                    <p className="text-sm font-medium text-muted-foreground mb-3">{item.category}</p>
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="px-3 py-1 rounded-full bg-card border text-xs font-bold text-muted-foreground">Cant: {item.quantity} unidad(es)</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                        {mainListExtras.length > 0 && (
-                                            <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-purple-200/50 transition-all">
-                                                <div className="w-24 h-24 rounded-2xl bg-secondary/20 flex items-center justify-center shrink-0 shadow-sm">
-                                                    <Gift className="text-secondary-foreground text-5xl" />
-                                                </div>
-                                                <div className="flex-1">
-                                                    <div className="flex justify-between items-start mb-1">
-                                                        <h4 className="text-xl font-black text-foreground tracking-tight">Complementos de Regalo</h4>
-                                                        <p className="text-xl font-black text-secondary-foreground">{formatCurrency(extrasTotal)}</p>
-                                                    </div>
-                                                    <p className="text-sm font-medium text-muted-foreground mb-3">{extrasDescription}</p>
-                                                    <div className="flex items-center gap-2">
-                                                        <span className="px-3 py-1 rounded-full bg-card border text-xs font-bold text-muted-foreground">{extrasCount} artículos</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
                                     </div>
                                 </ScrollArea>
                                 <div className="mt-8 pt-8 border-t">
