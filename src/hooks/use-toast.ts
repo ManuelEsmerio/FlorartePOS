@@ -161,6 +161,7 @@ function toast({ ...props }: Toast) {
       onOpenChange: (open) => {
         if (!open) dismiss()
       },
+      duration: props.duration ?? (props.variant === 'destructive' ? 4000 : 1000),
     },
   })
 
