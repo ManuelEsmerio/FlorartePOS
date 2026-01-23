@@ -57,13 +57,13 @@ export function CalculatorModal({ isOpen, onOpenChange }: CalculatorModalProps) 
     }
   };
 
-  const calcBtnStyle = "h-16 rounded-2xl text-xl font-bold duration-100 active:scale-90 active:shadow-inner";
+  const calcBtnStyle = "h-20 rounded-2xl text-2xl font-bold duration-100 active:scale-90 active:shadow-inner";
   const operatorBtnStyle = "bg-accent text-primary hover:bg-accent";
   const numberBtnStyle = "bg-card hover:bg-card";
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">Calculadora de Venta</DialogTitle>
           <DialogDescription>
