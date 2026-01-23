@@ -10,7 +10,7 @@ import { formatCurrency, cn } from '@/lib/utils';
 import { TERMINAL_ID } from '@/lib/constants';
 import { useToast } from '@/hooks/use-toast';
 import type { LucideIcon } from 'lucide-react';
-import type { PettyCashItem } from '@/lib/types';
+import type { PettyCashItem, CashoutRecord } from '@/lib/types';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -203,7 +203,37 @@ export default function CashoutPage() {
   const now = new Date();
 
   const handlePreview = () => {
-    window.print();
+    if (!user) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Se requiere un usuario autenticado.' });
+        return;
+    };
+
+    const draftCashout: CashoutRecord = {
+        id: `draft_${Date.now()}`,
+        staffId: user.id,
+        staffName: user.name,
+        terminalId: TERMINAL_ID,
+        ...summary,
+        pettyCashExpenses,
+        pettyCashItems,
+        physicalCount,
+        physicalCounts: counts,
+        difference,
+        notes,
+        date: new Date().toISOString(),
+    };
+
+    try {
+        sessionStorage.setItem('draft_cashout', JSON.stringify(draftCashout));
+        router.push('/pos/cashout/preview?draft=true');
+    } catch (error) {
+        console.error("Could not save draft cashout", error);
+        toast({
+            variant: 'destructive',
+            title: 'Error de Previsualización',
+            description: 'No se pudo generar la vista previa.',
+        });
+    }
   };
 
   return (

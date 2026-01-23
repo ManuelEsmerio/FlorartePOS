@@ -1,14 +1,15 @@
 'use client';
 
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { LoaderCircle, ArrowLeft, Calendar, Flower2, CheckCircle, Printer, FileDown, Mail, Info, LifeBuoy, ChevronRight, Undo } from 'lucide-react';
+import { LoaderCircle, ArrowLeft, Calendar, Flower2, CheckCircle, Printer, FileDown, Mail, Info, LifeBuoy, ChevronRight, Undo, AlertTriangle } from 'lucide-react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
+import type { CashoutRecord } from '@/lib/types';
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
 
@@ -16,11 +17,40 @@ function CashoutPreviewContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { cashouts } = useData();
-    const cashoutId = searchParams.get('id');
-    const cashout = cashouts.find(co => co.id === cashoutId);
-    
     const reportRef = useRef<HTMLDivElement>(null);
+    const [cashout, setCashout] = useState<CashoutRecord | null>(null);
 
+    useEffect(() => {
+        const isDraft = searchParams.get('draft') === 'true';
+        let record: CashoutRecord | null = null;
+
+        if (isDraft) {
+            const draftData = sessionStorage.getItem('draft_cashout');
+            if (draftData) {
+                try {
+                    record = JSON.parse(draftData);
+                } catch (e) {
+                    console.error("Failed to parse draft cashout data", e);
+                }
+            }
+        } else {
+            const cashoutId = searchParams.get('id');
+            if (cashoutId) {
+                record = cashouts.find(co => co.id === cashoutId) || null;
+            }
+        }
+
+        setCashout(record);
+        
+    }, [searchParams, cashouts]);
+
+    const handleBack = () => {
+        if (searchParams.get('draft') === 'true') {
+            sessionStorage.removeItem('draft_cashout');
+        }
+        router.back();
+    };
+    
     if (!cashout) {
         return (
             <div className="flex h-screen w-full flex-col items-center justify-center bg-background text-center">
@@ -51,7 +81,7 @@ function CashoutPreviewContent() {
                     height = pdf.internal.pageSize.getHeight() - 2 * margin;
                 }
                 pdf.addImage(imgData, 'PNG', margin, margin, pdfWidth - 2 * margin, height, undefined, 'FAST');
-                pdf.save(`corte_caja_${cashout.id}.pdf`);
+                pdf.save(`corte_caja_${cashout.id.startsWith('draft') ? 'borrador' : cashout.id}.pdf`);
             });
         }
     };
@@ -62,31 +92,35 @@ function CashoutPreviewContent() {
         window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
+    const isDraftPreview = searchParams.get('draft') === 'true';
+
     const reconciliationStatus = cashout.difference === 0 
         ? { text: 'Caja Cuadrada', color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/30', icon: CheckCircle }
-        : { text: cashout.difference > 0 ? 'Sobrante' : 'Faltante', color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-950/30', icon: CheckCircle };
+        : { text: cashout.difference > 0 ? 'Sobrante' : 'Faltante', color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-950/30', icon: AlertTriangle };
 
 
     return (
         <div className="max-w-[1440px] mx-auto p-6 md:p-10">
             <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 no-print">
                 <div className="flex items-center gap-4">
-                    <Button variant="outline" size="icon" className="w-14 h-14 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 group" onClick={() => router.push('/pos/cashout')}>
+                    <Button variant="outline" size="icon" className="w-14 h-14 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 group" onClick={handleBack}>
                         <ArrowLeft className="text-muted-foreground group-hover:text-primary"/>
                     </Button>
                     <div>
-                        <h1 className="text-3xl font-bold tracking-tight">Vista Previa de Cierre</h1>
+                        <h1 className="text-3xl font-bold tracking-tight">{isDraftPreview ? 'Vista Previa de Cierre' : 'Reporte de Cierre'}</h1>
                         <p className="text-muted-foreground font-medium uppercase text-xs tracking-widest mt-1 flex items-center gap-2">
                             <Calendar className="size-4"/>
-                             CIERRE DE TURNO • {new Date(cashout.date).toLocaleDateString('es-ES', { day:'2-digit', month: 'short', year:'numeric'}).toUpperCase()} - {new Date(cashout.date).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'})}
+                             {isDraftPreview ? 'PREVISUALIZACIÓN' : 'CIERRE DE TURNO'} • {new Date(cashout.date).toLocaleDateString('es-ES', { day:'2-digit', month: 'short', year:'numeric'}).toUpperCase()} - {new Date(cashout.date).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'})}
                         </p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <Button variant="outline" className="px-8 py-4 font-bold rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 border flex items-center gap-3" onClick={() => router.push('/pos')}>
-                        <Undo/>
-                         VOLVER
-                    </Button>
+                    { !isDraftPreview && (
+                        <Button variant="outline" className="px-8 py-4 font-bold rounded-full shadow-sm hover:shadow-md transition-all active:scale-95 border flex items-center gap-3" onClick={() => router.push('/pos')}>
+                            <Undo/>
+                             VOLVER A TPV
+                        </Button>
+                    )}
                     <ThemeToggle />
                 </div>
             </header>
