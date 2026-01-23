@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, QrCode } from 'lucide-react';
+import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, QrCode, LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 function ReceiptContent() {
