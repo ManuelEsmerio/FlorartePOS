@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/lib/auth-provider';
 import type { PettyCashItem } from '@/lib/types';
 import { formatCurrency, cn } from '@/lib/utils';
-import { Flower2, SprayCan, Coffee, Utensils, Truck, MoreHorizontal, Delete, UserCircle, X } from 'lucide-react';
+import { Flower2, SprayCan, Utensils, Truck, MoreHorizontal, Delete, UserCircle, X, Briefcase } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface PettyCashFormProps {
@@ -26,19 +26,19 @@ interface PettyCashFormProps {
 const expenseCategories = [
   { name: 'Insumos', icon: Flower2 },
   { name: 'Limpieza', icon: SprayCan },
-  { name: 'Cafetería', icon: Coffee },
+  { name: 'Proveedor', icon: Briefcase },
   { name: 'Comida', icon: Utensils },
   { name: 'Transporte', icon: Truck },
   { name: 'Otro', icon: MoreHorizontal },
 ];
 
 const frequentConcepts = [
-  'Flores extra',
-  'Pasaje Metro',
-  'Bolsas celofán',
-  'Jabón manos',
-  'Cinta adhesiva',
-  'Pago a proveedor'
+  'Pago a proveedor',
+  'Pago a empleado',
+  'Productos de limpieza',
+  'Papelería',
+  'Insumos florales',
+  'Transporte',
 ];
 
 export function PettyCashForm({ isOpen, onOpenChange, onSave }: PettyCashFormProps) {
