@@ -121,8 +121,7 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
                   <Receipt className="mr-2 h-4 w-4" />
                   <span>Corte de Caja</span>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem disabled>
                   <Settings className="mr-2 h-4 w-4" />
                   <span>Configuración</span>
                 </DropdownMenuItem>
