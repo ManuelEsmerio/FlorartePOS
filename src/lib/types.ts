@@ -37,6 +37,14 @@ export interface ExtraItem {
   imageHint: string;
 }
 
+export interface BaseItem {
+  id: string;
+  name: string;
+  imageUrl: string;
+  imageHint: string;
+  category: 'Base';
+}
+
 export interface RecipeItem {
   id: string;
   name: string;

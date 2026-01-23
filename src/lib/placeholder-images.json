@@ -383,6 +383,54 @@
       "description": "A large, special floral structure.",
       "imageUrl": "https://images.unsplash.com/photo-1545239705-18917849c768?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbG9yYWwlMjBpbnN0YWxsYXRpb258ZW58MHx8fHwxNzY5NjY3NTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "floral installation"
+    },
+    {
+      "id": "base_ceramic",
+      "description": "A white ceramic base for flower arrangements",
+      "imageUrl": "https://images.unsplash.com/photo-1612149499595-447547050355?q=80&w=1287",
+      "imageHint": "ceramic vase"
+    },
+    {
+      "id": "base_wood",
+      "description": "A rustic wooden box for flower arrangements",
+      "imageUrl": "https://images.unsplash.com/photo-1594224456800-d5635339247c?q=80&w=1287",
+      "imageHint": "wooden box"
+    },
+    {
+      "id": "base_plastic",
+      "description": "A simple plastic pot for plants",
+      "imageUrl": "https://images.unsplash.com/photo-1591696205602-2f950c417cb1?q=80&w=1287",
+      "imageHint": "plastic pot"
+    },
+    {
+      "id": "base_glass",
+      "description": "A clear glass vase",
+      "imageUrl": "https://images.unsplash.com/photo-1586943101502-8a78335e141a?q=80&w=1287",
+      "imageHint": "glass vase"
+    },
+    {
+      "id": "base_basket",
+      "description": "A woven basket for arrangements",
+      "imageUrl": "https://images.unsplash.com/photo-1588099245152-4118f6733246?q=80&w=1287",
+      "imageHint": "woven basket"
+    },
+    {
+      "id": "extra_paper",
+      "description": "Decorative wrapping paper",
+      "imageUrl": "https://images.unsplash.com/photo-1593113596704-ca5d36c07742?q=80&w=1287",
+      "imageHint": "wrapping paper"
+    },
+    {
+      "id": "extra_bow",
+      "description": "A decorative ribbon bow",
+      "imageUrl": "https://images.unsplash.com/photo-1598992059340-3b1f14a93f53?q=80&w=1287",
+      "imageHint": "ribbon bow"
+    },
+    {
+      "id": "extra_butterflies",
+      "description": "Decorative butterflies for arrangements",
+      "imageUrl": "https://images.unsplash.com/photo-1585938407429-4e6a695b1695?q=80&w=1287",
+      "imageHint": "decorative butterflies"
     }
   ]
 }

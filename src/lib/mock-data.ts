@@ -1,4 +1,4 @@
-import type { Product, Staff, FlowerStem, ExtraItem, CatalogProduct } from './types';
+import type { Product, Staff, FlowerStem, ExtraItem, CatalogProduct, BaseItem } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const getImageData = (id: string) => {
@@ -66,12 +66,21 @@ export const mockStems: FlowerStem[] = [
     { id: 'stem_006', name: 'Florero Cerámica Blanco', price: 18.00, ...getImageData('asst_vase'), category: 'Base', stock: 20 },
 ];
 
-export const mockExtras: ExtraItem[] = [
-  { id: 'extra_01', name: 'Listón Satinado', description: 'Varios Colores', price: 3.50, ...getImageData('asst_ribbon') },
-  { id: 'extra_02', name: 'Globo Metálico', description: 'Temático 18"', price: 9.00, ...getImageData('asst_balloon') },
-  { id: 'extra_03', name: 'Tarjeta Dedicatoria', description: 'Papel Premium', price: 5.00, ...getImageData('asst_card') },
-  { id: 'extra_04', name: 'Caja Chocolate', description: 'Artesanal (8pzs)', price: 15.50, ...getImageData('asst_chocolates') },
-  { id: 'extra_05', name: 'Jarrón de Vidrio', description: 'Cristal Tallado', price: 25.00, ...getImageData('asst_glass_vase') },
+export const mockBases: BaseItem[] = [
+  { id: 'base_01', name: 'Base de Cerámica', ...getImageData('base_ceramic'), category: 'Base' },
+  { id: 'base_02', name: 'Base de Madera', ...getImageData('base_wood'), category: 'Base' },
+  { id: 'base_03', name: 'Base de Plástico', ...getImageData('base_plastic'), category: 'Base' },
+  { id: 'base_04', name: 'Florero de Vidrio', ...getImageData('base_glass'), category: 'Base' },
+  { id: 'base_05', name: 'Canasta de Mimbre', ...getImageData('base_basket'), category: 'Base' },
+];
+
+export const mockNewExtras: ExtraItem[] = [
+  { id: 'extra_01', name: 'Papel Decorativo', description: 'Pliego de papel', price: 0, ...getImageData('extra_paper') },
+  { id: 'extra_02', name: 'Moño de Regalo', description: 'Lazo decorativo', price: 0, ...getImageData('extra_bow') },
+  { id: 'extra_03', name: 'Mariposas Decorativas', description: 'Set de 3', price: 0, ...getImageData('extra_butterflies') },
+  { id: 'extra_04', name: 'Chocolates', description: 'Caja de 8 pzs', price: 0, ...getImageData('asst_chocolates') },
+  { id: 'extra_05', name: 'Globo Metálico', description: 'Temático 18"', price: 0, ...getImageData('asst_balloon') },
+  { id: 'extra_06', name: 'Tarjeta Dedicatoria', description: 'Papel Premium', price: 0, ...getImageData('asst_card') },
 ];
 
 

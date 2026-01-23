@@ -4,8 +4,8 @@ import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/lib/cart-provider';
-import { mockStems, mockExtras } from '@/lib/mock-data';
-import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem } from '@/lib/types';
+import { mockStems, mockBases, mockNewExtras } from '@/lib/mock-data';
+import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence } from 'framer-motion';
 import { TAX_RATE } from '@/lib/constants';
@@ -13,7 +13,7 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingCart, PauseCircle, ShoppingBasket } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, SparklesIcon, CheckCircle } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -22,8 +22,7 @@ import { AssistantProductCard } from '@/components/pos/assistant-product-card';
 import { SaveDraftModal } from '@/components/pos/save-draft-modal';
 import { AssistantHelpModal } from '@/components/pos/assistant-help-modal';
 import { ClearRecipeModal } from '@/components/pos/clear-recipe-modal';
-
-const stemCategories = ['Todos', 'Rosa', 'Follaje', 'Peonia', 'Lirio', 'Hortensia', 'Base'];
+import { PriceInputModal } from '@/components/pos/price-input-modal';
 
 function StepIndicator({ number, label, status }: { number: number, label: string, status: 'complete' | 'active' | 'pending' }) {
     return (
@@ -43,55 +42,100 @@ function StepIndicator({ number, label, status }: { number: number, label: strin
     );
 }
 
-const AssistantExtraCard = ({ item, quantity, onQuantityChange }: { item: ExtraItem, quantity: number, onQuantityChange: (id: string, newQuantity: number) => void }) => {
+const AssistantSelectionCard = ({ item, onClick, isSelected }: { item: {id: string, name: string, imageUrl: string, imageHint: string, description?: string}, onClick: () => void, isSelected: boolean }) => {
     return (
-        <Card className={cn(
-            "rounded-3xl p-6 shadow-premium flex flex-col gap-6 transition-all border-2",
-            quantity > 0 ? 'border-primary' : 'border-transparent'
-        )}>
+        <Card 
+            className={cn(
+                "rounded-3xl p-6 shadow-premium flex flex-col gap-6 transition-all border-2 cursor-pointer",
+                isSelected ? 'border-primary' : 'border-transparent'
+            )}
+            onClick={onClick}
+        >
             <div className="h-52 bg-muted rounded-2xl overflow-hidden relative border">
                 <Image src={item.imageUrl} alt={item.name} fill className="object-cover" data-ai-hint={item.imageHint}/>
-                <div className="absolute top-4 right-4 bg-card/90 backdrop-blur px-4 py-2 rounded-2xl shadow-sm">
-                    <span className="text-xl font-black text-primary">{formatCurrency(item.price)}</span>
-                </div>
+                 {isSelected && (
+                    <div className="absolute top-4 right-4 bg-primary rounded-full p-2 text-primary-foreground">
+                        <Check className="w-5 h-5"/>
+                    </div>
+                )}
             </div>
             <div className="text-center">
                 <h4 className="text-xl font-black">{item.name}</h4>
-                <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mt-1">{item.description}</p>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-                <Button className="h-20 rounded-2xl" variant="outline" onClick={() => onQuantityChange(item.id, Math.max(0, quantity - 1))}>
-                    <Minus/>
-                </Button>
-                <div className="h-20 rounded-2xl bg-muted flex items-center justify-center text-3xl font-black">{quantity}</div>
-                <Button className="h-20 rounded-2xl" variant="outline" onClick={() => onQuantityChange(item.id, quantity + 1)}>
-                    <Plus/>
-                </Button>
+                {item.description && <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mt-1">{item.description}</p>}
             </div>
         </Card>
     );
-}
+};
 
 
 export default function AssistantPage() {
     const router = useRouter();
     const { addToCart: addArrangementToCart } = useCart();
     
-    const [step, setStep] = useState(2);
+    const [step, setStep] = useState(1);
     const [budget, setBudget] = useState(0);
-    const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
     
+    const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
     const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
     const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
     const [isClearModalOpen, setIsClearModalOpen] = useState(false);
+    const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
 
-    const [stemRecipe, setStemRecipe] = useState<RecipeItem[]>([]);
-    const [extraRecipe, setExtraRecipe] = useState<RecipeItem[]>([]);
+    const [baseItem, setBaseItem] = useState<RecipeItem | null>(null);
+    const [flowerItems, setFlowerItems] = useState<RecipeItem[]>([]);
+    const [extraItems, setExtraItems] = useState<RecipeItem[]>([]);
+    
+    const [itemForPricing, setItemForPricing] = useState<{ id: string; name: string; type: 'Base' | 'Extra'; imageUrl: string; imageHint: string; category: string; } | null>(null);
 
-    const [activeCategory, setActiveCategory] = useState('Todos');
 
-    const handleAddToStemRecipe = useCallback((stem: FlowerStem, quantity: number) => {
-        setStemRecipe(prev => {
+    const handleRemoveFromRecipe = useCallback((id: string) => {
+        if (baseItem?.id === id) setBaseItem(null);
+        setFlowerItems(prev => prev.filter(i => i.id !== id));
+        setExtraItems(prev => prev.filter(i => i.id !== id));
+    }, [baseItem]);
+
+    const handleClearRecipe = () => {
+        setBaseItem(null);
+        setFlowerItems([]);
+        setExtraItems([]);
+        setIsClearModalOpen(false);
+    }
+
+    const handleBaseSelect = (base: BaseItem) => {
+        setItemForPricing({ ...base, type: 'Base' });
+        setIsPriceModalOpen(true);
+    };
+
+    const handleExtraSelect = (extra: ExtraItem) => {
+        setItemForPricing({ ...extra, type: 'Extra', category: 'Extra' });
+        setIsPriceModalOpen(true);
+    };
+
+    const handlePriceSave = (price: number) => {
+        if (!itemForPricing) return;
+
+        const newItem: RecipeItem = {
+            id: `${itemForPricing.id}_${Date.now()}`,
+            name: itemForPricing.name,
+            price: price,
+            quantity: 1,
+            imageUrl: itemForPricing.imageUrl,
+            imageHint: itemForPricing.imageHint,
+            category: itemForPricing.category,
+        };
+
+        if (itemForPricing.type === 'Base') {
+            setBaseItem(newItem);
+        } else {
+            setExtraItems(prev => [...prev, newItem]);
+        }
+        
+        setItemForPricing(null);
+        setIsPriceModalOpen(false);
+    };
+    
+    const handleFlowerAdd = useCallback((stem: FlowerStem, quantity: number) => {
+        setFlowerItems(prev => {
             const existing = prev.find(i => i.id === stem.id);
             if (existing) {
                 return prev.map(i => i.id === stem.id ? { ...i, quantity: i.quantity + quantity } : i);
@@ -100,43 +144,19 @@ export default function AssistantPage() {
         });
     }, []);
 
-    const handleRemoveFromRecipe = useCallback((id: string) => {
-        setStemRecipe(prev => prev.filter(i => i.id !== id));
-        setExtraRecipe(prev => prev.filter(i => i.id !== id));
-    }, []);
-
-    const handleExtraQuantityChange = useCallback((id: string, newQuantity: number) => {
-        setExtraRecipe(prev => {
-            const existing = prev.find(i => i.id === id);
-            if (newQuantity <= 0) {
-                return prev.filter(i => i.id !== id);
-            }
-            if (existing) {
-                return prev.map(i => i.id === id ? { ...i, quantity: newQuantity } : i);
-            }
-            const extra = mockExtras.find(e => e.id === id);
-            if (extra) {
-                return [...prev, { ...extra, category: 'Extra', quantity: newQuantity }];
-            }
-            return prev;
-        });
-    }, []);
-    
-    const handleClearRecipe = () => {
-        setStemRecipe([]);
-        setExtraRecipe([]);
-        setIsClearModalOpen(false);
-    }
-    
     const handleSaveDraft = () => {
         if (combinedRecipe.length > 0) {
             setIsSaveModalOpen(true);
-            // Here you would typically save the draft to localStorage or a database
         }
     };
 
 
-    const combinedRecipe = useMemo(() => [...stemRecipe, ...extraRecipe], [stemRecipe, extraRecipe]);
+    const combinedRecipe = useMemo(() => {
+      const allItems = [];
+      if (baseItem) allItems.push(baseItem);
+      allItems.push(...flowerItems, ...extraItems);
+      return allItems;
+    }, [baseItem, flowerItems, extraItems]);
 
     const { totalCost, totalItems } = useMemo(() => {
         const cost = combinedRecipe.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -146,11 +166,6 @@ export default function AssistantPage() {
 
     const budgetUsage = useMemo(() => budget > 0 ? Math.min(100, (totalCost / budget) * 100) : 0, [totalCost, budget]);
     
-    const filteredStems = useMemo(() => {
-        return mockStems.filter(stem => 
-            (activeCategory === 'Todos' || stem.category === activeCategory)
-        )
-    }, [activeCategory]);
 
     const handleContinueToPayment = () => {
         if (combinedRecipe.length === 0) return;
@@ -172,16 +187,12 @@ export default function AssistantPage() {
         router.push('/pos/logistics');
     }
     
-    const flowerAndFoliageItems = combinedRecipe.filter(item => item.category !== 'Extra' && item.category !== 'Base');
-    const baseItems = combinedRecipe.filter(item => item.category === 'Base');
-    const complementosItems = combinedRecipe.filter(item => item.category === 'Extra');
-
     const subtotal = totalCost;
     const tax = subtotal * TAX_RATE;
     const finalTotal = subtotal + tax;
     
-    const mainListItems = [...baseItems, ...flowerAndFoliageItems];
-    const mainListExtras = complementosItems;
+    const mainListItems = combinedRecipe.filter(item => item.category !== 'Extra');
+    const mainListExtras = combinedRecipe.filter(item => item.category === 'Extra');
     const extrasTotal = mainListExtras.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const extrasCount = mainListExtras.reduce((sum, item) => sum + item.quantity, 0);
     const extrasDescription = mainListExtras.map(item => item.name).join(', ');
@@ -197,6 +208,12 @@ export default function AssistantPage() {
             <SaveDraftModal isOpen={isSaveModalOpen} onOpenChange={setIsSaveModalOpen} />
             <AssistantHelpModal isOpen={isHelpModalOpen} onOpenChange={setIsHelpModalOpen} />
             <ClearRecipeModal isOpen={isClearModalOpen} onOpenChange={setIsClearModalOpen} onConfirm={handleClearRecipe} />
+            <PriceInputModal 
+                isOpen={isPriceModalOpen}
+                onOpenChange={setIsPriceModalOpen}
+                onSave={handlePriceSave}
+                itemName={itemForPricing?.name}
+            />
 
             <div className="h-screen w-full flex flex-col bg-background text-foreground overflow-hidden select-none">
                 <header className="h-24 px-10 flex items-center justify-between bg-card border-b shrink-0 z-20">
@@ -212,7 +229,7 @@ export default function AssistantPage() {
                     
                     <div className="flex items-center gap-6">
                         <div className="flex items-center bg-muted p-2 rounded-2xl">
-                            <StepIndicator number={1} label="Base" status={step > 1 ? 'complete' : 'pending'}/>
+                            <StepIndicator number={1} label="Base" status={step === 1 ? 'active' : step > 1 ? 'complete' : 'pending'}/>
                             <div className={cn("w-8 h-[2px]", step > 1 ? "bg-accent" : "bg-border")}></div>
                             <StepIndicator number={2} label="Flores" status={step === 2 ? 'active' : step > 2 ? 'complete' : 'pending'}/>
                             <div className={cn("w-8 h-[2px]", step > 2 ? "bg-accent" : "bg-border")}></div>
@@ -234,7 +251,7 @@ export default function AssistantPage() {
                         <div className="mb-8 text-center">
                             <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.2em] mb-6">Presupuesto</p>
                             <div className="relative w-48 h-48 mx-auto mb-4" onClick={() => setIsBudgetModalOpen(true)}>
-                                <div className="absolute inset-0 rounded-full circular-progress shadow-inner" style={{'--progress-percent': budgetUsage} as React.CSSProperties}></div>
+                                <div className="absolute inset-0 rounded-full circular-progress shadow-inner" style={{'--progress-percent': budget > 0 ? budgetUsage : 0} as React.CSSProperties}></div>
                                 <div className="absolute inset-4 bg-card rounded-full flex flex-col items-center justify-center shadow-soft cursor-pointer">
                                     <span className="text-[10px] font-bold text-muted-foreground">TOTAL</span>
                                     <span className="text-3xl font-black text-foreground">{formatCurrency(totalCost)}</span>
@@ -267,8 +284,7 @@ export default function AssistantPage() {
                                                 <p className="text-xs">Añade flores del catálogo.</p>
                                             </div>
                                         ) : (
-                                        combinedRecipe.sort((a,b) => a.category === 'Base' ? -1 : 1)
-                                                .map(item => <AssistantRecipeItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)
+                                        combinedRecipe.map(item => <AssistantRecipeItem key={item.id} item={item} onRemove={handleRemoveFromRecipe}/>)
                                         )}
                                     </AnimatePresence>
                                 </div>
@@ -286,48 +302,62 @@ export default function AssistantPage() {
                         </div>
                     </aside>
                     <main className="flex-grow flex flex-col p-8 overflow-hidden bg-background">
-                         {step === 2 && <>
-                            <div className="mb-10 flex gap-3 items-center overflow-x-auto no-scrollbar py-2">
-                                {stemCategories.map(cat => (
-                                    <Button
-                                        key={cat}
-                                        onClick={() => setActiveCategory(cat)}
-                                        variant={activeCategory === cat ? 'default' : 'secondary'}
-                                        className="px-10 py-4 rounded-full font-extrabold text-xs shadow-lg shadow-primary/25 touch-button uppercase tracking-wider shrink-0"
-                                    >
-                                        {cat}
-                                    </Button>
-                                ))}
+                         {step === 1 && (
+                             <div className="p-8 h-full overflow-y-auto no-scrollbar">
+                                <div className="mb-8">
+                                    <h2 className="text-3xl font-black text-foreground mb-2">Paso 1: Elige una Base</h2>
+                                    <p className="text-muted-foreground font-medium">Selecciona el punto de partida para tu arreglo. Puedes cambiarlo más tarde.</p>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 pb-12">
+                                    <Card className={cn("rounded-3xl p-6 shadow-premium flex flex-col gap-6 justify-center items-center text-center transition-all border-2 cursor-pointer", !baseItem ? 'border-primary' : 'border-transparent')} onClick={() => { setBaseItem(null); setStep(2); }}>
+                                        <div className="w-40 h-40 bg-muted rounded-full flex items-center justify-center">
+                                            <Package className="w-20 h-20 text-muted-foreground"/>
+                                        </div>
+                                        <h4 className="text-xl font-black">Sin Base</h4>
+                                        <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mt-1">Para ramos o arreglos sueltos</p>
+                                    </Card>
+                                    {mockBases.map(base => (
+                                        <AssistantSelectionCard
+                                            key={base.id}
+                                            item={base}
+                                            onClick={() => handleBaseSelect(base)}
+                                            isSelected={baseItem?.id.startsWith(base.id) ?? false}
+                                        />
+                                    ))}
+                                </div>
                             </div>
+                         )}
+                         {step === 2 && (
                             <ScrollArea className="flex-grow -mx-4 px-4 no-scrollbar pb-6">
+                                <div className="mb-8">
+                                    <h2 className="text-3xl font-black text-foreground mb-2">Paso 2: Añade Flores y Follaje</h2>
+                                    <p className="text-muted-foreground font-medium">Construye tu arreglo añadiendo tallos. Usa los botones para agregar cantidades rápidamente.</p>
+                                </div>
                                 <div className="grid grid-cols-3 gap-8">
-                                {filteredStems.map(stem => (
-                                    <AssistantProductCard key={stem.id} item={stem} onAdd={handleAddToStemRecipe} />
+                                {mockStems.map(stem => (
+                                    <AssistantProductCard key={stem.id} item={stem} onAdd={handleFlowerAdd} />
                                 ))}
                                 </div>
                             </ScrollArea>
-                        </>}
-                         {step === 3 && <>
-                            <div className="p-8 h-full overflow-y-auto">
+                        )}
+                         {step === 3 && (
+                            <div className="p-8 h-full overflow-y-auto no-scrollbar">
                                 <div className="mb-8">
-                                <h2 className="text-3xl font-black text-foreground mb-2">Complementos Sugeridos</h2>
-                                <p className="text-muted-foreground font-medium">Toca para añadir extras al arreglo</p>
+                                    <h2 className="text-3xl font-black text-foreground mb-2">Paso 3: Agrega Complementos</h2>
+                                    <p className="text-muted-foreground font-medium">Añade extras para dar el toque final. Puedes agregar múltiples complementos.</p>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 pb-12">
-                                    {mockExtras.map(extra => {
-                                        const itemInRecipe = extraRecipe.find(i => i.id === extra.id);
-                                        return (
-                                            <AssistantExtraCard 
-                                                key={extra.id}
-                                                item={extra}
-                                                quantity={itemInRecipe?.quantity || 0}
-                                                onQuantityChange={handleExtraQuantityChange}
-                                            />
-                                        )
-                                    })}
+                                    {mockNewExtras.map(extra => (
+                                        <AssistantSelectionCard 
+                                            key={extra.id}
+                                            item={extra}
+                                            onClick={() => handleExtraSelect(extra)}
+                                            isSelected={extraItems.some(e => e.id.startsWith(extra.id))}
+                                        />
+                                    ))}
                                 </div>
                             </div>
-                        </>}
+                        )}
                         {step === 4 && (
                         <div className="flex flex-1 overflow-hidden p-6 gap-6 items-center justify-center">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
@@ -382,7 +412,7 @@ export default function AssistantPage() {
                                         <div className="px-3 py-1 bg-primary/10 text-primary rounded-lg text-[10px] font-black uppercase">IVA Incluido</div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-6 shrink-0">
-                                        <Button variant="outline" size="xl" className="py-8 rounded-2xl flex-col items-center justify-center gap-1" onClick={() => setStep(2)}>
+                                        <Button variant="outline" size="xl" className="py-8 rounded-2xl flex-col items-center justify-center gap-1" onClick={() => setStep(1)}>
                                             <Pencil className="text-3xl" />
                                             <span className="text-xl font-black uppercase tracking-tight">Editar</span>
                                         </Button>
@@ -397,11 +427,11 @@ export default function AssistantPage() {
                     )}
                     </main>
                     <aside className="w-32 bg-card border-l flex flex-col items-center py-10 gap-6 shrink-0">
-                        <Button className="w-20 h-44 bg-primary text-primary-foreground rounded-full flex flex-col items-center justify-center gap-4 shadow-xl shadow-primary/30 group touch-button" onClick={() => setStep(s => Math.min(s + 1, 4))} disabled={step === 4 || (step===2 && combinedRecipe.length === 0)}>
+                        <Button className="w-20 h-44 bg-primary text-primary-foreground rounded-full flex flex-col items-center justify-center gap-4 shadow-xl shadow-primary/30 group touch-button" onClick={() => setStep(s => Math.min(s + 1, 4))} disabled={step === 4 || (step===2 && flowerItems.length === 0)}>
                             <ArrowRight className="text-4xl group-hover:translate-x-1 transition-transform" />
                             <span className="text-[10px] font-black uppercase tracking-[0.3em] [writing-mode:vertical-lr]">Siguiente</span>
                         </Button>
-                        <Button className="w-20 h-28 bg-muted text-muted-foreground rounded-full flex flex-col items-center justify-center gap-3 hover:bg-border touch-button border" variant="outline" onClick={() => setStep(s => Math.max(s - 1, 2))} disabled={step === 2}>
+                        <Button className="w-20 h-28 bg-muted text-muted-foreground rounded-full flex flex-col items-center justify-center gap-3 hover:bg-border touch-button border" variant="outline" onClick={() => setStep(s => Math.max(s - 1, 1))} disabled={step === 1}>
                             <ArrowLeft className="text-3xl" />
                             <span className="text-[10px] font-black uppercase tracking-widest">Atrás</span>
                         </Button>
