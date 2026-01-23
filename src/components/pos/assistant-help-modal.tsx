@@ -8,7 +8,7 @@ import {
   Gift,
   CheckCircle,
   Sparkles,
-  SwipeVertical,
+  MoveVertical,
 } from 'lucide-react';
 
 interface AssistantHelpModalProps {
@@ -84,7 +84,7 @@ export function AssistantHelpModal({ isOpen, onOpenChange }: AssistantHelpModalP
             iconBg="bg-primary/20 border-primary/20 text-primary"
           >
              <div className="bg-accent/20 px-4 py-2 rounded-xl flex items-center gap-2 text-accent-foreground/80">
-                <SwipeVertical className="text-sm"/>
+                <MoveVertical className="text-sm"/>
                 <span className="text-[10px] font-black uppercase tracking-wider">Desliza para ver más</span>
             </div>
           </HelpStep>
