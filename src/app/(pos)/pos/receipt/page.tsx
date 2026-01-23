@@ -3,6 +3,7 @@
 import { Suspense, useRef, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
+import { useCart } from '@/lib/cart-provider';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, LoaderCircle, Trash2 } from 'lucide-react';
@@ -39,6 +40,7 @@ function ReceiptContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { sales } = useData();
+    const { clearCart } = useCart();
     const saleId = searchParams.get('saleId');
     const sale = sales.find(s => s.id === saleId);
     
@@ -66,6 +68,11 @@ function ReceiptContent() {
     
     const handlePrint = () => {
         window.print();
+    };
+
+    const handleNewSale = () => {
+        clearCart();
+        router.push('/pos');
     };
 
     const handleShareClick = (mode: 'whatsapp' | 'email') => {
@@ -240,7 +247,7 @@ function ReceiptContent() {
                             </div>
                             <ChevronRight className="text-3xl opacity-50 group-hover:translate-x-1 transition-transform" />
                         </Button>
-                        <Button onClick={() => router.push('/pos')} variant="secondary" size="xl" className="h-auto p-8 justify-between group touch-button bg-purple-100 hover:bg-purple-200 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200 dark:hover:bg-purple-800">
+                        <Button onClick={handleNewSale} variant="secondary" size="xl" className="h-auto p-8 justify-between group touch-button bg-purple-100 hover:bg-purple-200 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200 dark:hover:bg-purple-800">
                              <div className="flex items-center gap-6">
                                 <div className="bg-black/5 dark:bg-white/10 p-4 rounded-lg"><ShoppingCart className="text-4xl text-purple-700 dark:text-purple-300"/></div>
                                 <div className="text-left">
