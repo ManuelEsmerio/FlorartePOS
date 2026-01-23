@@ -112,14 +112,14 @@ export default function AssistantPage() {
         setIsPriceModalOpen(true);
     };
 
-    const handlePriceSave = (price: number) => {
+    const handlePriceSave = (price: number, quantity: number) => {
         if (!itemForPricing) return;
 
         const newItem: RecipeItem = {
             id: `${itemForPricing.id}_${Date.now()}`,
             name: itemForPricing.name,
             price: price,
-            quantity: 1,
+            quantity: quantity,
             imageUrl: itemForPricing.imageUrl,
             imageHint: itemForPricing.imageHint,
             category: itemForPricing.category,
@@ -214,6 +214,7 @@ export default function AssistantPage() {
                 onOpenChange={setIsPriceModalOpen}
                 onSave={handlePriceSave}
                 itemName={itemForPricing?.name}
+                showQuantity={itemForPricing?.type === 'Extra'}
             />
 
             <div className="h-screen w-full flex flex-col bg-background text-foreground overflow-hidden select-none">
@@ -378,7 +379,7 @@ export default function AssistantPage() {
                                                     initial={{ y: -15, opacity: 0 }}
                                                     animate={{ y: 0, opacity: 1 }}
                                                 >
-                                                    <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-purple-200/50 transition-all">
+                                                    <div className="group flex items-center gap-6 p-5 rounded-3xl bg-muted/50 border-2 border-transparent hover:border-primary/20 transition-all">
                                                         <div className="w-24 h-24 rounded-2xl bg-secondary/20 flex items-center justify-center shrink-0 shadow-sm">
                                                             <Gift className="text-secondary-foreground text-5xl" />
                                                         </div>

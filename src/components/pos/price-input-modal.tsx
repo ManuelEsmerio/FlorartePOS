@@ -10,21 +10,25 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
-import { Delete } from 'lucide-react';
+import { Delete, Minus, Plus } from 'lucide-react';
+import { Label } from '../ui/label';
 
 interface PriceInputModalProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onSave: (newPrice: number) => void;
+  onSave: (price: number, quantity: number) => void;
   itemName?: string;
+  showQuantity?: boolean;
 }
 
-export function PriceInputModal({ isOpen, onOpenChange, onSave, itemName }: PriceInputModalProps) {
+export function PriceInputModal({ isOpen, onOpenChange, onSave, itemName, showQuantity = false }: PriceInputModalProps) {
   const [value, setValue] = useState('');
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     if (isOpen) {
       setValue('');
+      setQuantity(1);
     }
   }, [isOpen]);
 
@@ -38,7 +42,7 @@ export function PriceInputModal({ isOpen, onOpenChange, onSave, itemName }: Pric
   };
 
   const handleSave = () => {
-    onSave(parseFloat(value) || 0);
+    onSave(parseFloat(value) || 0, showQuantity ? quantity : 1);
     onOpenChange(false);
   };
 
@@ -54,12 +58,26 @@ export function PriceInputModal({ isOpen, onOpenChange, onSave, itemName }: Pric
         <DialogHeader className="text-center mb-6">
           <DialogTitle className="text-2xl font-black text-foreground mb-2">{itemName || 'Establecer Precio'}</DialogTitle>
           <DialogDescription className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em]">Introduce el Precio de Venta</DialogDescription>
-          <div className="text-5xl font-black text-foreground flex items-center justify-center gap-1 pt-4">
+        </DialogHeader>
+
+        {showQuantity && (
+          <div className="mb-6">
+            <Label htmlFor="quantity" className="text-xs font-black text-muted-foreground uppercase tracking-[0.2em] mb-4 text-center block">Cantidad</Label>
+            <div className="flex items-center justify-center gap-4">
+              <Button variant="outline" size="icon" className="h-14 w-14 rounded-full" onClick={() => setQuantity(q => Math.max(1, q - 1))}><Minus/></Button>
+              <span className="text-4xl font-bold w-20 text-center">{quantity}</span>
+              <Button variant="outline" size="icon" className="h-14 w-14 rounded-full" onClick={() => setQuantity(q => q + 1)}><Plus/></Button>
+            </div>
+          </div>
+        )}
+
+        <div className="text-5xl font-black text-foreground flex items-center justify-center gap-1 pt-4">
             <span className="text-primary text-4xl">$</span>
             <span>{displayValue()}</span>
             <span className="w-1 h-10 bg-primary ml-1 animate-pulse rounded-full"></span>
-          </div>
-        </DialogHeader>
+        </div>
+         <p className="text-center text-xs text-muted-foreground mt-2 mb-6">El monto debe ser por unidad.</p>
+
 
         <div className="grid grid-cols-3 gap-3 mb-8">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
@@ -79,7 +97,7 @@ export function PriceInputModal({ isOpen, onOpenChange, onSave, itemName }: Pric
           </Button>
         </div>
         <Button onClick={handleSave} className="w-full py-6 bg-primary text-primary-foreground rounded-2xl font-black uppercase tracking-widest shadow-lg shadow-primary/20 active:scale-95 transition-all">
-          Confirmar Precio
+          Confirmar
         </Button>
       </DialogContent>
     </Dialog>

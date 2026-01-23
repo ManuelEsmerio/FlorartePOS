@@ -4,8 +4,7 @@ import { motion, PanInfo } from 'framer-motion';
 import type { RecipeItem } from '@/lib/types';
 import { formatCurrency, cn } from '@/lib/utils';
 import Image from 'next/image';
-import { Button } from '../ui/button';
-import { X, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 
 interface AssistantRecipeItemProps {
   item: RecipeItem;
@@ -22,9 +21,6 @@ export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps
     }
   };
   
-  // Stop drag from initiating on the explicit delete button
-  const stopPropagation = (e: React.PointerEvent) => e.stopPropagation();
-
   return (
     <motion.div
       layout
@@ -42,7 +38,7 @@ export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps
       <motion.div
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={{ left: 0.2, right: 0 }} // Allow elastic drag to the left
+        dragElastic={{ left: 0.2, right: 0 }}
         onDragEnd={handleDragEnd}
         className="relative flex items-center gap-3 p-3 bg-muted rounded-2xl border cursor-grab active:cursor-grabbing"
       >
