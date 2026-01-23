@@ -17,6 +17,15 @@ export const catalogItems: CatalogProduct[] = [
   { id: 'cat_arreglos', name: 'Arreglos', category: 'Flores', ...getImageData('prod_006') },
   { id: 'cat_canastas', name: 'Canastas', category: 'Flores', ...getImageData('prod_010') },
   { id: 'cat_canastas_frutales', name: 'Canastas Frutales', category: 'Flores', ...getImageData('prod_010') },
+  // Eventos
+  { id: 'cat_ramo_novia', name: 'Ramo de Novia', category: 'Eventos', ...getImageData('ramo_novia') },
+  { id: 'cat_ramo_quince', name: 'Ramo de Quinceañera', category: 'Eventos', ...getImageData('ramo_quince') },
+  { id: 'cat_ramo_graduacion', name: 'Ramo de Graduación', category: 'Eventos', ...getImageData('ramo_graduacion') },
+  { id: 'cat_arreglo_templo', name: 'Arreglo de Templo', category: 'Eventos', ...getImageData('arreglo_templo') },
+  { id: 'cat_arreglo_foro', name: 'Arreglo de Foro', category: 'Eventos', ...getImageData('arreglo_foro') },
+  { id: 'cat_arreglo_desfile', name: 'Arreglo de Desfile', category: 'Eventos', ...getImageData('arreglo_desfile') },
+  { id: 'cat_arreglo_carro', name: 'Carro Alegórico', category: 'Eventos', ...getImageData('arreglo_carro') },
+  { id: 'cat_arreglo_especial', name: 'Estructura Especial', category: 'Eventos', ...getImageData('arreglo_especial') },
   // Funerario
   { id: 'cat_pie_caja', name: 'Pie de Caja', category: 'Funerario', ...getImageData('prod_009') },
   { id: 'cat_corona', name: 'Corona Fúnebre', category: 'Funerario', ...getImageData('prod_009') },

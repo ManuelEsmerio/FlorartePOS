@@ -111,7 +111,7 @@
     {
       "id": "prod_019",
       "description": "An elegant floral wreath for an anniversary.",
-      "imageUrl": "https://images.unsplash.com/photo-1627393444066-5e5884a44131?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbm5pdmVyc2FyeSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1627393444066-5e5884a34131?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbm5pdmVyc2FyeSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NTgyNjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "anniversary flowers"
     },
     {
@@ -335,6 +335,54 @@
       "description": "A tall glass vase",
       "imageUrl": "https://images.unsplash.com/photo-1612149499595-447547050355?q=80&w=1287",
       "imageHint": "glass vase"
+    },
+    {
+      "id": "ramo_novia",
+      "description": "A beautiful wedding bouquet.",
+      "imageUrl": "https://images.unsplash.com/photo-1571264879201-8e5033bc1808?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwYm91cXVldHxlbnwwfHx8fDE3Njk2Njc1ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding bouquet"
+    },
+    {
+      "id": "ramo_quince",
+      "description": "A vibrant quinceañera bouquet.",
+      "imageUrl": "https://images.unsplash.com/photo-1627910049242-7653705da15e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxdWluY2Vhx9FlcmElMjBib3VxdWV0fGVufDB8fHx8MTc2OTY2NzU4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "quinceanera bouquet"
+    },
+    {
+      "id": "ramo_graduacion",
+      "description": "A celebratory graduation bouquet.",
+      "imageUrl": "https://images.unsplash.com/photo-1531306914389-a3b01c3db473?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmFkdWF0aW9uJTIwYm91cXVldHxlbnwwfHx8fDE3Njk1ODI2MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graduation bouquet"
+    },
+    {
+      "id": "arreglo_templo",
+      "description": "Large flower arrangements for a church.",
+      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756ded66c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaHVyY2glMjBmbG93ZXJzfGVufDB8fHx8MTc2OTY2NzU4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "church flowers"
+    },
+    {
+      "id": "arreglo_foro",
+      "description": "Floral arrangement for a stage or forum.",
+      "imageUrl": "https://images.unsplash.com/photo-1505236858219-8359eb29e329?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGFnZSUyMGZsb3dlcnN8ZW58MHx8fHwxNzY5NjY3NTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stage flowers"
+    },
+    {
+      "id": "arreglo_desfile",
+      "description": "A parade float decorated with flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1520106212299-d99c443e4568?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJhZGUlMjBmbG9hdHxlbnwwfHx8fDE3Njk2Njc1ODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "parade float"
+    },
+    {
+      "id": "arreglo_carro",
+      "description": "A car decorated with flowers for a wedding or event.",
+      "imageUrl": "https://images.unsplash.com/photo-1567324275034-d2b3658d5513?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2FyJTIwZmxvd2Vyc3xlbnwwfHx8fDE3Njk2Njc1ODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "decorated car"
+    },
+    {
+      "id": "arreglo_especial",
+      "description": "A large, special floral structure.",
+      "imageUrl": "https://images.unsplash.com/photo-1545239705-18917849c768?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbG9yYWwlMjBpbnN0YWxsYXRpb258ZW58MHx8fHwxNzY5NjY3NTkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "floral installation"
     }
   ]
 }
