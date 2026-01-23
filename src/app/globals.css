@@ -12,39 +12,36 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer base {
   :root {
-    --background: 210 20% 98%;  /* #F8FAFC (más limpio y premium) */
-    --foreground: 222 47% 11%;  /* #0F172A (más contraste) */
+    --background: 210 17% 97%;      /* #F8F9FA - Gris Seda */
+    --foreground: 215 25% 27%;      /* #334155 - Gris Carbón */
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 215 25% 27%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 215 25% 27%;
 
-    /* Acciones principales (más fuerte) */
-    --primary: 330 81% 60%;     /* #EC4899 */
+    --primary: 330 84% 81%;         /* #F9A8D4 - Rosa Pastel */
     --primary-foreground: 0 0% 100%;
 
-    /* Secundario pastel (ok para badges/superficies) */
-    --secondary: 152 42% 64%;   /* #7bc9a5 */
-    --secondary-foreground: 166 72% 20%; /* #14532D */
+    --secondary: 271 100% 91%;      /* #E9D5FF - Lavanda */
+    --secondary-foreground: 215 25% 27%;
 
-    --muted: 220 14% 93%;       /* #E5E7EB */
-    --muted-foreground: 215 16% 47%; /* #64748B */
+    --muted: 220 14% 93%;
+    --muted-foreground: 215 16% 47%;
 
-    /* Accent menos “confetti” */
-    --accent: 270 100% 96%;     /* #F5F3FF */
-    --accent-foreground: 222 47% 11%;
+    --accent: 151 74% 83%;          /* #A7F3D0 - Verde Menta */
+    --accent-foreground: 215 25% 27%;
 
-    --destructive: 0 84% 60%;   /* #EF4444 (más estándar) */
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%; /* #22C55E */
-    --success-foreground: 210 20% 98%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 330 81% 60%;
+    --ring: 330 84% 81%;
 
     --radius: 1.5rem;
 
@@ -53,36 +50,36 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .dark {
-    --background: 222 47% 8%;   /* más profundo */
-    --foreground: 210 20% 98%;
+    --background: 215 28% 11%;      /* #111827 - Dark Charcoal */
+    --foreground: 210 17% 97%;      /* #F8F9FA - Light Gray */
 
-    --card: 222 47% 12%;
-    --card-foreground: 210 20% 98%;
+    --card: 217 33% 17%;        /* #1E293B */
+    --card-foreground: 210 17% 97%;
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 215 28% 11%;
+    --popover-foreground: 210 17% 97%;
 
-    --primary: 330 81% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 330 84% 81%;         /* #F9A8D4 */
+    --primary-foreground: 215 25% 10%; /* Dark text for light primary */
 
-    --secondary: 152 42% 64%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 271 100% 91%;      /* #E9D5FF */
+    --secondary-foreground: 215 25% 10%; /* Dark text for light secondary */
 
-    --muted: 222 47% 16%;
+    --muted: 217 33% 25%;
     --muted-foreground: 215 14% 70%;
 
-    --accent: 270 50% 18%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 151 74% 83%;          /* #A7F3D0 */
+    --accent-foreground: 215 25% 10%; /* Dark text for light accent */
 
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 17% 97%;
     
     --success: 142 61% 55%;
-    --success-foreground: 222 47% 8%;
+    --success-foreground: 215 25% 15%;
 
-    --border: 222 47% 20%;
-    --input: 222 47% 20%;
-    --ring: 330 81% 60%;
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 330 84% 81%;
 
     --radius: 1.5rem;
 
@@ -156,4 +153,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 .touch-button:active {
     transform: scale(0.97);
+}
+
+.circular-progress {
+    background: radial-gradient(closest-side, hsl(var(--card)) 82%, transparent 83% 100%),
+                conic-gradient(hsl(var(--primary)) calc(var(--progress-percent) * 1%), hsl(var(--muted)) 0);
 }

@@ -1,9 +1,11 @@
 'use client';
 
-import { motion, PanInfo } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { RecipeItem } from '@/lib/types';
 import { formatCurrency, cn } from '@/lib/utils';
-import { Trash2 } from 'lucide-react';
+import Image from 'next/image';
+import { Button } from '../ui/button';
+import { X } from 'lucide-react';
 
 interface AssistantRecipeItemProps {
   item: RecipeItem;
@@ -13,62 +15,31 @@ interface AssistantRecipeItemProps {
 export function AssistantRecipeItem({ item, onRemove }: AssistantRecipeItemProps) {
   const isBase = item.category === 'Base';
   
-  const handleDragEnd = (event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    // If dragged more than 80px to the left, remove.
-    if (info.offset.x < -80) {
-      onRemove(item.id);
-    }
-  };
-
-  const itemBgColor = isBase 
-    ? 'bg-muted' 
-    : item.category === 'Follaje' 
-      ? 'bg-secondary/20'
-      : 'bg-primary/10';
-
-  const itemBorderColor = isBase 
-    ? 'border-border'
-    : item.category === 'Follaje'
-      ? 'border-secondary/30'
-      : 'border-primary/20';
-
-  const itemTextColor = isBase
-    ? 'text-muted-foreground'
-    : item.category === 'Follaje'
-      ? 'text-secondary-foreground'
-      : 'text-primary';
-
   return (
     <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ x: "-110%", opacity: 0, height: 0, margin: 0, padding: 0, border: 0 }}
-      transition={{ type: "spring", stiffness: 400, damping: 40 }}
-      className="relative"
+      exit={{ x: "-100%", opacity: 0, transition: { duration: 0.2 } }}
+      className="relative group"
     >
-      <motion.div
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={{ left: 0.2, right: 0 }}
-        onDragEnd={handleDragEnd}
-        className={cn(
-            "relative p-4 rounded-2xl flex items-center justify-between cursor-grab active:cursor-grabbing border bg-card",
-            itemBgColor,
-            itemBorderColor
-        )}
-      >
-        <div>
-          <p className="text-sm font-bold text-foreground">{item.name}</p>
-          <p className={cn(
-            "text-[10px] font-bold uppercase",
-            itemTextColor
-            )}>
-            {isBase ? 'Base' : `${item.quantity} x ${formatCurrency(item.price)}`}
-          </p>
-        </div>
-        <p className="font-bold text-foreground">{formatCurrency(item.quantity * item.price)}</p>
-      </motion.div>
+      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-2xl border">
+          <div className="w-10 h-10 rounded-xl bg-card overflow-hidden flex-shrink-0">
+              <Image src={item.imageUrl} alt={item.name} width={40} height={40} className="w-full h-full object-cover" data-ai-hint={item.imageHint}/>
+          </div>
+          <div className="flex-grow">
+              <p className="text-[11px] font-bold text-foreground leading-tight">{item.name}</p>
+              <p className="text-[10px] font-semibold text-muted-foreground">
+                {item.quantity} u. {isBase ? '' : `× ${formatCurrency(item.price)}`}
+              </p>
+          </div>
+          <div className="text-right">
+              <p className="text-[11px] font-bold text-foreground">{formatCurrency(item.price * item.quantity)}</p>
+          </div>
+          <Button size="icon" variant="ghost" className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-destructive text-destructive-foreground opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => onRemove(item.id)}>
+            <X className="w-3 h-3" />
+          </Button>
+      </div>
     </motion.div>
   );
 }

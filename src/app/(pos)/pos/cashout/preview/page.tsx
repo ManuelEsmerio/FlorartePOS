@@ -195,20 +195,20 @@ function CashoutPreviewContent() {
                     <div className="bg-card p-8 rounded-[32px] shadow-sm border">
                         <h2 className="text-xl font-bold mb-8 text-center lg:text-left">Acciones de Exportación</h2>
                         <div className="flex flex-col gap-4">
-                            <Button onClick={handlePrint} variant="default" className="w-full font-bold py-8 px-6 rounded-3xl transition-all shadow-lg shadow-primary/20 flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
-                                <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <Button onClick={handlePrint} variant="default" className="w-full font-bold py-8 px-6 h-15 rounded-3xl transition-all shadow-lg shadow-primary/20 flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
+                                <div className="w-14 h-10 rounded-2xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <Printer className="text-3xl"/>
                                 </div>
                                 <span className="uppercase tracking-widest text-sm">Imprimir Reporte</span>
                             </Button>
-                            <Button onClick={handleDownloadPDF} variant="secondary" className="w-full text-secondary-foreground font-bold py-8 px-6 rounded-3xl transition-all shadow-lg shadow-secondary/20 flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
-                                <div className="w-14 h-14 rounded-2xl bg-white/40 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <Button onClick={handleDownloadPDF} variant="secondary" className="w-full text-secondary-foreground font-bold py-8 px-6 h-15 rounded-3xl transition-all shadow-lg shadow-secondary/20 flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
+                                <div className="w-14 h-10 rounded-2xl bg-white/40 flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <FileDown className="text-3xl"/>
                                 </div>
                                 <span className="uppercase tracking-widest text-sm">Descargar PDF</span>
                             </Button>
-                            <Button onClick={handleSendEmail} variant="outline" className="w-full font-bold py-8 px-6 rounded-3xl transition-all flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
-                                <div className="w-14 h-14 rounded-2xl bg-card shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <Button onClick={handleSendEmail} variant="outline" className="w-full font-bold py-8 px-6 h-15 rounded-3xl transition-all flex flex-col items-center justify-center gap-3 active:scale-[0.98] group">
+                                <div className="w-14 h-10 rounded-2xl bg-card shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <Mail className="text-3xl"/>
                                 </div>
                                 <span className="uppercase tracking-widest text-sm">Enviar por Correo</span>
