@@ -17,10 +17,7 @@ interface ProductGridProps {
 }
 
 const initialFilters: Filters = {
-  priceRange: [0, 5000],
-  occasions: [],
-  flowerTypes: [],
-  colors: [],
+  selectedItems: [],
 };
 
 export function ProductGrid({ activeCategory }: ProductGridProps) {
@@ -30,9 +27,14 @@ export function ProductGrid({ activeCategory }: ProductGridProps) {
   const [selectedProduct, setSelectedProduct] = useState<CatalogProduct | null>(null);
 
   const filteredProducts = catalogItems.filter(product => {
-    const categoryMatch = activeCategory === 'Todos' || product.category === activeCategory;
     const searchMatch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    return categoryMatch && searchMatch;
+
+    if (filters.selectedItems.length > 0) {
+      return searchMatch && filters.selectedItems.includes(product.name);
+    }
+    
+    const categoryMatch = activeCategory === 'Todos' || product.category === activeCategory;
+    return searchMatch && categoryMatch;
   });
 
   const handleApplyFilters = (newFilters: Filters) => {
