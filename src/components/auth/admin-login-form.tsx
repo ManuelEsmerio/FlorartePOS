@@ -47,7 +47,7 @@ export function AdminLoginForm() {
   const { toast } = useToast();
 
   const handleInput = (digit: string) => {
-    if (activeField === 'userId' && userId.length < 6) {
+    if (activeField === 'userId' && userId.length < 7) {
       setUserId(userId + digit);
     } else if (activeField === 'password' && password.length < 4) {
       setPassword(password + digit);
@@ -63,7 +63,7 @@ export function AdminLoginForm() {
   };
 
   const handleSubmit = () => {
-    if (userId.length !== 6 || password.length !== 4) {
+    if (userId.length !== 7 || password.length !== 4) {
         toast({
             variant: 'destructive',
             title: 'Datos incompletos',
@@ -107,9 +107,9 @@ export function AdminLoginForm() {
           <CardContent className="space-y-6">
             <div className="space-y-4">
               <PinInputDisplay
-                label="ID de Usuario (6 dígitos)"
+                label="ID de Usuario (7 dígitos)"
                 value={userId}
-                length={6}
+                length={7}
                 isActive={activeField === 'userId'}
                 onClick={() => setActiveField('userId')}
                 showValue={true}
