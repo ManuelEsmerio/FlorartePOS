@@ -4,8 +4,10 @@ import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/lib/cart-provider';
+import { useData } from '@/lib/data-provider';
+import { useToast } from '@/hooks/use-toast';
 import { mockStems, mockBases, mockNewExtras } from '@/lib/mock-data';
-import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem } from '@/lib/types';
+import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem, Product } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TAX_RATE } from '@/lib/constants';
@@ -13,7 +15,7 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, Sparkles, CheckCircle, MoveVertical, Filter } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, Filter } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -74,6 +76,8 @@ const AssistantSelectionCard = ({ item, onClick, isSelected }: { item: {id: stri
 export default function AssistantPage() {
     const router = useRouter();
     const { addToCart: addArrangementToCart } = useCart();
+    const { products, setProducts } = useData();
+    const { toast } = useToast();
     
     const [step, setStep] = useState(1);
     const [budget, setBudget] = useState(0);
@@ -149,7 +153,35 @@ export default function AssistantPage() {
         });
     }, []);
 
-    const handleSaveDraft = () => {
+    const handleSaveArrangement = () => {
+        const customImage = PlaceHolderImages.find(img => img.id === 'custom_arrangement')!;
+        const newProductName = `Arreglo Personalizado #${generateFolio().substring(9, 13)}`;
+
+        const newProduct: Product = {
+            id: `prod_${Date.now()}`,
+            name: newProductName,
+            price: totalCost,
+            imageUrl: customImage.imageUrl,
+            imageHint: customImage.imageHint,
+            category: 'Arreglos',
+            stock: 1,
+            status: 'active',
+            occasion: 'Personalizado',
+        };
+
+        setProducts([...products, newProduct]);
+        setIsSaveModalOpen(false);
+        
+        toast({
+            title: "Producto Guardado",
+            description: `"${newProductName}" se añadió al catálogo principal.`
+        });
+        
+        handleClearRecipe();
+        router.push('/pos');
+    };
+
+    const handleOpenSaveConfirmation = () => {
         if (combinedRecipe.length > 0) {
             setIsSaveModalOpen(true);
         }
@@ -224,7 +256,11 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
-            <SaveDraftModal isOpen={isSaveModalOpen} onOpenChange={setIsSaveModalOpen} />
+            <SaveDraftModal 
+                isOpen={isSaveModalOpen} 
+                onOpenChange={setIsSaveModalOpen}
+                onConfirm={handleSaveArrangement}
+            />
             <AssistantHelpModal isOpen={isHelpModalOpen} onOpenChange={setIsHelpModalOpen} />
             <ClearRecipeModal isOpen={isClearModalOpen} onOpenChange={setIsClearModalOpen} onConfirm={handleClearRecipe} />
             <PriceInputModal 
@@ -322,9 +358,9 @@ export default function AssistantPage() {
                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
                                 <p className="text-2xl font-black text-foreground">{formatCurrency(totalCost)}</p>
                             </div>
-                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleSaveDraft}>
+                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleOpenSaveConfirmation}>
                                 <Save className="w-4 h-4"/>
-                                Guardar Borrador
+                                Guardar
                             </Button>
                         </div>
                     </aside>
