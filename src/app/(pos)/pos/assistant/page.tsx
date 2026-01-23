@@ -359,7 +359,7 @@ export default function AssistantPage() {
                             </div>
                         )}
                         {step === 4 && (
-                        <div className="flex flex-1 overflow-hidden p-6 gap-6 items-center justify-center">
+                        <div className="flex flex-1 overflow-hidden p-6 gap-6 justify-center">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
