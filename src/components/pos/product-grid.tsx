@@ -33,7 +33,7 @@ export function ProductGrid({ activeCategory }: ProductGridProps) {
         product={selectedProduct}
       />
       <div className="p-6">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 content-start">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 content-start">
           <Link href="/pos/assistant" passHref>
             <Card className="group relative flex flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-primary/50 bg-card hover:border-primary transition-all aspect-square gap-3 shadow-modern overflow-hidden cursor-pointer h-full">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">

@@ -155,7 +155,7 @@ export default function CheckoutPage() {
 
         <section className="lg:col-span-7 bg-card rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8">
           <h2 className="text-2xl font-display mb-8">Método de Pago</h2>
-          <div className="grid grid-cols-3 gap-4 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 mb-10">
           <Button
               onClick={() => setPaymentMethod('Efectivo')}
               variant={paymentMethod === 'Efectivo' ? 'default' : 'outline'}

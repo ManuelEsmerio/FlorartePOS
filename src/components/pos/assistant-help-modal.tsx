@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -17,6 +16,7 @@ import {
   Sparkles,
   MoveVertical,
 } from 'lucide-react';
+import { Button } from '../ui/button';
 
 interface AssistantHelpModalProps {
   isOpen: boolean;
@@ -82,7 +82,7 @@ export function AssistantHelpModal({ isOpen, onOpenChange }: AssistantHelpModalP
             <Sparkles className="text-primary text-5xl" />
           </div>
         </div>
-        <div className="flex-grow p-12 grid grid-cols-3 gap-10">
+        <div className="flex-grow p-12 grid grid-cols-1 md:grid-cols-3 gap-10">
           <HelpStep
             icon={ShoppingBasket}
             step={1}

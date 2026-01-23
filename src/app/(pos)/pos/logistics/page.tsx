@@ -139,8 +139,8 @@ export default function LogisticsPage() {
           </div>
         </header>
 
-        <main className="flex flex-1 overflow-hidden p-6 gap-6">
-          <aside className="w-1/3 flex flex-col h-full">
+        <main className="flex flex-col lg:flex-row flex-1 overflow-hidden p-6 gap-6">
+          <aside className="w-full lg:w-1/3 flex flex-col h-full">
             <Card className="h-full rounded-3xl flex flex-col overflow-hidden shadow-lg border">
               <div className="bg-accent/30 p-8 text-center border-b-2 border-dashed border-accent">
                 <div className="w-20 h-20 bg-card rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
@@ -211,7 +211,7 @@ export default function LogisticsPage() {
             <Card className="flex-1 rounded-3xl p-10 shadow-sm border flex flex-col space-y-8 overflow-y-auto no-scrollbar">
                 <section className="space-y-6">
                     <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.25em]">1. Método de Logística</h3>
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <Button onClick={() => handleDeliveryMethodChange('home')} variant={deliveryMethod === 'home' ? 'default' : 'outline'} className="flex flex-col items-center justify-center gap-3 p-8 rounded-3xl h-auto text-sm transition-all">
                             <Truck className="text-5xl"/>
                             <span className="font-black uppercase tracking-widest text-center leading-tight">A Domicilio</span>
@@ -249,7 +249,7 @@ export default function LogisticsPage() {
                     </section>
                     <section className="space-y-6">
                         <h3 className="text-xs font-black text-muted-foreground uppercase tracking-[0.25em]">3. Franja Horaria</h3>
-                        <div className="grid grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <Button onClick={() => setSelectedTimeSlot('09:00 - 13:00')} variant={selectedTimeSlot === '09:00 - 13:00' ? 'secondary' : 'outline'} className="py-6 px-4 rounded-3xl font-black flex flex-col items-center justify-center gap-2 h-auto">
                                 <Sunrise className="text-3xl" />
                                 <span className="text-sm">Mañana</span>

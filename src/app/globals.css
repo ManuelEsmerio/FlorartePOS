@@ -12,36 +12,45 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer base {
   :root {
-    --background: 210 17% 97%;      /* #F8F9FA - Gris Seda */
-    --foreground: 215 25% 27%;      /* #334155 - Gris Carbón */
+    /* Base neutral (cálido, boutique, excelente para POS) */
+    --background: 30 25% 98%;       /* #FBFAF9 - Warm Porcelain */
+    --foreground: 222 47% 12%;      /* #111827 - Charcoal (alto contraste) */
 
-    --card: 0 0% 100%;
-    --card-foreground: 215 25% 27%;
+    --card: 0 0% 100%;              /* #FFFFFF */
+    --card-foreground: 222 47% 12%; /* #111827 */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 27%;
+    --popover-foreground: 222 47% 12%;
 
-    --primary: 330 84% 81%;         /* #F9A8D4 - Rosa Pastel */
-    --primary-foreground: 0 0% 100%;
+    /* Marca Florarte: rosa elegante (no chicle) */
+    --primary: 338 82% 58%;         /* #F43F8A - Raspberry Rose */
+    --primary-foreground: 0 0% 100%;/* #FFFFFF */
 
-    --secondary: 271 100% 91%;      /* #E9D5FF - Lavanda */
-    --secondary-foreground: 215 25% 27%;
+    /* Secundario lavanda sobrio (para chips/badges suaves) */
+    --secondary: 262 35% 92%;       /* #EDE9FE - Soft Lavender */
+    --secondary-foreground: 222 47% 16%; /* #1F2937 */
 
-    --muted: 220 14% 93%;
-    --muted-foreground: 215 16% 47%;
+    /* Muted neutrales para tablas/listas */
+    --muted: 210 20% 96%;           /* #F1F5F9 */
+    --muted-foreground: 215 16% 40%;/* #475569 */
 
-    --accent: 330 80% 95%;          /* #FBF0F5 - Rosa Suave (Hover) */
-    --accent-foreground: 215 25% 27%;
+    /* Accent = tint del primary (para hover/superficies) */
+    --accent: 338 80% 96%;          /* #FDF2F8 - Pink Wash */
+    --accent-foreground: 222 47% 16%; /* #1F2937 */
 
-    --destructive: 0 84% 60%;
+    /* Estados */
+    --destructive: 0 78% 56%;       /* #E11D48 - Rose Red */
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%;
+    --success: 142 70% 38%;         /* #16A34A - Green (sobrio) */
     --success-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 330 80% 88%;             /* #F8CDE4 - Rosa Sutil (Focus Ring) */
+    /* Bordes e inputs (neutros, no verdosos) */
+    --border: 220 14% 90%;          /* #E2E8F0 */
+    --input: 220 14% 90%;           /* #E2E8F0 */
+
+    /* Ring siempre alineado al primary */
+    --ring: 338 82% 70%;            /* #FB7185-ish (rose highlight) */
 
     --radius: 1.5rem;
 
@@ -50,36 +59,40 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .dark {
-    --background: 215 28% 11%;      /* #111827 - Dark Charcoal */
-    --foreground: 210 17% 97%;      /* #F8F9FA - Light Gray */
+    /* Dark cálido/neutral para POS nocturno sin fatiga */
+    --background: 222 47% 8%;       /* #0B1220 - Deep Charcoal */
+    --foreground: 210 20% 98%;      /* #F8FAFC */
 
-    --card: 217 33% 17%;        /* #1E293B */
-    --card-foreground: 210 17% 97%;
+    --card: 222 47% 11%;            /* #111827 */
+    --card-foreground: 210 20% 98%; /* #F8FAFC */
 
-    --popover: 215 28% 11%;
-    --popover-foreground: 210 17% 97%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 20% 98%;
 
-    --primary: 330 84% 81%;         /* #F9A8D4 */
-    --primary-foreground: 215 25% 10%; /* Dark text for light primary */
+    /* Primary un poco más brillante para resaltar en dark */
+    --primary: 338 85% 66%;         /* #FB7185 - Rose Punch */
+    --primary-foreground: 222 47% 10%; /* #0F172A (texto oscuro sobre rosa claro) */
 
-    --secondary: 271 100% 91%;      /* #E9D5FF */
-    --secondary-foreground: 215 25% 10%; /* Dark text for light secondary */
+    --secondary: 262 22% 20%;       /* #2A2238 - Muted Violet */
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 217 33% 25%;
-    --muted-foreground: 215 14% 70%;
+    --muted: 217 22% 18%;           /* #1F2937 */
+    --muted-foreground: 215 18% 70%;/* #94A3B8 */
 
-    --accent: 330 30% 22%;          /* #452D3A - Rosa Oscuro (Hover) */
-    --accent-foreground: 210 17% 97%;
+    /* Accent oscuro con tinte rosa, NO verde */
+    --accent: 338 30% 18%;          /* #2A1621 - Rose Charcoal */
+    --accent-foreground: 210 20% 98%;
 
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 210 17% 97%;
-    
-    --success: 142 61% 55%;
-    --success-foreground: 215 25% 15%;
+    --destructive: 0 70% 52%;       /* #DC2626 */
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 217 33% 25%;
-    --input: 217 33% 25%;
-    --ring: 330 70% 70%;             /* #E685B6 - Rosa Medio (Focus Ring) */
+    --success: 142 55% 45%;         /* #22C55E */
+    --success-foreground: 222 47% 10%;
+
+    --border: 217 22% 22%;          /* #273449 */
+    --input: 217 22% 22%;           /* #273449 */
+
+    --ring: 338 85% 66%;            /* igual al primary para consistencia */
 
     --radius: 1.5rem;
 

@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth-provider';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart2, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
+import { BarChart2, Eye, EyeOff, Lock, LogIn, Mail, Info } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
 export function AdminLoginForm() {
@@ -46,6 +46,7 @@ export function AdminLoginForm() {
             </CardContent>
         </Card>
         <Alert>
+            <Info className="h-4 w-4" />
             <AlertDescription>
               El acceso de administrador otorga control total sobre el inventario, los precios y los horarios del personal. Por favor, asegúrese de que sus credenciales de inicio de sesión se mantengan seguras.
             </AlertDescription>

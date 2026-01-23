@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, LoaderCircle, Delete } from 'lucide-react';
+import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, LoaderCircle, Trash2 } from 'lucide-react';
 import QRCode from "react-qr-code";
 import { cn } from '@/lib/utils';
 import { ShareTicketModal } from '@/components/pos/share-ticket-modal';
@@ -122,13 +122,13 @@ function ReceiptContent() {
                     <div className="flex flex-col gap-3">
                         <div className="flex gap-6 justify-between items-center">
                             <p className="text-lg font-semibold">Estado de la Venta</p>
-                            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground border border-secondary-foreground/20">
+                            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-success text-success-foreground border border-success-foreground/20">
                                 <CheckCircle size={14} />
                                 <span className="text-sm font-bold uppercase tracking-wider">Completado</span>
                             </div>
                         </div>
                         <div className="rounded-full bg-muted h-3 overflow-hidden">
-                            <div className="h-full bg-primary" style={{ width: '100%' }}></div>
+                            <div className="h-full bg-success" style={{ width: '100%' }}></div>
                         </div>
                     </div>
                 </div>
@@ -253,7 +253,7 @@ function ReceiptContent() {
                         
                         <div className="mt-4 p-6 bg-card border rounded-xl">
                             <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest mb-4">Otras Opciones</p>
-                            <div className="flex gap-4">
+                            <div className="flex flex-col sm:flex-row gap-4">
                                 <Button onClick={() => handleShareClick('email')} variant="outline" className="flex-1 flex flex-col items-center justify-center p-4 h-auto text-muted-foreground hover:text-primary">
                                     <Mail className="mb-1" />
                                     <span className="text-xs font-semibold">Email</span>

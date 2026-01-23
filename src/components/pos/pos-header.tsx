@@ -50,7 +50,7 @@ export function PosHeader({ activeCategory, setActiveCategory }: PosHeaderProps)
             </div>
             <h2 className="text-xl font-black tracking-tight">FloraPOS</h2>
           </Link>
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2 flex-wrap">
             <Button
               variant={activeCategory === 'Todos' ? 'default' : 'outline'}
               className="rounded-full text-xs font-bold"

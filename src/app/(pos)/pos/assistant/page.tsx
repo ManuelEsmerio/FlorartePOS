@@ -29,7 +29,7 @@ function StepIndicator({ number, label, status }: { number: number, label: strin
     return (
         <div className="flex flex-col items-center px-4">
             <div className={cn("w-8 h-8 rounded-full flex items-center justify-center font-bold transition-all",
-                status === 'complete' && 'bg-accent text-accent-foreground',
+                status === 'complete' && 'bg-success text-success-foreground',
                 status === 'active' && 'w-10 h-10 bg-primary text-primary-foreground shadow-lg shadow-primary/30',
                 status === 'pending' && 'border-2 border-border text-muted-foreground opacity-40'
             )}>
@@ -232,11 +232,11 @@ export default function AssistantPage() {
                     <div className="flex items-center gap-6">
                         <div className="flex items-center bg-muted p-2 rounded-2xl">
                             <StepIndicator number={1} label="Base" status={step === 1 ? 'active' : step > 1 ? 'complete' : 'pending'}/>
-                            <div className={cn("w-8 h-[2px]", step > 1 ? "bg-accent" : "bg-border")}></div>
+                            <div className={cn("w-8 h-[2px]", step > 1 ? "bg-success" : "bg-border")}></div>
                             <StepIndicator number={2} label="Flores" status={step === 2 ? 'active' : step > 2 ? 'complete' : 'pending'}/>
-                            <div className={cn("w-8 h-[2px]", step > 2 ? "bg-accent" : "bg-border")}></div>
+                            <div className={cn("w-8 h-[2px]", step > 2 ? "bg-success" : "bg-border")}></div>
                             <StepIndicator number={3} label="Extras" status={step === 3 ? 'active' : step > 3 ? 'complete' : 'pending'}/>
-                            <div className={cn("w-8 h-[2px]", step > 3 ? "bg-accent" : "bg-border")}></div>
+                            <div className={cn("w-8 h-[2px]", step > 3 ? "bg-success" : "bg-border")}></div>
                             <StepIndicator number={4} label="Total" status={step === 4 ? 'active' : 'pending'}/>
                         </div>
                         <div className="h-12 w-[1px] bg-border"></div>
@@ -335,7 +335,7 @@ export default function AssistantPage() {
                                     <h2 className="text-3xl font-black text-foreground mb-2">Paso 2: Añade Flores y Follaje</h2>
                                     <p className="text-muted-foreground font-medium">Construye tu arreglo añadiendo tallos. Usa los botones para agregar cantidades rápidamente.</p>
                                 </div>
-                                <div className="grid grid-cols-3 gap-8">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
                                 {mockStems.map(stem => (
                                     <AssistantProductCard key={stem.id} item={stem} onAdd={handleFlowerAdd} />
                                 ))}
@@ -361,7 +361,7 @@ export default function AssistantPage() {
                             </div>
                         )}
                         {step === 4 && (
-                        <div className="flex flex-1 overflow-hidden p-6 justify-center">
+                        <div className="flex flex-1 overflow-hidden justify-center p-6">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
