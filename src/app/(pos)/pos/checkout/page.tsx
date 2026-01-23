@@ -82,7 +82,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="h-screen flex flex-col transition-colors duration-300">
+    <div className="min-h-screen flex flex-col transition-colors duration-300">
       <header className="p-6 flex items-center justify-between max-w-[1600px] mx-auto w-full shrink-0">
         <div className="flex items-center gap-4">
           <Link href="/pos/logistics" passHref>
@@ -102,7 +102,7 @@ export default function CheckoutPage() {
         </div>
       </header>
 
-      <main className="max-w-[1600px] mx-auto p-6 w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch overflow-hidden">
+      <main className="max-w-[1600px] mx-auto p-6 w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <section className="lg:col-span-5 bg-card rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none p-8 flex flex-col overflow-hidden">
           <h2 className="text-2xl font-display mb-8 shrink-0">Resumen del Pedido</h2>
           <ScrollArea className="flex-1 -mx-8">

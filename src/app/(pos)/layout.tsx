@@ -7,7 +7,7 @@ export default function PosLayout({
 }) {
   return (
     <ProtectedPage allowedRoles={['staff', 'admin']}>
-      <div className="h-screen overflow-hidden bg-background">
+      <div className="bg-background">
         {children}
       </div>
     </ProtectedPage>
