@@ -125,6 +125,7 @@ export interface CashoutRecord {
   pettyCashExpenses: number;
   pettyCashItems: PettyCashItem[];
   physicalCount: number;
+  physicalCounts: Record<number, number>;
   difference: number;
   notes?: string;
 }

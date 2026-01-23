@@ -163,7 +163,7 @@ export default function CashoutPage() {
     }
     
     setIsLoading(true);
-    addCashout({
+    const newCashout = addCashout({
       staffId: user.id,
       staffName: user.name,
       terminalId: TERMINAL_ID,
@@ -171,11 +171,12 @@ export default function CashoutPage() {
       pettyCashExpenses,
       pettyCashItems,
       physicalCount,
+      physicalCounts: counts,
       difference,
       notes,
     });
     toast({ title: 'Corte de Caja Exitoso', description: 'El registro ha sido guardado.' });
-    router.push('/pos');
+    router.push(`/pos/cashout/preview?id=${newCashout.id}`);
   };
 
   const handleNoteClick = (note: string) => {

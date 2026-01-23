@@ -10,7 +10,7 @@ interface DataContextType {
   sales: Sale[];
   addSale: (sale: Omit<Sale, 'id' | 'folio' | 'date'>) => Sale;
   cashouts: CashoutRecord[];
-  addCashout: (cashout: Omit<CashoutRecord, 'id' | 'date'>) => void;
+  addCashout: (cashout: Omit<CashoutRecord, 'id' | 'date'>) => CashoutRecord;
   products: Product[];
   setProducts: (products: Product[]) => void;
   staff: Staff[];
@@ -36,13 +36,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return newSale;
   };
   
-  const addCashout = (cashoutData: Omit<CashoutRecord, 'id' | 'date'>) => {
+  const addCashout = (cashoutData: Omit<CashoutRecord, 'id' | 'date'>): CashoutRecord => {
     const newCashout: CashoutRecord = {
       ...cashoutData,
       id: `co_${Date.now()}`,
       date: new Date().toISOString(),
     };
     setCashouts([...cashouts, newCashout]);
+    return newCashout;
   };
   
   const value = {
