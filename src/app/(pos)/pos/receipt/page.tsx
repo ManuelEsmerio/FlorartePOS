@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, QrCode, LoaderCircle } from 'lucide-react';
+import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, QrCode, LoaderCircle, Delete } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ShareTicketModal } from '@/components/pos/share-ticket-modal';
 import type { Sale } from '@/lib/types';
@@ -264,7 +264,7 @@ function ReceiptContent() {
 
 export default function ReceiptPage() {
     return (
-        <main className="bg-background min-h-screen">
+        <div className="min-h-screen">
              <header className="flex items-center justify-between whitespace-nowrap border-b bg-card px-10 py-3 shadow-sm no-print">
                 <div className="flex items-center gap-4 text-foreground">
                     <Flower2 className="size-8 text-primary"/>
@@ -283,6 +283,6 @@ export default function ReceiptPage() {
              <footer className="mt-auto py-10 text-center border-t text-muted-foreground text-xs no-print">
                 <p>© {new Date().getFullYear()} FloraPOS. Sistema POS v2.4.0</p>
             </footer>
-        </main>
+        </div>
     )
 }
