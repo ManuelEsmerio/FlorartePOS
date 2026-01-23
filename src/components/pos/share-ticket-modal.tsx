@@ -100,6 +100,12 @@ export function ShareTicketModal({ isOpen, onOpenChange, mode, onSend }: ShareTi
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-0 rounded-[32px] border-none shadow-2xl">
+        <DialogHeader className="sr-only">
+          <DialogTitle>Enviar Ticket por WhatsApp</DialogTitle>
+          <DialogDescription>
+            Ingresa el número de teléfono del cliente para enviar el ticket de compra a través de WhatsApp.
+          </DialogDescription>
+        </DialogHeader>
         <div className="p-8 pb-4 flex justify-between items-start">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-primary/15 flex items-center justify-center">
