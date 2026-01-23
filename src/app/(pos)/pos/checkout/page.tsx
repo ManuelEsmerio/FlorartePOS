@@ -11,7 +11,7 @@ import { formatCurrency, cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { TERMINAL_ID } from '@/lib/constants';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User } from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User, LoaderCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
@@ -25,6 +25,7 @@ export default function CheckoutPage() {
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Efectivo');
   const [cashReceived, setCashReceived] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   const change = useMemo(() => {
     const received = parseFloat(cashReceived) || 0;
@@ -45,6 +46,8 @@ export default function CheckoutPage() {
   const quickCashValues = [20, 50, 100, 200, 500, 1000];
 
   const handleCompleteSale = () => {
+    if (isLoading) return;
+    
     if (items.length === 0) {
       toast({ variant: 'destructive', title: 'Error', description: 'El ticket está vacío.' });
       return;
@@ -57,6 +60,8 @@ export default function CheckoutPage() {
         toast({ variant: 'destructive', title: 'Monto insuficiente', description: 'El efectivo recibido es menor que el total.' });
         return;
     }
+
+    setIsLoading(true);
 
     const sale = addSale({
       items,
@@ -243,9 +248,18 @@ export default function CheckoutPage() {
             </div>
           )}
 
-          <Button onClick={handleCompleteSale} className="w-full mt-12 py-8 rounded-2xl text-2xl font-bold shadow-xl shadow-primary/30 transition-all flex items-center justify-center gap-4 h-auto">
-            <span>Completar Venta</span>
-            <CheckCircle className="text-3xl"/>
+          <Button onClick={handleCompleteSale} disabled={isLoading} className="w-full mt-12 py-8 rounded-2xl text-2xl font-bold shadow-xl shadow-primary/30 transition-all flex items-center justify-center gap-4 h-auto">
+            {isLoading ? (
+                <>
+                    <LoaderCircle className="text-3xl animate-spin" />
+                    <span>Procesando...</span>
+                </>
+            ) : (
+                <>
+                    <span>Completar Venta</span>
+                    <CheckCircle className="text-3xl"/>
+                </>
+            )}
           </Button>
         </section>
       </main>

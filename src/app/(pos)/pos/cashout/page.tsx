@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { PettyCashForm } from './petty-cash-form';
-import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle, ArrowLeft, Trash2 } from 'lucide-react';
+import { Clock, Printer, Wallet, CreditCard, Receipt, Banknote, Minus, Plus, CheckCircle, Lock, PlusCircle, AlertTriangle, ArrowLeft, Trash2, LoaderCircle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -105,6 +105,7 @@ export default function CashoutPage() {
   const [isPettyCashFormOpen, setIsPettyCashFormOpen] = useState(false);
   const [isConfirmCloseOpen, setIsConfirmCloseOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<PettyCashItem | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const salesToday = sales.filter(sale => new Date(sale.date).toDateString() === new Date().toDateString());
 
@@ -154,10 +155,14 @@ export default function CashoutPage() {
 
 
   const handleFinalize = () => {
+    if (isLoading) return;
+    
     if (!user || (user.type !== 'staff' && user.type !== 'admin')) {
       toast({ variant: 'destructive', title: 'Error', description: 'Usuario no autorizado.' });
       return;
     }
+    
+    setIsLoading(true);
     addCashout({
       staffId: user.id,
       staffName: user.name,
@@ -210,8 +215,11 @@ export default function CashoutPage() {
                 </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-                <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={handleFinalize}>Confirmar Cierre</AlertDialogAction>
+                <AlertDialogCancel disabled={isLoading}>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleFinalize} disabled={isLoading}>
+                    {isLoading && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
+                    {isLoading ? 'Confirmando...' : 'Confirmar Cierre'}
+                </AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -375,8 +383,16 @@ export default function CashoutPage() {
           </div>
 
           <div className="flex flex-col items-center gap-6 max-w-2xl mx-auto no-print">
-            <Button className="w-full h-24 rounded-card text-3xl font-black shadow-xl shadow-primary/30" onClick={() => setIsConfirmCloseOpen(true)}>
-                <Lock className="mr-5 size-8"/> Finalizar Cierre de Turno
+            <Button disabled={isLoading} className="w-full h-24 rounded-card text-3xl font-black shadow-xl shadow-primary/30" onClick={() => setIsConfirmCloseOpen(true)}>
+                {isLoading ? (
+                    <>
+                        <LoaderCircle className="mr-5 size-8 animate-spin"/> Finalizando...
+                    </>
+                ) : (
+                    <>
+                        <Lock className="mr-5 size-8"/> Finalizar Cierre de Turno
+                    </>
+                )}
             </Button>
             <p className="text-[10px] text-muted-foreground text-center px-12 leading-loose font-bold uppercase tracking-widest">
                 Al cerrar la caja se generará un reporte digital PDF y se enviará al correo de gerencia automáticamente. Esta operación es irreversible.

@@ -79,7 +79,7 @@ function ReceiptContent() {
                                                 <td className="py-3 text-left leading-tight">
                                                     {item.product.name}
                                                     {('isCustom' in item.product && item.product.isCustom && item.product.notes) && (
-                                                        <br /><span className="text-[10px] text-muted-foreground">{item.product.notes}</span>
+                                                        <><br /><span className="text-[10px] text-muted-foreground">{item.product.notes}</span></>
                                                     )}
                                                 </td>
                                                 <td className="py-3 text-center">{item.quantity}</td>
@@ -191,7 +191,12 @@ export default function ReceiptPage() {
                 </div>
                 {/* Potentially add a dark mode toggle or user menu here if needed */}
             </header>
-            <Suspense fallback={<div className="p-8 text-center">Cargando recibo...</div>}>
+            <Suspense fallback={
+                <div className="flex h-[80vh] w-full flex-col items-center justify-center bg-background text-center">
+                    <LoaderCircle className="mb-4 h-12 w-12 animate-spin text-primary" />
+                    <p className="text-muted-foreground">Generando ticket...</p>
+                </div>
+            }>
                 <ReceiptContent />
             </Suspense>
              <footer className="mt-auto py-10 text-center border-t text-muted-foreground text-xs no-print">
