@@ -92,8 +92,8 @@ export const mockStaff: Staff[] = [
 
 export const mockAdmin = {
     id: 'admin_01',
-    email: 'admin@florarte.com',
-    password: 'password',
+    userId: '123456',
+    password: '1234',
     name: 'Admin Florarte',
     ...getImageData('avatar_admin')
 };

@@ -2,104 +2,132 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth-provider';
 import { useToast } from '@/hooks/use-toast';
-import { BarChart2, Eye, EyeOff, Lock, LogIn, Mail, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
+import { PinPad } from './pin-pad';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
+const PinInputDisplay = ({ label, value, length, isActive, onClick, showValue = false }: { label: string, value: string, length: number, isActive: boolean, onClick: () => void, showValue?: boolean }) => {
+  const displayChars = Array.from({ length });
+  const valueChars = value.split('');
+
+  return (
+    <div onClick={onClick} className={cn("cursor-pointer rounded-2xl border-2 p-4 transition-all", isActive ? "border-primary bg-primary/5" : "border-input bg-card hover:bg-muted/50")}>
+      <Label className="text-xs uppercase font-semibold text-muted-foreground">{label}</Label>
+      <div className="flex items-center justify-center gap-2 h-12">
+        {displayChars.map((_, index) => (
+          <div key={index} className="flex-1 flex items-center justify-center">
+            {index < valueChars.length ? (
+              showValue ? (
+                <span className="text-3xl font-mono font-bold">{valueChars[index]}</span>
+              ) : (
+                <div className="h-4 w-4 rounded-full bg-foreground" />
+              )
+            ) : (
+              <div className="h-1 w-4 rounded-full bg-input" />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
 export function AdminLoginForm() {
-  const [email, setEmail] = useState('');
+  const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [activeField, setActiveField] = useState<'userId' | 'password'>('userId');
+
   const { loginAdmin } = useAuth();
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const success = loginAdmin(email, password);
+  const handleInput = (digit: string) => {
+    if (activeField === 'userId' && userId.length < 6) {
+      setUserId(userId + digit);
+    } else if (activeField === 'password' && password.length < 4) {
+      setPassword(password + digit);
+    }
+  };
+
+  const handleDelete = () => {
+    if (activeField === 'userId') {
+      setUserId(userId.slice(0, -1));
+    } else {
+      setPassword(password.slice(0, -1));
+    }
+  };
+
+  const handleSubmit = () => {
+    if (userId.length !== 6 || password.length !== 4) {
+        toast({
+            variant: 'destructive',
+            title: 'Datos incompletos',
+            description: 'Por favor, introduce un ID y PIN válidos.',
+        });
+        return;
+    }
+    const success = loginAdmin(userId, password);
     if (!success) {
       toast({
         variant: 'destructive',
         title: 'Error de autenticación',
-        description: 'El correo o la contraseña son incorrectos.',
+        description: 'El ID de usuario o el PIN son incorrectos.',
       });
+      setUserId('');
+      setPassword('');
+      setActiveField('userId');
     }
   };
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-      <div className="space-y-6">
-        <div className="space-y-2">
-          <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Portal de Gestión</p>
-          <h2 className="font-display text-5xl">Bienvenido de nuevo a la Oficina.</h2>
+        <div className="hidden md:block space-y-6">
+            <div className="space-y-2">
+                <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Portal de Gestión</p>
+                <h2 className="font-display text-5xl">Bienvenido de nuevo a la Oficina.</h2>
+            </div>
+             <Alert>
+                <Info className="h-4 w-4" />
+                <AlertDescription>
+                El acceso de administrador otorga control total sobre el inventario, el personal y los reportes. Utiliza el teclado numérico para un acceso seguro.
+                </AlertDescription>
+            </Alert>
         </div>
-        <Card>
-            <CardContent className="p-4 flex items-center gap-4">
-                <div className="p-3 bg-primary/10 rounded-lg"><BarChart2 className="h-6 w-6 text-primary"/></div>
-                <div>
-                    <p className="font-semibold">Análisis en Tiempo Real</p>
-                    <p className="text-sm text-muted-foreground">Ver tendencias de ventas y rendimiento de la tienda.</p>
-                </div>
-            </CardContent>
-        </Card>
-        <Alert>
-            <Info className="h-4 w-4" />
-            <AlertDescription>
-              El acceso de administrador otorga control total sobre el inventario, los precios y los horarios del personal. Por favor, asegúrese de que sus credenciales de inicio de sesión se mantengan seguras.
-            </AlertDescription>
-        </Alert>
-      </div>
 
-      <Card className="w-full max-w-md mx-auto">
+      <Card className="w-full max-w-sm mx-auto">
           <CardHeader className="text-center">
               <CardTitle className="font-display text-3xl">Acceso de Admin</CardTitle>
-              <CardDescription>Ingresa tus credenciales para gestionar FloraPOS.</CardDescription>
+              <CardDescription>Introduce tu ID de usuario y tu PIN.</CardDescription>
           </CardHeader>
-          <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="space-y-2">
-                      <Label htmlFor="email" className="text-xs uppercase font-semibold text-muted-foreground">ID de Usuario o Email</Label>
-                      <div className="relative">
-                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input
-                              id="email"
-                              type="email"
-                              placeholder="admin@florarte.com"
-                              required
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              className="pl-10 h-12"
-                          />
-                      </div>
-                  </div>
-                  <div className="space-y-2">
-                      <Label htmlFor="password">Contraseña</Label>
-                      <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input
-                              id="password"
-                              type={showPassword ? "text" : "password"}
-                              required
-                              value={password}
-                              onChange={(e) => setPassword(e.target.value)}
-                              className="pl-10 h-12"
-                          />
-                          <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-9 w-9" onClick={() => setShowPassword(!showPassword)}>
-                              {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                          </Button>
-                      </div>
-                       <div className="text-right">
-                          <Button variant="link" type="button" className="text-xs h-auto p-0">¿Olvidaste tu contraseña?</Button>
-                      </div>
-                  </div>
-                  <Button type="submit" className="w-full" size="lg">
-                      <LogIn className="mr-2 h-5 w-5"/>
-                      Inicio de Sesión Seguro
-                  </Button>
-              </form>
+          <CardContent className="space-y-6">
+            <div className="space-y-4">
+              <PinInputDisplay
+                label="ID de Usuario (6 dígitos)"
+                value={userId}
+                length={6}
+                isActive={activeField === 'userId'}
+                onClick={() => setActiveField('userId')}
+                showValue={true}
+              />
+              <PinInputDisplay
+                label="PIN (4 dígitos)"
+                value={password}
+                length={4}
+                isActive={activeField === 'password'}
+                onClick={() => setActiveField('password')}
+              />
+            </div>
+
+            <PinPad
+                onInput={handleInput}
+                onDelete={handleDelete}
+                onEnter={handleSubmit}
+            />
           </CardContent>
       </Card>
     </div>

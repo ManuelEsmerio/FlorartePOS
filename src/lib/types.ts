@@ -86,7 +86,7 @@ export interface Staff {
 
 export interface Admin {
   id: string;
-  email: string;
+  userId: string;
   name: string;
   avatarUrl: string;
   imageHint: string;

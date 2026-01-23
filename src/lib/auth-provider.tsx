@@ -9,7 +9,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   login: (pin: string) => Staff | null;
-  loginAdmin: (email: string, pass: string) => boolean;
+  loginAdmin: (userId: string, pass: string) => boolean;
   logout: () => void;
 }
 
@@ -47,8 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null;
   };
 
-  const loginAdmin = (email: string, pass: string): boolean => {
-    if (email === mockAdmin.email && pass === mockAdmin.password) {
+  const loginAdmin = (userId: string, pass: string): boolean => {
+    if (userId === mockAdmin.userId && pass === mockAdmin.password) {
       const { password, ...adminToStore } = mockAdmin;
       const loggedInUser: User = { ...adminToStore, type: 'admin' };
       localStorage.setItem('flora-pos-user', JSON.stringify(loggedInUser));
