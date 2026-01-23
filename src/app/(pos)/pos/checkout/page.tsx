@@ -147,7 +147,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
               ))}
-              <Link href="/pos" passHref>
+              <Link href="/pos" className="flex flex-col justify-between" passHref>
                   <div className="border-2 border-dashed rounded-2xl p-6 flex flex-col items-center justify-center text-muted-foreground hover:border-primary hover:text-primary transition-colors cursor-pointer">
                       <Plus className="text-4xl mb-2" />
                       <p className="font-medium">Agregar más productos</p>
