@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,6 +27,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import useLocalStorage from '@/hooks/use-local-storage';
+import { QuantityModal } from '@/components/pos/quantity-modal';
 
 
 const denominations = [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5];
@@ -57,30 +59,22 @@ function KpiCard({ title, value, icon: Icon }: KpiCardProps) {
 interface DenominationRowProps {
     denom: number;
     count: number;
-    onCountChange: (denom: number, newCount: number) => void;
     onIncrement: (denom: number, change: number) => void;
+    onCountClick: (denom: number) => void;
 }
 
-function DenominationRow({ denom, count, onCountChange, onIncrement }: DenominationRowProps) {
-    const handleManualChange = (value: string) => {
-        const newCount = parseInt(value, 10);
-        if (!isNaN(newCount) && newCount >= 0) {
-            onCountChange(denom, newCount);
-        } else if (value === '') {
-            onCountChange(denom, 0);
-        }
-    };
+function DenominationRow({ denom, count, onIncrement, onCountClick }: DenominationRowProps) {
     return (
         <div className="flex items-center justify-between group">
             <span className="text-xl font-bold w-24">{denom >=1 ? formatCurrency(denom) : `${denom*100} Centavos`}</span>
             <div className="flex items-center bg-muted/50 rounded-2xl p-1.5 border">
                 <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-destructive/10 text-destructive-foreground hover:bg-destructive/20" onClick={() => onIncrement(denom, -1)}><Minus/></Button>
-                 <input
-                    type="number"
-                    value={count}
-                    onChange={(e) => handleManualChange(e.target.value)}
-                    className="w-16 text-2xl font-bold text-center bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                 />
+                 <div
+                    onClick={() => onCountClick(denom)}
+                    className="w-16 text-2xl font-bold text-center bg-transparent cursor-pointer flex items-center justify-center"
+                 >
+                    {count}
+                 </div>
                 <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-secondary/20 text-secondary-foreground hover:bg-secondary/30" onClick={() => onIncrement(denom, 1)}><Plus/></Button>
             </div>
             <span className={cn("text-lg font-mono font-bold w-24 text-right", count > 0 ? 'text-foreground' : 'text-muted-foreground/50')}>{formatCurrency(denom * count)}</span>
@@ -93,15 +87,17 @@ export default function CashoutPage() {
   const { user } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const [notes, setNotes] = useState('');
-  const [counts, setCounts] = useState<Record<number, number>>(
-    denominations.reduce((acc, d) => ({ ...acc, [d]: 0 }), {})
-  );
-  const [pettyCashItems, setPettyCashItems] = useState<PettyCashItem[]>([]);
+  
+  const initialCounts = denominations.reduce((acc, d) => ({ ...acc, [d]: 0 }), {});
+  const [notes, setNotes] = useLocalStorage('cashout_notes', '');
+  const [counts, setCounts] = useLocalStorage<Record<number, number>>('cashout_counts', initialCounts);
+  const [pettyCashItems, setPettyCashItems] = useLocalStorage<PettyCashItem[]>('cashout_petty_cash', []);
+
   const [isPettyCashFormOpen, setIsPettyCashFormOpen] = useState(false);
   const [isConfirmCloseOpen, setIsConfirmCloseOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<PettyCashItem | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [editingDenom, setEditingDenom] = useState<number | null>(null);
 
   const salesToday = sales.filter(sale => new Date(sale.date).toDateString() === new Date().toDateString());
 
@@ -136,12 +132,24 @@ export default function CashoutPage() {
       [denom]: Math.max(0, (prev[denom] || 0) + change),
     }));
   };
+
   const handleCountChange = (denom: number, newCount: number) => {
     setCounts(prev => ({
       ...prev,
       [denom]: newCount,
     }));
   };
+
+  const handleOpenCountModal = (denom: number) => {
+    setEditingDenom(denom);
+  };
+  
+  const handleSaveCount = (quantity: number) => {
+    if (editingDenom !== null) {
+        handleCountChange(editingDenom, quantity);
+    }
+    setEditingDenom(null);
+  }
   
   const handleSavePettyCash = (item: PettyCashItem) => {
     setPettyCashItems(prev => [...prev, item]);
@@ -154,7 +162,6 @@ export default function CashoutPage() {
     toast({ title: 'Salida eliminada', description: `El gasto por "${itemToDelete.concept}" ha sido eliminado.`});
     setItemToDelete(null);
   };
-
 
   const handleFinalize = () => {
     if (isLoading) return;
@@ -177,6 +184,12 @@ export default function CashoutPage() {
       difference,
       notes,
     });
+    
+    // Clear local storage after successful cashout
+    setNotes('');
+    setCounts(initialCounts);
+    setPettyCashItems([]);
+
     toast({ title: 'Corte de Caja Exitoso', description: 'El registro ha sido guardado.' });
     router.push(`/pos/cashout/preview?id=${newCashout.id}`);
   };
@@ -238,6 +251,13 @@ export default function CashoutPage() {
 
   return (
     <>
+      <QuantityModal
+        isOpen={editingDenom !== null}
+        onOpenChange={() => setEditingDenom(null)}
+        onSave={handleSaveCount}
+        title={`Cantidad para ${editingDenom !== null ? (editingDenom >= 1 ? formatCurrency(editingDenom) : `${editingDenom*100} Centavos`) : ''}`}
+        initialValue={editingDenom !== null ? counts[editingDenom] : 0}
+      />
       <PettyCashForm 
         isOpen={isPettyCashFormOpen}
         onOpenChange={setIsPettyCashFormOpen}
@@ -341,11 +361,11 @@ export default function CashoutPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
                     <div className="space-y-5">
                       <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Billetes</h3>
-                      {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountChange={handleCountChange} />)}
+                      {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountClick={handleOpenCountModal} />)}
                     </div>
                     <div className="space-y-5">
                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Monedas y Otros</h3>
-                       {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountChange={handleCountChange} />)}
+                       {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountClick={handleOpenCountModal} />)}
                     </div>
                   </div>
                 </div>
@@ -464,3 +484,5 @@ export default function CashoutPage() {
     </>
   );
 }
+
+    
