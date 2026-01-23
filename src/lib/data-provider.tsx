@@ -3,7 +3,7 @@
 import { createContext, useContext, ReactNode, useState } from 'react';
 import type { Sale, CashoutRecord, Product, Staff, PettyCashItem } from './types';
 import useLocalStorage from '@/hooks/use-local-storage';
-import { mockProducts, mockStaff } from './mock-data';
+import { detailedMockProducts, mockStaff } from './mock-data';
 import { generateFolio } from './utils';
 
 interface DataContextType {
@@ -22,7 +22,7 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 export function DataProvider({ children }: { children: ReactNode }) {
   const [sales, setSales] = useLocalStorage<Sale[]>('flora-pos-sales', []);
   const [cashouts, setCashouts] = useLocalStorage<CashoutRecord[]>('flora-pos-cashouts', []);
-  const [products, setProducts] = useState<Product[]>(mockProducts);
+  const [products, setProducts] = useState<Product[]>(detailedMockProducts);
   const [staff, setStaff] = useState<Staff[]>(mockStaff);
 
   const addSale = (saleData: Omit<Sale, 'id' | 'folio' | 'date'>): Sale => {

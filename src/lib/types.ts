@@ -10,6 +10,14 @@ export interface Product {
   status: 'active' | 'inactive';
 }
 
+export interface CatalogProduct {
+  id: string;
+  name: string;
+  imageUrl: string;
+  imageHint: string;
+  category: string;
+}
+
 export interface FlowerStem {
   id: string;
   name: string;
