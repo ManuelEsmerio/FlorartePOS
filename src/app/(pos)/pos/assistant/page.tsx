@@ -96,6 +96,7 @@ export default function AssistantPage() {
     const [isClearModalOpen, setIsClearModalOpen] = useState(false);
     const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+    const [isSaveDraftConfirmOpen, setIsSaveDraftConfirmOpen] = useState(false);
     const [activeFilters, setActiveFilters] = useState<string[]>([]);
     
     const [isContinueDraftModalOpen, setIsContinueDraftModalOpen] = useState(false);
@@ -143,7 +144,7 @@ export default function AssistantPage() {
         setDraftToLoad(null);
     };
     
-    const handleSaveDraft = () => {
+    const handleConfirmSaveDraft = () => {
         if (!user) {
             toast({
                 variant: 'destructive',
@@ -160,6 +161,8 @@ export default function AssistantPage() {
             title: 'Borrador guardado',
             description: 'Tu arreglo ha sido guardado para continuar más tarde.'
         });
+        setIsSaveDraftConfirmOpen(false);
+        router.push('/pos');
     };
 
     const handleRemoveFromRecipe = useCallback((id: string) => {
@@ -291,6 +294,33 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
+             <AlertDialog open={isSaveDraftConfirmOpen} onOpenChange={setIsSaveDraftConfirmOpen}>
+                <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+                    <AlertDialogHeader className="items-center">
+                        <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mb-8">
+                            <Save className="text-primary text-5xl" />
+                        </div>
+                        <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                            ¿Guardar Borrador y Salir?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
+                            Tu progreso se guardará para que puedas continuar más tarde. Serás redirigido a la pantalla de ventas.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <div className="grid grid-cols-2 gap-6 w-full">
+                        <AlertDialogCancel asChild>
+                            <Button variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border">
+                                Cancelar
+                            </Button>
+                        </AlertDialogCancel>
+                        <AlertDialogAction asChild>
+                            <Button onClick={handleConfirmSaveDraft} className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-primary/30">
+                                Guardar y Salir
+                            </Button>
+                        </AlertDialogAction>
+                    </div>
+                </AlertDialogContent>
+            </AlertDialog>
             <AlertDialog open={isContinueDraftModalOpen} onOpenChange={setIsContinueDraftModalOpen}>
                 <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
                     <AlertDialogHeader className="items-center">
@@ -415,13 +445,13 @@ export default function AssistantPage() {
                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
                                 <p className="text-2xl font-black text-foreground">{formatCurrency(totalCost)}</p>
                             </div>
-                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleSaveDraft}>
+                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={() => setIsSaveDraftConfirmOpen(true)}>
                                 <Save className="w-4 h-4"/>
                                 Guardar
                             </Button>
                         </div>
                     </aside>
-                    <main className="flex-grow flex flex-col p-8 overflow-hidden bg-background">
+                    <main className="flex-grow flex flex-col p-8 bg-background">
                          {step === 1 && (
                              <div className="p-8 h-full overflow-y-auto no-scrollbar">
                                 <div className="mb-8">
@@ -493,7 +523,7 @@ export default function AssistantPage() {
                             </div>
                         )}
                         {step === 4 && (
-                        <div className="flex flex-1 justify-center p-6">
+                        <div className="flex flex-1 justify-center items-stretch p-6">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
