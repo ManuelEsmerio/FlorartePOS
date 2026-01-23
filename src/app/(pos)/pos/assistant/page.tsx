@@ -219,7 +219,12 @@ export default function AssistantPage() {
                                 <div className="absolute inset-4 bg-card rounded-full flex flex-col items-center justify-center shadow-soft cursor-pointer">
                                     <span className="text-[10px] font-bold text-muted-foreground">TOTAL</span>
                                     <span className="text-3xl font-black text-foreground">{formatCurrency(totalCost)}</span>
-                                    {budget > 0 && <span className="text-[10px] font-bold text-primary mt-1 font-bold">{budgetUsage.toFixed(0)}% del límite</span>}
+                                    {budget > 0 && (
+                                        <>
+                                            <span className="text-sm font-bold text-muted-foreground -mt-1">de {formatCurrency(budget)}</span>
+                                            <span className="text-[10px] font-bold text-primary mt-2">{budgetUsage.toFixed(0)}% del límite</span>
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         </div>
