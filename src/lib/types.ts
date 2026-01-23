@@ -137,3 +137,9 @@ export interface CashoutRecord {
   difference: number;
   notes?: string;
 }
+
+export interface ArrangementDraft {
+  baseItem: RecipeItem | null;
+  flowerItems: RecipeItem[];
+  extraItems: RecipeItem[];
+}

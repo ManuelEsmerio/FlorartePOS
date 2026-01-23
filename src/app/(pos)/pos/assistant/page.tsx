@@ -1,13 +1,14 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCart } from '@/lib/cart-provider';
 import { useData } from '@/lib/data-provider';
+import { useAuth } from '@/lib/auth-provider';
 import { useToast } from '@/hooks/use-toast';
 import { mockStems, mockBases, mockNewExtras } from '@/lib/mock-data';
-import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem, Product } from '@/lib/types';
+import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem, Product, ArrangementDraft } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TAX_RATE } from '@/lib/constants';
@@ -15,13 +16,21 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, Filter, Package } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, Filter, Package, FileEdit } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
 import { AssistantRecipeItem } from '@/components/pos/assistant-recipe-item';
 import { AssistantProductCard } from '@/components/pos/assistant-product-card';
-import { SaveDraftModal } from '@/components/pos/save-draft-modal';
 import { AssistantHelpModal } from '@/components/pos/assistant-help-modal';
 import { ClearRecipeModal } from '@/components/pos/clear-recipe-modal';
 import { PriceInputModal } from '@/components/pos/price-input-modal';
@@ -76,19 +85,21 @@ const AssistantSelectionCard = ({ item, onClick, isSelected }: { item: {id: stri
 export default function AssistantPage() {
     const router = useRouter();
     const { addToCart: addArrangementToCart } = useCart();
-    const { products, setProducts } = useData();
+    const { user } = useAuth();
     const { toast } = useToast();
     
     const [step, setStep] = useState(1);
     const [budget, setBudget] = useState(0);
     
     const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
-    const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
     const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
     const [isClearModalOpen, setIsClearModalOpen] = useState(false);
     const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
     const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
     const [activeFilters, setActiveFilters] = useState<string[]>([]);
+    
+    const [isContinueDraftModalOpen, setIsContinueDraftModalOpen] = useState(false);
+    const [draftToLoad, setDraftToLoad] = useState<ArrangementDraft | null>(null);
 
     const [baseItem, setBaseItem] = useState<RecipeItem | null>(null);
     const [flowerItems, setFlowerItems] = useState<RecipeItem[]>([]);
@@ -96,6 +107,60 @@ export default function AssistantPage() {
     
     const [itemForPricing, setItemForPricing] = useState<{ id: string; name: string; type: 'Base' | 'Extra'; imageUrl: string; imageHint: string; category: string; } | null>(null);
 
+    useEffect(() => {
+        if (user) {
+            const draftKey = `assistant-draft-${user.id}`;
+            const savedDraft = localStorage.getItem(draftKey);
+            if (savedDraft) {
+                const draft: ArrangementDraft = JSON.parse(savedDraft);
+                if (draft.baseItem || draft.flowerItems.length > 0 || draft.extraItems.length > 0) {
+                    setDraftToLoad(draft);
+                    setIsContinueDraftModalOpen(true);
+                }
+            }
+        }
+    }, [user]);
+
+    const handleContinueDraft = () => {
+        if (draftToLoad && user) {
+            setBaseItem(draftToLoad.baseItem);
+            setFlowerItems(draftToLoad.flowerItems);
+            setExtraItems(draftToLoad.extraItems);
+            
+            const draftKey = `assistant-draft-${user.id}`;
+            localStorage.removeItem(draftKey);
+        }
+        setIsContinueDraftModalOpen(false);
+        setDraftToLoad(null);
+    };
+
+    const handleStartNewDraft = () => {
+        if (user) {
+            const draftKey = `assistant-draft-${user.id}`;
+            localStorage.removeItem(draftKey);
+        }
+        setIsContinueDraftModalOpen(false);
+        setDraftToLoad(null);
+    };
+    
+    const handleSaveDraft = () => {
+        if (!user) {
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'Debes iniciar sesión para guardar un borrador.'
+            });
+            return;
+        }
+
+        const draft: ArrangementDraft = { baseItem, flowerItems, extraItems };
+        const draftKey = `assistant-draft-${user.id}`;
+        localStorage.setItem(draftKey, JSON.stringify(draft));
+        toast({
+            title: 'Borrador guardado',
+            description: 'Tu arreglo ha sido guardado para continuar más tarde.'
+        });
+    };
 
     const handleRemoveFromRecipe = useCallback((id: string) => {
         if (baseItem?.id === id) setBaseItem(null);
@@ -153,41 +218,6 @@ export default function AssistantPage() {
         });
     }, []);
 
-    const handleSaveArrangement = () => {
-        const customImage = PlaceHolderImages.find(img => img.id === 'custom_arrangement')!;
-        const newProductName = `Arreglo Personalizado #${generateFolio().substring(9, 13)}`;
-
-        const newProduct: Product = {
-            id: `prod_${Date.now()}`,
-            name: newProductName,
-            price: totalCost,
-            imageUrl: customImage.imageUrl,
-            imageHint: customImage.imageHint,
-            category: 'Arreglos',
-            stock: 1,
-            status: 'active',
-            occasion: 'Personalizado',
-        };
-
-        setProducts([...products, newProduct]);
-        setIsSaveModalOpen(false);
-        
-        toast({
-            title: "Producto Guardado",
-            description: `"${newProductName}" se añadió al catálogo principal.`
-        });
-        
-        handleClearRecipe();
-        router.push('/pos');
-    };
-
-    const handleOpenSaveConfirmation = () => {
-        if (combinedRecipe.length > 0) {
-            setIsSaveModalOpen(true);
-        }
-    };
-
-
     const combinedRecipe = useMemo(() => {
       const allItems = [];
       if (baseItem) allItems.push(baseItem);
@@ -206,6 +236,11 @@ export default function AssistantPage() {
 
     const handleContinueToPayment = () => {
         if (combinedRecipe.length === 0) return;
+
+        if (user) {
+            const draftKey = `assistant-draft-${user.id}`;
+            localStorage.removeItem(draftKey);
+        }
 
         const customImage = PlaceHolderImages.find(img => img.id === 'custom_arrangement')!;
 
@@ -256,11 +291,33 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
-            <SaveDraftModal 
-                isOpen={isSaveModalOpen} 
-                onOpenChange={setIsSaveModalOpen}
-                onConfirm={handleSaveArrangement}
-            />
+            <AlertDialog open={isContinueDraftModalOpen} onOpenChange={setIsContinueDraftModalOpen}>
+                <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+                    <AlertDialogHeader className="items-center">
+                        <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mb-8">
+                            <FileEdit className="text-primary text-5xl" />
+                        </div>
+                        <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                            ¿Continuar Edición?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
+                            Encontramos un arreglo sin terminar. ¿Deseas continuar donde lo dejaste o empezar uno nuevo?
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <div className="grid grid-cols-2 gap-6 w-full">
+                        <AlertDialogCancel asChild>
+                            <Button onClick={handleStartNewDraft} variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border">
+                                Nuevo Arreglo
+                            </Button>
+                        </AlertDialogCancel>
+                        <AlertDialogAction asChild>
+                            <Button onClick={handleContinueDraft} className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-primary/30">
+                                Sí, Continuar
+                            </Button>
+                        </AlertDialogAction>
+                    </div>
+                </AlertDialogContent>
+            </AlertDialog>
             <AssistantHelpModal isOpen={isHelpModalOpen} onOpenChange={setIsHelpModalOpen} />
             <ClearRecipeModal isOpen={isClearModalOpen} onOpenChange={setIsClearModalOpen} onConfirm={handleClearRecipe} />
             <PriceInputModal 
@@ -358,7 +415,7 @@ export default function AssistantPage() {
                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
                                 <p className="text-2xl font-black text-foreground">{formatCurrency(totalCost)}</p>
                             </div>
-                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleOpenSaveConfirmation}>
+                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleSaveDraft}>
                                 <Save className="w-4 h-4"/>
                                 Guardar
                             </Button>
