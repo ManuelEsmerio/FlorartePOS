@@ -200,6 +200,10 @@ export default function CashoutPage() {
   
   const now = new Date();
 
+  const handlePreview = () => {
+    window.print();
+  };
+
   return (
     <>
       <PettyCashForm 
@@ -256,7 +260,7 @@ export default function CashoutPage() {
                 <ArrowLeft className="mr-2" />
                 Volver a TPV
               </Button>
-              <Button variant="outline" className="h-auto px-8 py-4 rounded-card text-sm font-bold shadow-sm" onClick={() => window.print()}>
+              <Button variant="outline" className="h-auto px-8 py-4 rounded-card text-sm font-bold shadow-sm" onClick={handlePreview}>
                 <Printer className="mr-2" />
                 Vista Previa
               </Button>
