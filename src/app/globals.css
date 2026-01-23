@@ -30,7 +30,7 @@ h1, h2, h3, h4, h5, h6 {
     --muted: 220 14% 93%;
     --muted-foreground: 215 16% 47%;
 
-    --accent: 151 74% 83%;          /* #A7F3D0 - Verde Menta */
+    --accent: 330 80% 95%;          /* #FBF0F5 - Rosa Suave (Hover) */
     --accent-foreground: 215 25% 27%;
 
     --destructive: 0 84% 60%;
@@ -41,7 +41,7 @@ h1, h2, h3, h4, h5, h6 {
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 330 84% 81%;
+    --ring: 330 80% 88%;             /* #F8CDE4 - Rosa Sutil (Focus Ring) */
 
     --radius: 1.5rem;
 
@@ -68,8 +68,8 @@ h1, h2, h3, h4, h5, h6 {
     --muted: 217 33% 25%;
     --muted-foreground: 215 14% 70%;
 
-    --accent: 151 74% 83%;          /* #A7F3D0 */
-    --accent-foreground: 215 25% 10%; /* Dark text for light accent */
+    --accent: 330 30% 22%;          /* #452D3A - Rosa Oscuro (Hover) */
+    --accent-foreground: 210 17% 97%;
 
     --destructive: 0 70% 55%;
     --destructive-foreground: 210 17% 97%;
@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5, h6 {
 
     --border: 217 33% 25%;
     --input: 217 33% 25%;
-    --ring: 330 84% 81%;
+    --ring: 330 70% 70%;             /* #E685B6 - Rosa Medio (Focus Ring) */
 
     --radius: 1.5rem;
 
@@ -110,8 +110,10 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .printable {
+  .printable-area, .printable-area * {
     visibility: visible;
+  }
+  .printable-area {
     position: absolute;
     left: 0;
     top: 0;
@@ -119,23 +121,24 @@ h1, h2, h3, h4, h5, h6 {
     height: auto;
     overflow: visible;
   }
-  .printable, .printable * {
-    visibility: visible;
-  }
-  .printable [data-radix-scroll-area-viewport] {
+  .printable-area [data-radix-scroll-area-viewport] {
     overflow: visible !important;
   }
   .no-print {
     display: none !important;
   }
-  .print-only {
-      display: block !important;
+  #ticket-preview {
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+    border: none;
   }
   @page {
-    size: auto;
-    margin: 0.5in;
+    size: 80mm auto; /* Typical thermal receipt paper width */
+    margin: 2mm;
   }
 }
+
 
 .ticket-edge {
     background-image: radial-gradient(circle at center, transparent 70%, hsl(var(--card)) 70%);
