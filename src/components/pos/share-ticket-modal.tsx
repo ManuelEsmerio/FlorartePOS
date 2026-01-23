@@ -12,7 +12,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { MessageSquare, Mail, Send, X, Backspace } from 'lucide-react';
+import { MessageSquare, Mail, Send, X, Delete } from 'lucide-react';
 
 interface ShareTicketModalProps {
   isOpen: boolean;
@@ -161,7 +161,7 @@ export function ShareTicketModal({ isOpen, onOpenChange, mode, onSend }: ShareTi
               variant="outline"
               className="keypad-button h-16 bg-muted/50 hover:bg-muted border-muted/50 rounded-2xl active:scale-95 active:bg-muted"
             >
-              <Backspace className="text-2xl" />
+              <Delete className="text-2xl" />
             </Button>
           </div>
           <Button
