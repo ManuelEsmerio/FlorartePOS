@@ -60,6 +60,7 @@ export default {
         },
       },
       borderRadius: {
+        'xlarge': '2rem',
         '3xl': '2rem',
         '2xl': '1.75rem',
         xl: '1.25rem',
@@ -71,6 +72,7 @@ export default {
         large: "24px",
       },
        boxShadow: {
+        modal: '0 30px 60px -12px rgba(0, 0, 0, 0.15)',
         soft: '0 10px 30px -10px rgba(0, 0, 0, 0.05)',
         premium: '0 20px 40px -15px rgba(0, 0, 0, 0.08)',
         'modern': '0 10px 25px -5px hsl(var(--foreground) / 0.08)',

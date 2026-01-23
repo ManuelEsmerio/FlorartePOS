@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle, LoaderCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, LoaderCircle, Trash2 } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,20 +63,31 @@ export function ProductActions({ product, onDelete, onSave }: ProductActionsProp
     <>
       <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} product={product} onSave={onSave} />
       <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>¿Estás seguro?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Esta acción no se puede deshacer. Esto eliminará permanentemente el producto "{product.name}".
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
-              {isDeleting && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
-              {isDeleting ? 'Eliminando...' : 'Eliminar'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
+        <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+            <AlertDialogHeader className="items-center">
+              <div className="w-24 h-24 bg-destructive/10 rounded-full flex items-center justify-center mb-8">
+                <Trash2 className="text-destructive text-5xl" />
+              </div>
+              <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                ¿Eliminar Producto?
+              </AlertDialogTitle>
+              <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
+                Esta acción es irreversible y eliminará permanentemente el producto "{product.name}".
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="grid grid-cols-2 gap-6 w-full">
+                <AlertDialogCancel asChild>
+                    <Button variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border" disabled={isDeleting}>
+                        Cancelar
+                    </Button>
+                </AlertDialogCancel>
+                <AlertDialogAction asChild>
+                    <Button onClick={handleDelete} variant="destructive" className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-destructive/30" disabled={isDeleting}>
+                        {isDeleting && <LoaderCircle className="mr-4 h-6 w-6 animate-spin" />}
+                        {isDeleting ? 'Eliminando' : 'Sí, Eliminar'}
+                    </Button>
+                </AlertDialogAction>
+            </div>
         </AlertDialogContent>
       </AlertDialog>
 

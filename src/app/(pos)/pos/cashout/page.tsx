@@ -244,34 +244,58 @@ export default function CashoutPage() {
         onSave={handleSavePettyCash}
       />
       <AlertDialog open={isConfirmCloseOpen} onOpenChange={setIsConfirmCloseOpen}>
-        <AlertDialogContent>
-            <AlertDialogHeader>
-                <AlertDialogTitle>¿Confirmar Cierre de Turno?</AlertDialogTitle>
-                <AlertDialogDescription>
+        <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+            <AlertDialogHeader className="items-center">
+                <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mb-8">
+                    <Lock className="text-primary text-5xl" />
+                </div>
+                <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                    ¿Confirmar Cierre de Turno?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
                     Esta acción es irreversible. Se generará un reporte de corte de caja y no podrás realizar más ventas en este turno.
                 </AlertDialogDescription>
             </AlertDialogHeader>
-            <AlertDialogFooter>
-                <AlertDialogCancel disabled={isLoading}>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={handleFinalize} disabled={isLoading}>
-                    {isLoading && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
-                    {isLoading ? 'Confirmando...' : 'Confirmar Cierre'}
+            <div className="grid grid-cols-2 gap-6 w-full">
+                <AlertDialogCancel asChild>
+                    <Button variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border" disabled={isLoading}>
+                        Cancelar
+                    </Button>
+                </AlertDialogCancel>
+                <AlertDialogAction asChild>
+                    <Button onClick={handleFinalize} className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-primary/30" disabled={isLoading}>
+                        {isLoading && <LoaderCircle className="mr-4 h-6 w-6 animate-spin" />}
+                        {isLoading ? 'Confirmando' : 'Sí, Confirmar'}
+                    </Button>
                 </AlertDialogAction>
-            </AlertDialogFooter>
+            </div>
         </AlertDialogContent>
       </AlertDialog>
       <AlertDialog open={!!itemToDelete} onOpenChange={() => setItemToDelete(null)}>
-        <AlertDialogContent>
-            <AlertDialogHeader>
-                <AlertDialogTitle>¿Eliminar Salida de Efectivo?</AlertDialogTitle>
-                <AlertDialogDescription>
-                    Esta acción no se puede deshacer. Se eliminará el registro de gasto por "{itemToDelete?.concept}" por un monto de {formatCurrency(itemToDelete?.amount || 0)}.
+        <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
+            <AlertDialogHeader className="items-center">
+                <div className="w-24 h-24 bg-destructive/10 rounded-full flex items-center justify-center mb-8">
+                    <Trash2 className="text-destructive text-5xl" />
+                </div>
+                <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
+                    ¿Eliminar Salida de Efectivo?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
+                    Se eliminará el gasto por "{itemToDelete?.concept}" ({formatCurrency(itemToDelete?.amount || 0)}). Esta acción es irreversible.
                 </AlertDialogDescription>
             </AlertDialogHeader>
-            <AlertDialogFooter>
-                <AlertDialogCancel onClick={() => setItemToDelete(null)}>Cancelar</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDeletePettyCash}>Eliminar</AlertDialogAction>
-            </AlertDialogFooter>
+            <div className="grid grid-cols-2 gap-6 w-full">
+                <AlertDialogCancel asChild>
+                    <Button variant="outline" className="h-24 bg-muted text-muted-foreground rounded-xlarge text-xl font-extrabold uppercase tracking-widest border-border" onClick={() => setItemToDelete(null)}>
+                        Cancelar
+                    </Button>
+                </AlertDialogCancel>
+                <AlertDialogAction asChild>
+                    <Button onClick={handleDeletePettyCash} variant="destructive" className="h-24 rounded-xlarge text-xl font-extrabold uppercase tracking-widest shadow-lg shadow-destructive/30">
+                        Sí, Eliminar
+                    </Button>
+                </AlertDialogAction>
+            </div>
         </AlertDialogContent>
       </AlertDialog>
 

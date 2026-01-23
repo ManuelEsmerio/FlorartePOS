@@ -22,9 +22,9 @@ export function ClearRecipeModal({ isOpen, onOpenChange, onConfirm }: ClearRecip
   return (
     <AlertDialog open={isOpen} onOpenChange={onOpenChange}>
       <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
-        <AlertDialogHeader>
+        <AlertDialogHeader className="flex flex-col items-center">
           <div className="w-24 h-24 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-8">
-            <Trash2 className="text-destructive text-5xl font-bold" />
+            <Trash2 className="text-destructive text-5xl" />
           </div>
           <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
             ¿Deseas eliminar este arreglo?
