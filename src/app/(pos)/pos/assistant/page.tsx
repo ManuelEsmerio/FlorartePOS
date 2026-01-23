@@ -11,15 +11,17 @@ import { AnimatePresence } from 'framer-motion';
 import { TAX_RATE } from '@/lib/constants';
 
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Flower, Wallet, Pencil, HelpCircle, FilePlus } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingCart, PauseCircle, DeleteForever, AutoAwesome, SwipeVertical, ShoppingBasket } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
 import { AssistantRecipeItem } from '@/components/pos/assistant-recipe-item';
 import { AssistantProductCard } from '@/components/pos/assistant-product-card';
+import { SaveDraftModal } from '@/components/pos/save-draft-modal';
+import { AssistantHelpModal } from '@/components/pos/assistant-help-modal';
+import { ClearRecipeModal } from '@/components/pos/clear-recipe-modal';
 
 const stemCategories = ['Todos', 'Rosa', 'Follaje', 'Peonia', 'Lirio', 'Hortensia', 'Base'];
 
@@ -79,6 +81,10 @@ export default function AssistantPage() {
     const [budget, setBudget] = useState(0);
     const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
     
+    const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+    const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
+    const [isClearModalOpen, setIsClearModalOpen] = useState(false);
+
     const [stemRecipe, setStemRecipe] = useState<RecipeItem[]>([]);
     const [extraRecipe, setExtraRecipe] = useState<RecipeItem[]>([]);
 
@@ -119,7 +125,16 @@ export default function AssistantPage() {
     const handleClearRecipe = () => {
         setStemRecipe([]);
         setExtraRecipe([]);
+        setIsClearModalOpen(false);
     }
+    
+    const handleSaveDraft = () => {
+        if (combinedRecipe.length > 0) {
+            setIsSaveModalOpen(true);
+            // Here you would typically save the draft to localStorage or a database
+        }
+    };
+
 
     const combinedRecipe = useMemo(() => [...stemRecipe, ...extraRecipe], [stemRecipe, extraRecipe]);
 
@@ -179,6 +194,10 @@ export default function AssistantPage() {
                 currentBudget={budget}
                 onSave={setBudget}
             />
+            <SaveDraftModal isOpen={isSaveModalOpen} onOpenChange={setIsSaveModalOpen} />
+            <AssistantHelpModal isOpen={isHelpModalOpen} onOpenChange={setIsHelpModalOpen} />
+            <ClearRecipeModal isOpen={isClearModalOpen} onOpenChange={setIsClearModalOpen} onConfirm={handleClearRecipe} />
+
             <div className="h-screen w-full flex flex-col bg-background text-foreground overflow-hidden select-none">
                 <header className="h-24 px-10 flex items-center justify-between bg-card border-b shrink-0 z-20">
                     <div className="flex items-center gap-4">
@@ -260,7 +279,7 @@ export default function AssistantPage() {
                                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
                                 <p className="text-2xl font-black text-foreground">{formatCurrency(totalCost)}</p>
                             </div>
-                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm">
+                            <Button variant="outline" className="w-full py-4 text-xs font-bold rounded-2xl flex items-center justify-center gap-2 touch-button uppercase tracking-widest shadow-sm" onClick={handleSaveDraft}>
                                 <Save className="w-4 h-4"/>
                                 Guardar Borrador
                             </Button>
@@ -387,10 +406,10 @@ export default function AssistantPage() {
                             <span className="text-[10px] font-black uppercase tracking-widest">Atrás</span>
                         </Button>
                         <div className="mt-auto flex flex-col gap-4 pb-4">
-                            <Button variant="outline" className="w-16 h-16 rounded-2xl bg-muted text-muted-foreground flex items-center justify-center touch-button border">
+                            <Button onClick={() => setIsHelpModalOpen(true)} variant="outline" className="w-16 h-16 rounded-2xl bg-muted text-muted-foreground flex items-center justify-center touch-button border">
                                 <HelpCircle className="w-6 h-6"/>
                             </Button>
-                             <Button variant="outline" className="w-16 h-16 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center touch-button border-destructive/20" onClick={handleClearRecipe}>
+                             <Button onClick={() => setIsClearModalOpen(true)} variant="outline" className="w-16 h-16 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center touch-button border-destructive/20">
                                 <Trash2 className="w-6 h-6"/>
                             </Button>
                         </div>
