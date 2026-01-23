@@ -57,35 +57,31 @@ function KpiCard({ title, value, icon: Icon }: KpiCardProps) {
 interface DenominationRowProps {
     denom: number;
     count: number;
-    isCoin?: boolean;
-    onCountChange: (denom: number, change: number) => void;
+    onCountChange: (denom: number, newCount: number) => void;
+    onIncrement: (denom: number, change: number) => void;
 }
 
-function DenominationRow({ denom, count, isCoin, onCountChange }: DenominationRowProps) {
+function DenominationRow({ denom, count, onCountChange, onIncrement }: DenominationRowProps) {
     const handleManualChange = (value: string) => {
-        const newCount = parseFloat(value);
+        const newCount = parseInt(value, 10);
         if (!isNaN(newCount) && newCount >= 0) {
-            onCountChange(denom, newCount - count);
+            onCountChange(denom, newCount);
         } else if (value === '') {
-            onCountChange(denom, -count);
+            onCountChange(denom, 0);
         }
     };
     return (
         <div className="flex items-center justify-between group">
-            <span className="text-xl font-bold w-20">{denom >=1 ? formatCurrency(denom) : 'Centavos'}</span>
+            <span className="text-xl font-bold w-24">{denom >=1 ? formatCurrency(denom) : `${denom*100} Centavos`}</span>
             <div className="flex items-center bg-muted/50 rounded-2xl p-1.5 border">
-                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-destructive/10 text-destructive-foreground hover:bg-destructive/20" onClick={() => onCountChange(denom, -1)}><Minus/></Button>
-                {isCoin ? (
-                     <input 
-                        type="number"
-                        value={count}
-                        onChange={(e) => handleManualChange(e.target.value)}
-                        className="w-16 text-2xl font-bold text-center bg-transparent focus:outline-none"
-                     />
-                ) : (
-                    <span className="w-16 text-2xl font-bold text-center">{count}</span>
-                )}
-                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-secondary/20 text-secondary-foreground hover:bg-secondary/30" onClick={() => onCountChange(denom, 1)}><Plus/></Button>
+                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-destructive/10 text-destructive-foreground hover:bg-destructive/20" onClick={() => onIncrement(denom, -1)}><Minus/></Button>
+                 <input
+                    type="number"
+                    value={count}
+                    onChange={(e) => handleManualChange(e.target.value)}
+                    className="w-16 text-2xl font-bold text-center bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                 />
+                <Button variant="ghost" size="icon" className="touch-button size-12 rounded-xl bg-secondary/20 text-secondary-foreground hover:bg-secondary/30" onClick={() => onIncrement(denom, 1)}><Plus/></Button>
             </div>
             <span className={cn("text-lg font-mono font-bold w-24 text-right", count > 0 ? 'text-foreground' : 'text-muted-foreground/50')}>{formatCurrency(denom * count)}</span>
         </div>
@@ -134,10 +130,16 @@ export default function CashoutPage() {
 
   const difference = useMemo(() => physicalCount - expectedCash, [physicalCount, expectedCash]);
 
-  const handleCountChange = (denom: number, change: number) => {
+  const handleIncrement = (denom: number, change: number) => {
     setCounts(prev => ({
       ...prev,
       [denom]: Math.max(0, (prev[denom] || 0) + change),
+    }));
+  };
+  const handleCountChange = (denom: number, newCount: number) => {
+    setCounts(prev => ({
+      ...prev,
+      [denom]: newCount,
     }));
   };
   
@@ -193,9 +195,9 @@ export default function CashoutPage() {
   }, [physicalCount, expectedCash]);
 
   const reconciliationStatus = useMemo(() => {
-    if (difference === 0) return { text: "Caja Cuadrada", color: "text-green-600", bg: "bg-secondary/20", icon: CheckCircle };
+    if (difference === 0) return { text: "Caja Cuadrada", color: "text-success", bg: "bg-success/10", icon: CheckCircle };
     if (difference > 0) return { text: "Sobrante", color: "text-blue-600", bg: "bg-blue-500/10", icon: AlertTriangle };
-    return { text: "Faltante", color: "text-red-600", bg: "bg-destructive/20", icon: AlertTriangle };
+    return { text: "Faltante", color: "text-destructive", bg: "bg-destructive/10", icon: AlertTriangle };
   }, [difference]);
   
   const now = new Date();
@@ -285,11 +287,11 @@ export default function CashoutPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
                     <div className="space-y-5">
                       <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Billetes</h3>
-                      {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} />)}
+                      {bills.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountChange={handleCountChange} />)}
                     </div>
                     <div className="space-y-5">
                        <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-6">Monedas y Otros</h3>
-                       {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onCountChange={handleCountChange} isCoin={denom < 20} />)}
+                       {coins.map(denom => <DenominationRow key={denom} denom={denom} count={counts[denom]} onIncrement={handleIncrement} onCountChange={handleCountChange} />)}
                     </div>
                   </div>
                 </div>

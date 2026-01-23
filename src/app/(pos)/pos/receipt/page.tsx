@@ -1,11 +1,12 @@
 'use client';
 
-import { Suspense, useRef, useState } from 'react';
+import { Suspense, useRef, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, QrCode, LoaderCircle, Delete } from 'lucide-react';
+import { Flower2, Printer, MessageSquare, ShoppingCart, Mail, Download, FileText, ChevronRight, CheckCircle, LoaderCircle, Delete } from 'lucide-react';
+import QRCode from "react-qr-code";
 import { cn } from '@/lib/utils';
 import { ShareTicketModal } from '@/components/pos/share-ticket-modal';
 import type { Sale } from '@/lib/types';
@@ -44,6 +45,14 @@ function ReceiptContent() {
     const ticketRef = useRef<HTMLDivElement>(null);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
     const [shareMode, setShareMode] = useState<'whatsapp' | 'email'>('whatsapp');
+    const [publicReceiptUrl, setPublicReceiptUrl] = useState('');
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && sale) {
+            const url = `${window.location.origin}/receipt/${sale.id}`;
+            setPublicReceiptUrl(url);
+        }
+    }, [sale]);
 
     if (!sale) {
         return (
@@ -191,8 +200,12 @@ function ReceiptContent() {
                                     </div>
                                 </div>
                                 
-                                <div className="mt-8 p-4 bg-muted/50 rounded-lg w-full">
-                                    <QrCode className="mx-auto w-24 h-24" />
+                                <div className="mt-8 p-4 bg-muted/50 rounded-lg w-full h-32 flex items-center justify-center">
+                                    {publicReceiptUrl ? (
+                                        <QRCode value={publicReceiptUrl} size={110} />
+                                    ) : (
+                                        <div className="h-28 w-28 bg-gray-200 animate-pulse rounded-lg mx-auto" />
+                                    )}
                                 </div>
 
                                 <div className="mt-8">

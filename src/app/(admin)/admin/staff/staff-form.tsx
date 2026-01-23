@@ -16,14 +16,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import type { Staff } from '@/lib/types';
 import { generatePIN } from '@/lib/utils';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, LoaderCircle } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface StaffFormProps {
   staffMember?: Staff;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onSave: (staffMember: Staff) => void;
+  onSave: (staffMember: Staff) => Promise<void>;
 }
 
 const defaultStaff: Omit<Staff, 'id' | 'avatarUrl' | 'imageHint'> = {
@@ -35,6 +35,7 @@ const defaultStaff: Omit<Staff, 'id' | 'avatarUrl' | 'imageHint'> = {
 
 export function StaffForm({ staffMember, isOpen, onOpenChange, onSave }: StaffFormProps) {
   const [formData, setFormData] = useState<Omit<Staff, 'id' | 'avatarUrl' | 'imageHint'>>(staffMember || defaultStaff);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -46,7 +47,8 @@ export function StaffForm({ staffMember, isOpen, onOpenChange, onSave }: StaffFo
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    setIsSaving(true);
     const avatar = PlaceHolderImages.find(i => i.id === 'avatar_03')!;
     const finalStaff: Staff = {
       ...formData,
@@ -54,7 +56,8 @@ export function StaffForm({ staffMember, isOpen, onOpenChange, onSave }: StaffFo
       avatarUrl: staffMember?.avatarUrl || avatar.imageUrl,
       imageHint: staffMember?.imageHint || avatar.imageHint,
     };
-    onSave(finalStaff);
+    await onSave(finalStaff);
+    setIsSaving(false);
     onOpenChange(false);
   };
 
@@ -93,7 +96,10 @@ export function StaffForm({ staffMember, isOpen, onOpenChange, onSave }: StaffFo
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={handleSave}>Guardar</Button>
+          <Button onClick={handleSave} disabled={isSaving}>
+            {isSaving && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
+            {isSaving ? 'Guardando...' : 'Guardar'}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

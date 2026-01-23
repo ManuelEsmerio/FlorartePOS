@@ -13,14 +13,15 @@ import {
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { ProductActions } from './product-actions';
-import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AdminProductsPage() {
   const { products, setProducts } = useData();
   const { toast } = useToast();
 
-  const handleSave = (productToSave: Product) => {
+  const handleSave = async (productToSave: Product) => {
+    // Simulate async operation
+    await new Promise(res => setTimeout(res, 500));
     const exists = products.some(p => p.id === productToSave.id);
     setProducts(
       exists
@@ -30,7 +31,9 @@ export default function AdminProductsPage() {
     toast({ title: 'Producto guardado', description: `"${productToSave.name}" ha sido guardado.` });
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
+    // Simulate async operation
+    await new Promise(res => setTimeout(res, 500));
     setProducts(products.filter(p => p.id !== id));
   };
 
@@ -72,9 +75,9 @@ export default function AdminProductsPage() {
                 <TableCell>{formatCurrency(product.price)}</TableCell>
                 <TableCell>{product.stock}</TableCell>
                 <TableCell>
-                  <Badge variant={product.status === 'active' ? 'default' : 'destructive'}
-                    className={cn(product.status === 'active' ? 'bg-green-500' : '')}
-                  >{product.status === 'active' ? 'Activo' : 'Inactivo'}</Badge>
+                  <Badge variant={product.status === 'active' ? 'success' : 'destructive'}>
+                    {product.status === 'active' ? 'Activo' : 'Inactivo'}
+                  </Badge>
                 </TableCell>
                 <TableCell>
                   <ProductActions product={product} onSave={handleSave} onDelete={handleDelete} />

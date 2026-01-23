@@ -12,7 +12,6 @@ import {
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { StaffActions } from './staff-actions';
-import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserCircle } from 'lucide-react';
@@ -21,7 +20,9 @@ export default function AdminStaffPage() {
   const { staff, setStaff } = useData();
   const { toast } = useToast();
 
-  const handleSave = (staffToSave: Staff) => {
+  const handleSave = async (staffToSave: Staff) => {
+    // Simulate async operation
+    await new Promise(res => setTimeout(res, 500));
     const exists = staff.some(p => p.id === staffToSave.id);
     setStaff(
       exists
@@ -31,7 +32,9 @@ export default function AdminStaffPage() {
     toast({ title: 'Personal guardado', description: `"${staffToSave.name}" ha sido guardado.` });
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
+    // Simulate async operation
+    await new Promise(res => setTimeout(res, 500));
     setStaff(staff.filter(p => p.id !== id));
   };
 
@@ -67,9 +70,9 @@ export default function AdminStaffPage() {
                 <TableCell>{staffMember.role}</TableCell>
                 <TableCell className="font-mono">••••</TableCell>
                 <TableCell>
-                  <Badge variant={staffMember.status === 'active' ? 'default' : 'destructive'}
-                    className={cn(staffMember.status === 'active' ? 'bg-green-500' : '')}
-                  >{staffMember.status === 'active' ? 'Activo' : 'Inactivo'}</Badge>
+                  <Badge variant={staffMember.status === 'active' ? 'success' : 'destructive'}>
+                    {staffMember.status === 'active' ? 'Activo' : 'Inactivo'}
+                  </Badge>
                 </TableCell>
                 <TableCell>
                   <StaffActions staffMember={staffMember} onSave={handleSave} onDelete={handleDelete} />

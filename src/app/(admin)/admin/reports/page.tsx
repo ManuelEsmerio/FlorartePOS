@@ -63,9 +63,9 @@ export default function AdminReportsPage() {
                 <TableCell>{formatCurrency(co.pettyCashExpenses)}</TableCell>
                 <TableCell>{formatCurrency(co.physicalCount)}</TableCell>
                 <TableCell>
-                  <Badge variant={co.difference === 0 ? 'default' : 'destructive'}
-                    className={cn(co.difference === 0 ? 'bg-green-500' : '')}
-                  >{formatCurrency(co.difference)}</Badge>
+                  <Badge variant={co.difference === 0 ? 'success' : 'destructive'}>
+                    {formatCurrency(co.difference)}
+                  </Badge>
                 </TableCell>
               </TableRow>
             ))}

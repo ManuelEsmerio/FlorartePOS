@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, LoaderCircle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,18 +27,21 @@ import { useToast } from '@/hooks/use-toast';
 
 interface ProductActionsProps {
   product?: Product;
-  onDelete: (id: string) => void;
-  onSave: (product: Product) => void;
+  onDelete: (id: string) => Promise<void>;
+  onSave: (product: Product) => Promise<void>;
 }
 
 export function ProductActions({ product, onDelete, onSave }: ProductActionsProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const { toast } = useToast();
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (product) {
-      onDelete(product.id);
+      setIsDeleting(true);
+      await onDelete(product.id);
+      setIsDeleting(false);
       setIsAlertOpen(false);
       toast({ title: 'Producto eliminado', description: `"${product.name}" fue eliminado.` });
     }
@@ -69,7 +72,10 @@ export function ProductActions({ product, onDelete, onSave }: ProductActionsProp
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>Eliminar</AlertDialogAction>
+            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
+              {isDeleting && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
+              {isDeleting ? 'Eliminando...' : 'Eliminar'}
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -85,7 +91,10 @@ export function ProductActions({ product, onDelete, onSave }: ProductActionsProp
           <DropdownMenuLabel>Acciones</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => setIsFormOpen(true)}>Editar</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-red-600" onClick={() => setIsAlertOpen(true)}>
+          <DropdownMenuItem
+            className="text-destructive focus:bg-destructive focus:text-destructive-foreground"
+            onClick={() => setIsAlertOpen(true)}
+          >
             Eliminar
           </DropdownMenuItem>
         </DropdownMenuContent>

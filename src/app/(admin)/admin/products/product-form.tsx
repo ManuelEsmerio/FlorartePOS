@@ -16,12 +16,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import type { Product } from '@/lib/types';
 import { CATEGORIES, OCCASIONS } from '@/lib/constants';
+import { LoaderCircle } from 'lucide-react';
 
 interface ProductFormProps {
   product?: Product;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onSave: (product: Product) => void;
+  onSave: (product: Product) => Promise<void>;
 }
 
 const defaultProduct: Omit<Product, 'id' | 'imageUrl' | 'imageHint'> = {
@@ -35,6 +36,7 @@ const defaultProduct: Omit<Product, 'id' | 'imageUrl' | 'imageHint'> = {
 
 export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFormProps) {
   const [formData, setFormData] = useState<Omit<Product, 'id' | 'imageUrl' | 'imageHint'>>(product || defaultProduct);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -46,7 +48,8 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    setIsSaving(true);
     const finalProduct: Product = {
       ...formData,
       id: product?.id || `prod_${Date.now()}`,
@@ -55,7 +58,8 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
       price: Number(formData.price),
       stock: Number(formData.stock)
     };
-    onSave(finalProduct);
+    await onSave(finalProduct);
+    setIsSaving(false);
     onOpenChange(false);
   };
 
@@ -102,7 +106,10 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={handleSave}>Guardar</Button>
+          <Button onClick={handleSave} disabled={isSaving}>
+            {isSaving && <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
+            {isSaving ? 'Guardando...' : 'Guardar'}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
