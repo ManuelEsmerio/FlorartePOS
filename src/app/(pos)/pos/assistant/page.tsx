@@ -361,10 +361,18 @@ export default function AssistantPage() {
                                         <h2 className="text-3xl font-black text-foreground mb-2">Paso 2: Añade Flores y Follaje</h2>
                                         <p className="text-muted-foreground font-medium">Construye tu arreglo añadiendo tallos. Usa los botones para agregar cantidades rápidamente.</p>
                                     </div>
-                                    <Button variant="outline" className="h-14 px-6 rounded-2xl flex items-center gap-3 shrink-0" onClick={() => setIsFilterModalOpen(true)}>
-                                        <Filter className="w-5 h-5"/>
-                                        <span className="font-bold hidden sm:inline">Filtrar</span>
-                                    </Button>
+                                    <div className="flex items-center gap-2">
+                                        {activeFilters.length > 0 && (
+                                            <Button variant="ghost" className="h-14 px-4 rounded-2xl flex items-center gap-3 shrink-0" onClick={() => setActiveFilters([])}>
+                                                <X className="w-5 h-5"/>
+                                                <span className="font-bold text-xs hidden sm:inline">Limpiar ({activeFilters.length})</span>
+                                            </Button>
+                                        )}
+                                        <Button variant="outline" className="h-14 px-6 rounded-2xl flex items-center gap-3 shrink-0" onClick={() => setIsFilterModalOpen(true)}>
+                                            <Filter className="w-5 h-5"/>
+                                            <span className="font-bold hidden sm:inline">Filtrar</span>
+                                        </Button>
+                                    </div>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
                                 {filteredStems.map(stem => (

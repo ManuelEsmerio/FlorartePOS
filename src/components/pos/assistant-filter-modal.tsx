@@ -8,10 +8,9 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Check, Filter, X } from 'lucide-react';
+import { Check, Filter } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface AssistantFilterModalProps {
@@ -52,7 +51,7 @@ export function AssistantFilterModal({
   
   const handleClearFilters = () => {
     setLocalFilters([]);
-  }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -70,9 +69,6 @@ export function AssistantFilterModal({
                         </DialogDescription>
                     </div>
                 </div>
-                 <DialogClose asChild>
-                    <Button variant="ghost" size="icon" className="h-14 w-14 rounded-2xl"><X className="h-7 w-7"/></Button>
-                 </DialogClose>
             </div>
         </DialogHeader>
 
