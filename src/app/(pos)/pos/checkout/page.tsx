@@ -11,7 +11,7 @@ import { formatCurrency, cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { TERMINAL_ID } from '@/lib/constants';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User, LoaderCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Delete, Plus, Banknote, User, LoaderCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
@@ -77,7 +77,8 @@ export default function CheckoutPage() {
       terminalId: TERMINAL_ID,
     });
     
-    clearCart();
+    // clearCart() is removed from here to prevent UI flicker during loading state.
+    // The cart will be cleared when a new sale is initiated.
     router.push(`/pos/receipt?saleId=${sale.id}`);
   };
 
@@ -231,7 +232,7 @@ export default function CheckoutPage() {
                     </Button>
                 ))}
                 <Button onClick={handleNumpadDelete} variant="outline" className="numpad-btn h-24 rounded-2xl text-muted-foreground flex items-center justify-center transition-all">
-                    <Minus className="text-3xl" />
+                    <Delete className="text-3xl" />
                 </Button>
                 <Button onClick={() => handleNumpadInput('0')} variant="outline" className="numpad-btn h-24 rounded-2xl text-3xl font-bold flex items-center justify-center transition-all">0</Button>
                 <Button onClick={() => handleNumpadInput('.')} variant="outline" className="numpad-btn h-24 rounded-2xl text-muted-foreground text-3xl font-bold flex items-center justify-center transition-all">.</Button>
