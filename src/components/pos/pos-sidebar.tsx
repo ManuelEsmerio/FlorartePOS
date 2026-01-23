@@ -76,7 +76,7 @@ export function PosSidebar() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <Button variant="outline" className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">
+          <Button variant="outline" className="font-black text-[10px] uppercase tracking-widest text-muted-foreground" disabled=true>
             <Save size={16} className="mr-2"/>
             Guardar
           </Button>

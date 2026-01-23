@@ -127,3 +127,21 @@ h1, h2, h3, h4, h5, h6 {
     margin: 0.5in;
   }
 }
+
+.ticket-edge {
+    background-image: radial-gradient(circle at center, transparent 70%, hsl(var(--card)) 70%);
+    background-size: 16px 16px;
+    background-position: 0 -8px;
+    background-repeat: repeat-x;
+}
+
+.ticket-shadow {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.touch-button {
+    transition: transform 0.1s ease;
+}
+.touch-button:active {
+    transform: scale(0.97);
+}

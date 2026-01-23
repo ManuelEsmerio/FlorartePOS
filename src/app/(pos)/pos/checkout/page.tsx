@@ -10,10 +10,8 @@ import { useAuth } from '@/lib/auth-provider';
 import { formatCurrency, cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 import { TERMINAL_ID } from '@/lib/constants';
-import type { Sale } from '@/lib/types';
-import { Separator } from '@/components/ui/separator';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
-import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User, Truck } from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, Landmark, Minus, Plus, Banknote, User } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 type PaymentMethod = 'Efectivo' | 'Tarjeta' | 'Transferencia';
@@ -27,8 +25,6 @@ export default function CheckoutPage() {
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Efectivo');
   const [cashReceived, setCashReceived] = useState('');
-  const [isSaleComplete, setIsSaleComplete] = useState(false);
-  const [completedSale, setCompletedSale] = useState<Sale | null>(null);
 
   const change = useMemo(() => {
     const received = parseFloat(cashReceived) || 0;
@@ -75,35 +71,10 @@ export default function CheckoutPage() {
       staffName: user.name,
       terminalId: TERMINAL_ID,
     });
-    setCompletedSale(sale);
-    setIsSaleComplete(true);
+    
     clearCart();
+    router.push(`/pos/receipt?saleId=${sale.id}`);
   };
-
-  if (isSaleComplete && completedSale) {
-    return (
-      <div className="flex h-screen flex-col items-center justify-center bg-background p-8">
-        <div className="w-full max-w-md text-center bg-card p-8 rounded-2xl shadow-xl">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
-                <CheckCircle className="text-4xl text-green-500" />
-            </div>
-            <h2 className="mt-4 font-display text-3xl">Venta Completada</h2>
-            <p className="mt-2 text-muted-foreground">Folio de ticket: <span className="font-mono font-semibold text-foreground">{completedSale.folio}</span></p>
-            <p className="text-5xl font-bold my-4">{formatCurrency(completedSale.total)}</p>
-            {completedSale.paymentMethod === 'Efectivo' && (
-                <div className="text-xl bg-muted rounded-lg p-3">
-                    <p>Cambio: <span className="font-bold">{formatCurrency(completedSale.change || 0)}</span></p>
-                </div>
-            )}
-            <Separator className="my-6"/>
-            <div className="flex justify-center gap-4">
-                <Button variant="outline" size="lg">Imprimir Recibo</Button>
-                <Button size="lg" className="w-full" onClick={() => router.push('/pos')}>Nueva Venta</Button>
-            </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="h-screen flex flex-col transition-colors duration-300">
@@ -285,7 +256,7 @@ export default function CheckoutPage() {
           <span className="flex items-center gap-1"><User size={14} /> Cajero: {user?.name}</span>
         </div>
         <div>
-            ID Transacción: #{completedSale?.folio || 'PENDIENTE'}
+            ID Transacción: PENDIENTE
         </div>
       </footer>
     </div>
