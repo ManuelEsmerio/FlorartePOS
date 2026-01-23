@@ -13,7 +13,7 @@ import { TAX_RATE } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
-import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, Sparkles, CheckCircle, MoveVertical } from 'lucide-react';
+import { Flower2, X, Check, Save, Trash2, ArrowRight, ArrowLeft, Minus, Plus, Receipt, Gift, Wallet, Pencil, HelpCircle, FilePlus, ShoppingBasket, Package, Sparkles, CheckCircle, MoveVertical, Filter } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 import { BudgetModal } from '@/components/pos/budget-modal';
@@ -24,6 +24,8 @@ import { AssistantHelpModal } from '@/components/pos/assistant-help-modal';
 import { ClearRecipeModal } from '@/components/pos/clear-recipe-modal';
 import { PriceInputModal } from '@/components/pos/price-input-modal';
 import { SummaryItemCard } from '@/components/pos/summary-item-card';
+import { AssistantFilterModal } from '@/components/pos/assistant-filter-modal';
+
 
 function StepIndicator({ number, label, status }: { number: number, label: string, status: 'complete' | 'active' | 'pending' }) {
     return (
@@ -81,6 +83,8 @@ export default function AssistantPage() {
     const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
     const [isClearModalOpen, setIsClearModalOpen] = useState(false);
     const [isPriceModalOpen, setIsPriceModalOpen] = useState(false);
+    const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+    const [activeFilters, setActiveFilters] = useState<string[]>([]);
 
     const [baseItem, setBaseItem] = useState<RecipeItem | null>(null);
     const [flowerItems, setFlowerItems] = useState<RecipeItem[]>([]);
@@ -198,6 +202,20 @@ export default function AssistantPage() {
     const extrasCount = mainListExtras.reduce((sum, item) => sum + item.quantity, 0);
     const extrasDescription = mainListExtras.map(item => item.name).join(', ');
 
+    const flowerCategories = useMemo(() => {
+        const categories = new Set(mockStems.map(s => s.category));
+        categories.delete('Base');
+        return Array.from(categories);
+    }, []);
+
+    const filteredStems = useMemo(() => {
+        const stemsOnly = mockStems.filter(stem => stem.category !== 'Base');
+        if (activeFilters.length === 0) {
+            return stemsOnly;
+        }
+        return stemsOnly.filter(stem => activeFilters.includes(stem.category));
+    }, [activeFilters]);
+
     return (
         <>
             <BudgetModal 
@@ -215,6 +233,13 @@ export default function AssistantPage() {
                 onSave={handlePriceSave}
                 itemName={itemForPricing?.name}
                 showQuantity={itemForPricing?.type === 'Extra'}
+            />
+            <AssistantFilterModal
+                isOpen={isFilterModalOpen}
+                onOpenChange={setIsFilterModalOpen}
+                categories={flowerCategories}
+                activeFilters={activeFilters}
+                onFilterChange={setActiveFilters}
             />
 
             <div className="h-screen w-full flex flex-col bg-background text-foreground overflow-hidden select-none">
@@ -331,12 +356,18 @@ export default function AssistantPage() {
                          )}
                          {step === 2 && (
                             <ScrollArea className="flex-grow -mx-4 px-4 no-scrollbar pb-6">
-                                <div className="mb-8">
-                                    <h2 className="text-3xl font-black text-foreground mb-2">Paso 2: Añade Flores y Follaje</h2>
-                                    <p className="text-muted-foreground font-medium">Construye tu arreglo añadiendo tallos. Usa los botones para agregar cantidades rápidamente.</p>
+                                <div className="flex justify-between items-center mb-8">
+                                    <div>
+                                        <h2 className="text-3xl font-black text-foreground mb-2">Paso 2: Añade Flores y Follaje</h2>
+                                        <p className="text-muted-foreground font-medium">Construye tu arreglo añadiendo tallos. Usa los botones para agregar cantidades rápidamente.</p>
+                                    </div>
+                                    <Button variant="outline" className="h-14 px-6 rounded-2xl flex items-center gap-3 shrink-0" onClick={() => setIsFilterModalOpen(true)}>
+                                        <Filter className="w-5 h-5"/>
+                                        <span className="font-bold hidden sm:inline">Filtrar</span>
+                                    </Button>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
-                                {mockStems.map(stem => (
+                                {filteredStems.map(stem => (
                                     <AssistantProductCard key={stem.id} item={stem} onAdd={handleFlowerAdd} />
                                 ))}
                                 </div>
@@ -361,7 +392,7 @@ export default function AssistantPage() {
                             </div>
                         )}
                         {step === 4 && (
-                        <div className="flex flex-1 overflow-hidden justify-center p-6">
+                        <div className="flex flex-1 justify-center p-6">
                              <Card className="w-full max-w-4xl rounded-3xl p-8 shadow-lg border flex flex-col overflow-hidden">
                                 <div className="flex items-center justify-between mb-8">
                                     <h3 className="text-lg font-black text-foreground uppercase tracking-tight">Artículos Seleccionados</h3>
