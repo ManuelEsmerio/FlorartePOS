@@ -24,7 +24,7 @@ export interface FlowerStem {
   price: number;
   imageUrl: string;
   imageHint: string;
-  category: 'Rosa' | 'Follaje' | 'Lirio' | 'Peonia' | 'Hortensia' | 'Base';
+  category: 'Rosa' | 'Follaje' | 'Lirio' | 'Peonia' | 'Hortensia';
   stock: number;
 }
 

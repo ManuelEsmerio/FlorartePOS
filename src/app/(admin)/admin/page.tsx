@@ -15,7 +15,7 @@ import { useMemo } from 'react';
 export default function AdminDashboardPage() {
     const { sales, staff } = useData();
 
-    const now = new Date();
+    const now = useMemo(() => new Date(), []);
 
     const processSalesData = (sales: any[], startDate: Date, endDate: Date, unit: 'day' | 'month' | 'week') => {
         const filteredSales = sales.filter(s => {

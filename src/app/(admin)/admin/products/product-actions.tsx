@@ -22,38 +22,38 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { ProductForm } from './product-form';
-import type { Product } from '@/lib/types';
+import type { FlowerStem } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
 interface ProductActionsProps {
-  product?: Product;
+  stem?: FlowerStem;
   onDelete: (id: string) => Promise<void>;
-  onSave: (product: Product) => Promise<void>;
+  onSave: (stem: FlowerStem) => Promise<void>;
 }
 
-export function ProductActions({ product, onDelete, onSave }: ProductActionsProps) {
+export function ProductActions({ stem, onDelete, onSave }: ProductActionsProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { toast } = useToast();
 
   const handleDelete = async () => {
-    if (product) {
+    if (stem) {
       setIsDeleting(true);
-      await onDelete(product.id);
+      await onDelete(stem.id);
       setIsDeleting(false);
       setIsAlertOpen(false);
-      toast({ title: 'Producto eliminado', description: `"${product.name}" fue eliminado.` });
+      toast({ title: 'Componente eliminado', description: `"${stem.name}" fue eliminado.` });
     }
   };
 
-  if (!product) { // For "Add new product" button
+  if (!stem) { // For "Add new product" button
     return (
       <>
         <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} onSave={onSave} />
         <Button onClick={() => setIsFormOpen(true)}>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Agregar Producto
+          Añadir Componente
         </Button>
       </>
     );
@@ -61,7 +61,7 @@ export function ProductActions({ product, onDelete, onSave }: ProductActionsProp
 
   return (
     <>
-      <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} product={product} onSave={onSave} />
+      <ProductForm isOpen={isFormOpen} onOpenChange={setIsFormOpen} stem={stem} onSave={onSave} />
       <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
         <AlertDialogContent className="sm:max-w-2xl rounded-[40px] p-12 text-center flex flex-col items-center shadow-modal">
             <AlertDialogHeader className="items-center">
@@ -69,10 +69,10 @@ export function ProductActions({ product, onDelete, onSave }: ProductActionsProp
                 <Trash2 className="text-destructive text-5xl" />
               </div>
               <AlertDialogTitle className="text-3xl font-extrabold text-foreground mb-4 tracking-tight">
-                ¿Eliminar Producto?
+                ¿Eliminar Componente?
               </AlertDialogTitle>
               <AlertDialogDescription className="text-muted-foreground text-lg font-medium mb-12 max-w-md">
-                Esta acción es irreversible y eliminará permanentemente el producto "{product.name}".
+                Esta acción es irreversible y eliminará permanentemente el componente "{stem.name}".
               </AlertDialogDescription>
             </AlertDialogHeader>
             <div className="grid grid-cols-2 gap-6 w-full">

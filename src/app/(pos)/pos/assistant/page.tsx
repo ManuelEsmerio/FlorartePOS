@@ -7,7 +7,7 @@ import { useCart } from '@/lib/cart-provider';
 import { useData } from '@/lib/data-provider';
 import { useAuth } from '@/lib/auth-provider';
 import { useToast } from '@/hooks/use-toast';
-import { mockStems, mockBases, mockNewExtras } from '@/lib/mock-data';
+import { mockBases, mockNewExtras } from '@/lib/mock-data';
 import type { FlowerStem, RecipeItem, CustomOrderItem, ExtraItem, BaseItem, Product, ArrangementDraft } from '@/lib/types';
 import { formatCurrency, generateFolio, cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -87,6 +87,7 @@ export default function AssistantPage() {
     const { addToCart: addArrangementToCart } = useCart();
     const { user } = useAuth();
     const { toast } = useToast();
+    const { stems } = useData();
     
     const [step, setStep] = useState(1);
     const [budget, setBudget] = useState(0);
@@ -273,18 +274,16 @@ export default function AssistantPage() {
     const extrasDescription = mainListExtras.map(item => item.name).join(', ');
 
     const flowerCategories = useMemo(() => {
-        const categories = new Set(mockStems.map(s => s.category));
-        categories.delete('Base');
+        const categories = new Set(stems.map(s => s.category));
         return Array.from(categories);
-    }, []);
+    }, [stems]);
 
     const filteredStems = useMemo(() => {
-        const stemsOnly = mockStems.filter(stem => stem.category !== 'Base');
         if (activeFilters.length === 0) {
-            return stemsOnly;
+            return stems;
         }
-        return stemsOnly.filter(stem => activeFilters.includes(stem.category));
-    }, [activeFilters]);
+        return stems.filter(stem => activeFilters.includes(stem.category));
+    }, [activeFilters, stems]);
 
     return (
         <>

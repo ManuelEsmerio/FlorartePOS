@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, useContext, ReactNode, useState } from 'react';
-import type { Sale, CashoutRecord, Product, Staff, PettyCashItem } from './types';
+import type { Sale, CashoutRecord, Product, Staff, FlowerStem } from './types';
 import useLocalStorage from '@/hooks/use-local-storage';
-import { detailedMockProducts, mockStaff } from './mock-data';
+import { mockStems, mockStaff } from './mock-data';
 import { generateFolio } from './utils';
 
 interface DataContextType {
@@ -11,8 +11,8 @@ interface DataContextType {
   addSale: (sale: Omit<Sale, 'id' | 'folio' | 'date'>) => Sale;
   cashouts: CashoutRecord[];
   addCashout: (cashout: Omit<CashoutRecord, 'id' | 'date'>) => CashoutRecord;
-  products: Product[];
-  setProducts: (products: Product[]) => void;
+  stems: FlowerStem[];
+  setStems: (stems: FlowerStem[]) => void;
   staff: Staff[];
   setStaff: (staff: Staff[]) => void;
 }
@@ -22,7 +22,7 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 export function DataProvider({ children }: { children: ReactNode }) {
   const [sales, setSales] = useLocalStorage<Sale[]>('flora-pos-sales', []);
   const [cashouts, setCashouts] = useLocalStorage<CashoutRecord[]>('flora-pos-cashouts', []);
-  const [products, setProducts] = useState<Product[]>(detailedMockProducts);
+  const [stems, setStems] = useState<FlowerStem[]>(mockStems);
   const [staff, setStaff] = useState<Staff[]>(mockStaff);
 
   const addSale = (saleData: Omit<Sale, 'id' | 'folio' | 'date'>): Sale => {
@@ -51,8 +51,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     addSale,
     cashouts,
     addCashout,
-    products,
-    setProducts,
+    stems,
+    setStems,
     staff,
     setStaff
   };

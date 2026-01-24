@@ -13,36 +13,33 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Switch } from '@/components/ui/switch';
-import type { Product } from '@/lib/types';
-import { CATEGORIES, OCCASIONS } from '@/lib/constants';
+import type { FlowerStem } from '@/lib/types';
+import { STEM_CATEGORIES } from '@/lib/constants';
 import { LoaderCircle } from 'lucide-react';
 
 interface ProductFormProps {
-  product?: Product;
+  stem?: FlowerStem;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onSave: (product: Product) => Promise<void>;
+  onSave: (stem: FlowerStem) => Promise<void>;
 }
 
-const defaultProduct: Omit<Product, 'id' | 'imageUrl' | 'imageHint'> = {
+const defaultStem: Omit<FlowerStem, 'id' | 'imageUrl' | 'imageHint'> = {
   name: '',
   price: 0,
-  category: '',
+  category: 'Rosa',
   stock: 0,
-  status: 'active',
-  occasion: undefined,
 };
 
-export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFormProps) {
-  const [formData, setFormData] = useState<Omit<Product, 'id' | 'imageUrl' | 'imageHint'>>(product || defaultProduct);
+export function ProductForm({ stem, isOpen, onOpenChange, onSave }: ProductFormProps) {
+  const [formData, setFormData] = useState<Omit<FlowerStem, 'id' | 'imageUrl' | 'imageHint'>>(stem || defaultStem);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-        setFormData(product ? { ...product } : defaultProduct);
+        setFormData(stem ? { ...stem } : defaultStem);
     }
-  }, [isOpen, product]);
+  }, [isOpen, stem]);
 
   const handleChange = (field: keyof typeof formData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -50,15 +47,15 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
 
   const handleSave = async () => {
     setIsSaving(true);
-    const finalProduct: Product = {
+    const finalStem: FlowerStem = {
       ...formData,
-      id: product?.id || `prod_${Date.now()}`,
-      imageUrl: product?.imageUrl || 'https://picsum.photos/seed/newproduct/400/400',
-      imageHint: product?.imageHint || 'flower arrangement',
+      id: stem?.id || `stem_${Date.now()}`,
+      imageUrl: stem?.imageUrl || 'https://picsum.photos/seed/newstem/400/400',
+      imageHint: stem?.imageHint || 'flower stem',
       price: Number(formData.price),
       stock: Number(formData.stock)
     };
-    await onSave(finalProduct);
+    await onSave(finalStem);
     setIsSaving(false);
     onOpenChange(false);
   };
@@ -67,9 +64,9 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>{product ? 'Editar Producto' : 'Nuevo Producto'}</DialogTitle>
+          <DialogTitle>{stem ? 'Editar Componente' : 'Nuevo Componente'}</DialogTitle>
           <DialogDescription>
-            {product ? 'Actualiza los detalles del producto.' : 'Completa la información para agregar un nuevo producto.'}
+            {stem ? 'Actualiza los detalles del componente.' : 'Completa la información para agregar un nuevo componente para el asistente.'}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
@@ -89,19 +86,8 @@ export function ProductForm({ product, isOpen, onOpenChange, onSave }: ProductFo
             <Label htmlFor="category" className="text-right">Categoría</Label>
             <Select value={formData.category} onValueChange={value => handleChange('category', value)}>
                 <SelectTrigger className="col-span-3"><SelectValue placeholder="Seleccionar..." /></SelectTrigger>
-                <SelectContent>{CATEGORIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+                <SelectContent>{STEM_CATEGORIES.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
             </Select>
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="occasion" className="text-right">Ocasión</Label>
-            <Select value={formData.occasion} onValueChange={value => handleChange('occasion', value)}>
-                <SelectTrigger className="col-span-3"><SelectValue placeholder="Opcional..." /></SelectTrigger>
-                <SelectContent>{OCCASIONS.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
-            </Select>
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <Label htmlFor="status" className="text-right">Activo</Label>
-            <Switch id="status" checked={formData.status === 'active'} onCheckedChange={c => handleChange('status', c ? 'active' : 'inactive')} />
           </div>
         </div>
         <DialogFooter>

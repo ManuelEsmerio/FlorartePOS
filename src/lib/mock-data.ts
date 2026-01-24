@@ -63,7 +63,6 @@ export const mockStems: FlowerStem[] = [
     { id: 'stem_003', name: 'Eucalipto Silver Dollar', price: 2.90, ...getImageData('asst_eucalyptus'), category: 'Follaje', stock: 88 },
     { id: 'stem_004', name: 'Lirio Calla Blanco', price: 3.25, ...getImageData('asst_calla_lily'), category: 'Lirio', stock: 8 },
     { id: 'stem_005', name: 'Hortensia Mixta', price: 6.75, ...getImageData('asst_hydrangea'), category: 'Hortensia', stock: 36 },
-    { id: 'stem_006', name: 'Florero Cerámica Blanco', price: 18.00, ...getImageData('asst_vase'), category: 'Base', stock: 20 },
 ];
 
 export const mockBases: BaseItem[] = [

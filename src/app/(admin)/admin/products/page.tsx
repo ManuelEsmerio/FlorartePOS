@@ -1,6 +1,6 @@
 'use client';
 import { useData } from '@/lib/data-provider';
-import type { Product } from '@/lib/types';
+import type { FlowerStem } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
 import {
   Table,
@@ -10,37 +10,36 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { ProductActions } from './product-actions';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AdminProductsPage() {
-  const { products, setProducts } = useData();
+  const { stems, setStems } = useData();
   const { toast } = useToast();
 
-  const handleSave = async (productToSave: Product) => {
+  const handleSave = async (stemToSave: FlowerStem) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
-    const exists = products.some(p => p.id === productToSave.id);
-    setProducts(
+    const exists = stems.some(p => p.id === stemToSave.id);
+    setStems(
       exists
-        ? products.map(p => (p.id === productToSave.id ? productToSave : p))
-        : [...products, productToSave]
+        ? stems.map(p => (p.id === stemToSave.id ? stemToSave : p))
+        : [...stems, stemToSave]
     );
-    toast({ title: 'Producto guardado', description: `"${productToSave.name}" ha sido guardado.` });
+    toast({ title: 'Componente guardado', description: `"${stemToSave.name}" ha sido guardado.` });
   };
 
   const handleDelete = async (id: string) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
-    setProducts(products.filter(p => p.id !== id));
+    setStems(stems.filter(p => p.id !== id));
   };
 
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="font-display text-3xl">Gestión de Productos</h1>
+        <h1 className="font-display text-3xl">Gestión de Flores y Follaje</h1>
         <ProductActions onSave={handleSave} onDelete={() => {}} />
       </div>
 
@@ -53,34 +52,28 @@ export default function AdminProductsPage() {
               <TableHead>Categoría</TableHead>
               <TableHead>Precio</TableHead>
               <TableHead>Stock</TableHead>
-              <TableHead>Estado</TableHead>
               <TableHead className="w-[50px]">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {products.map(product => (
-              <TableRow key={product.id}>
+            {stems.map(stem => (
+              <TableRow key={stem.id}>
                 <TableCell>
                   <Image
-                    src={product.imageUrl}
-                    alt={product.name}
+                    src={stem.imageUrl}
+                    alt={stem.name}
                     width={48}
                     height={48}
                     className="rounded-md object-cover"
-                    data-ai-hint={product.imageHint}
+                    data-ai-hint={stem.imageHint}
                   />
                 </TableCell>
-                <TableCell className="font-medium">{product.name}</TableCell>
-                <TableCell>{product.category}</TableCell>
-                <TableCell>{formatCurrency(product.price)}</TableCell>
-                <TableCell>{product.stock}</TableCell>
+                <TableCell className="font-medium">{stem.name}</TableCell>
+                <TableCell>{stem.category}</TableCell>
+                <TableCell>{formatCurrency(stem.price)}</TableCell>
+                <TableCell>{stem.stock}</TableCell>
                 <TableCell>
-                  <Badge variant={product.status === 'active' ? 'success' : 'destructive'}>
-                    {product.status === 'active' ? 'Activo' : 'Inactivo'}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <ProductActions product={product} onSave={handleSave} onDelete={handleDelete} />
+                  <ProductActions stem={stem} onSave={handleSave} onDelete={handleDelete} />
                 </TableCell>
               </TableRow>
             ))}
