@@ -7,12 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, Package, Users, BarChart, LogOut, Flower2, ShoppingCart, UserCircle } from 'lucide-react';
+import { LayoutDashboard, Package, Users, BarChart, LogOut, Flower2, ShoppingCart, UserCircle, Sparkles } from 'lucide-react';
 import { ThemeToggle } from '../shared/theme-toggle';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/admin/products', label: 'Productos', icon: Package },
+  { href: '/admin/products', label: 'Componentes', icon: Sparkles },
   { href: '/admin/staff', label: 'Personal', icon: Users },
   { href: '/admin/reports', label: 'Reportes', icon: BarChart },
 ];
@@ -34,7 +34,7 @@ export function AdminSidebar() {
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} passHref>
               <Button
-                variant={pathname === item.href ? 'secondary' : 'ghost'}
+                variant={pathname.startsWith(item.href) && (item.href !== '/admin' || pathname === '/admin') ? 'secondary' : 'ghost'}
                 className="w-full justify-start text-base h-12"
               >
                 <item.icon className="mr-3 h-5 w-5" />

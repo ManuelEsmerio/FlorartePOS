@@ -13,6 +13,8 @@ import {
 import Image from 'next/image';
 import { ProductActions } from './product-actions';
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function AdminProductsPage() {
   const { stems, setStems } = useData();
@@ -39,47 +41,67 @@ export default function AdminProductsPage() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="font-display text-3xl">Gestión de Flores y Follaje</h1>
+        <h1 className="font-display text-3xl">Gestión de Componentes</h1>
         <ProductActions onSave={handleSave} onDelete={() => {}} />
       </div>
-
-      <div className="bg-card border rounded-lg">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-[80px]">Imagen</TableHead>
-              <TableHead>Nombre</TableHead>
-              <TableHead>Categoría</TableHead>
-              <TableHead>Precio</TableHead>
-              <TableHead>Stock</TableHead>
-              <TableHead className="w-[50px]">Acciones</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {stems.map(stem => (
-              <TableRow key={stem.id}>
-                <TableCell>
-                  <Image
-                    src={stem.imageUrl}
-                    alt={stem.name}
-                    width={48}
-                    height={48}
-                    className="rounded-md object-cover"
-                    data-ai-hint={stem.imageHint}
-                  />
-                </TableCell>
-                <TableCell className="font-medium">{stem.name}</TableCell>
-                <TableCell>{stem.category}</TableCell>
-                <TableCell>{formatCurrency(stem.price)}</TableCell>
-                <TableCell>{stem.stock}</TableCell>
-                <TableCell>
-                  <ProductActions stem={stem} onSave={handleSave} onDelete={handleDelete} />
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <Tabs defaultValue="flowers">
+        <TabsList className="mb-4">
+          <TabsTrigger value="flowers">Flores y Follaje</TabsTrigger>
+          <TabsTrigger value="bases" disabled>Bases</TabsTrigger>
+          <TabsTrigger value="extras" disabled>Extras</TabsTrigger>
+        </TabsList>
+        <TabsContent value="flowers">
+            <Card className="bg-card border rounded-lg">
+                <Table>
+                <TableHeader>
+                    <TableRow>
+                    <TableHead className="w-[80px]">Imagen</TableHead>
+                    <TableHead>Nombre</TableHead>
+                    <TableHead>Categoría</TableHead>
+                    <TableHead>Precio</TableHead>
+                    <TableHead>Stock</TableHead>
+                    <TableHead className="w-[50px]">Acciones</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {stems.map(stem => (
+                    <TableRow key={stem.id}>
+                        <TableCell>
+                        <Image
+                            src={stem.imageUrl}
+                            alt={stem.name}
+                            width={48}
+                            height={48}
+                            className="rounded-md object-cover"
+                            data-ai-hint={stem.imageHint}
+                        />
+                        </TableCell>
+                        <TableCell className="font-medium">{stem.name}</TableCell>
+                        <TableCell>{stem.category}</TableCell>
+                        <TableCell>{formatCurrency(stem.price)}</TableCell>
+                        <TableCell>{stem.stock}</TableCell>
+                        <TableCell>
+                        <ProductActions stem={stem} onSave={handleSave} onDelete={handleDelete} />
+                        </TableCell>
+                    </TableRow>
+                    ))}
+                </TableBody>
+                </Table>
+            </Card>
+        </TabsContent>
+        <TabsContent value="bases">
+             <Card>
+                <CardHeader><CardTitle>Gestión de Bases</CardTitle></CardHeader>
+                <CardContent><p className="text-muted-foreground">Próximamente: Administra las bases para tus arreglos aquí.</p></CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="extras">
+            <Card>
+                <CardHeader><CardTitle>Gestión de Extras</CardTitle></CardHeader>
+                <CardContent><p className="text-muted-foreground">Próximamente: Administra los complementos como tarjetas y globos aquí.</p></CardContent>
+            </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

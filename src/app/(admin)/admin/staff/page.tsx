@@ -15,12 +15,13 @@ import { StaffActions } from './staff-actions';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { UserCircle } from 'lucide-react';
+import { useCallback } from 'react';
 
 export default function AdminStaffPage() {
   const { staff, setStaff } = useData();
   const { toast } = useToast();
 
-  const handleSave = async (staffToSave: Staff) => {
+  const handleSave = useCallback(async (staffToSave: Staff) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
     const exists = staff.some(p => p.id === staffToSave.id);
@@ -30,13 +31,13 @@ export default function AdminStaffPage() {
         : [...staff, staffToSave]
     );
     toast({ title: 'Personal guardado', description: `"${staffToSave.name}" ha sido guardado.` });
-  };
+  }, [staff, setStaff, toast]);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = useCallback(async (id: string) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
     setStaff(staff.filter(p => p.id !== id));
-  };
+  }, [staff, setStaff]);
 
   return (
     <div className="p-8">

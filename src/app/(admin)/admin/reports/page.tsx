@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useData } from '@/lib/data-provider';
 import { formatCurrency } from '@/lib/utils';
 import {
@@ -10,10 +11,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
-
 
 export default function AdminReportsPage() {
   const { cashouts } = useData();
@@ -22,10 +21,6 @@ export default function AdminReportsPage() {
     <div className="p-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
         <h1 className="font-display text-3xl">Reportes y Cortes de Caja</h1>
-        <div className="flex flex-col sm:flex-row gap-2">
-            <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Exportar a CSV</Button>
-            <Button variant="outline"><Download className="mr-2 h-4 w-4" /> Exportar a PDF</Button>
-        </div>
       </div>
 
       <div className="bg-card border rounded-lg">
@@ -36,9 +31,9 @@ export default function AdminReportsPage() {
               <TableHead>Usuario</TableHead>
               <TableHead>Terminal</TableHead>
               <TableHead>Venta Total</TableHead>
-              <TableHead>Gastos Caja</TableHead>
               <TableHead>Efectivo Contado</TableHead>
               <TableHead>Diferencia</TableHead>
+              <TableHead className="w-[100px] text-right">Acciones</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -60,12 +55,18 @@ export default function AdminReportsPage() {
                 <TableCell className="font-medium">{co.staffName}</TableCell>
                 <TableCell>{co.terminalId}</TableCell>
                 <TableCell>{formatCurrency(co.totalSales)}</TableCell>
-                <TableCell>{formatCurrency(co.pettyCashExpenses)}</TableCell>
                 <TableCell>{formatCurrency(co.physicalCount)}</TableCell>
                 <TableCell>
                   <Badge variant={co.difference === 0 ? 'success' : 'destructive'}>
                     {formatCurrency(co.difference)}
                   </Badge>
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/admin/reports/preview?id=${co.id}`}>
+                      <Eye className="mr-2 h-4 w-4" /> Ver
+                    </Link>
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}
