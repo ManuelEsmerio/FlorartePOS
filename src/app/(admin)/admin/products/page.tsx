@@ -1,4 +1,5 @@
 'use client';
+import { useCallback } from 'react';
 import { useData } from '@/lib/data-provider';
 import type { FlowerStem } from '@/lib/types';
 import { formatCurrency } from '@/lib/utils';
@@ -20,7 +21,7 @@ export default function AdminProductsPage() {
   const { stems, setStems } = useData();
   const { toast } = useToast();
 
-  const handleSave = async (stemToSave: FlowerStem) => {
+  const handleSave = useCallback(async (stemToSave: FlowerStem) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
     const exists = stems.some(p => p.id === stemToSave.id);
@@ -30,13 +31,13 @@ export default function AdminProductsPage() {
         : [...stems, stemToSave]
     );
     toast({ title: 'Componente guardado', description: `"${stemToSave.name}" ha sido guardado.` });
-  };
+  }, [stems, setStems, toast]);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = useCallback(async (id: string) => {
     // Simulate async operation
     await new Promise(res => setTimeout(res, 500));
     setStems(stems.filter(p => p.id !== id));
-  };
+  }, [stems, setStems]);
 
   return (
     <div className="p-8">
@@ -47,8 +48,8 @@ export default function AdminProductsPage() {
       <Tabs defaultValue="flowers">
         <TabsList className="mb-4">
           <TabsTrigger value="flowers">Flores y Follaje</TabsTrigger>
-          <TabsTrigger value="bases" disabled>Bases</TabsTrigger>
-          <TabsTrigger value="extras" disabled>Extras</TabsTrigger>
+          <TabsTrigger value="bases">Bases</TabsTrigger>
+          <TabsTrigger value="extras">Extras</TabsTrigger>
         </TabsList>
         <TabsContent value="flowers">
             <Card className="bg-card border rounded-lg">
